@@ -1,20 +1,12 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Painel de Indicadores do PGD – Ifes
 
-# Run and deploy your AI Studio app
+Resultados do Instrumento de Avaliação do Programa de Gestão e Desempenho (PGD) do Ifes, ano de referência 2025: os 7 indicadores quantitativos e as 4 perguntas qualitativas.
 
-This contains everything you need to run your app locally.
+- Dados: `src/data/initialData.ts` (indicadores) e `src/data/qualitativeTexts.json` (respostas abertas), extraídos da planilha `Planilha_Atualizada_Instrumento_de_Avaliacao_do_PGD_2025_vfinal.xlsx`. Só dados agregados da instituição; nenhum dado pessoal.
+- Base visual: esboço feito pela equipe do PGD no Google AI Studio.
 
-View your app in AI Studio: https://ai.studio/apps/72a3ae36-5bc0-47de-b753-4761d92d58a1
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+bun install
+bun run dev      # http://localhost:3000
+bun run build    # gera dist/ (site estático; a Vercel detecta o Vite sozinha)
+```

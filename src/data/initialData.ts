@@ -15,6 +15,7 @@ export const OFFICIAL_2025_INDICATORS: IndicatorEntry[] = [
     numerator: 0,
     denominator: 11426,
     extraDetail: 'Entregas pactuadas sem vinculação: 11.426',
+    context: "Considerando que não era uma obrigatoriedade, os planos de entregas inicialmente não estavam vinculados ao PDI ou cadeia de valores, passo que estamos desenvolvendo por meio do Grupo de Trabalho, Portaria nº 1407 de 3 de junho de 2026.",
   },
   {
     id: 'ind-02',
@@ -47,7 +48,7 @@ export const OFFICIAL_2025_INDICATORS: IndicatorEntry[] = [
     hasEvaluations: false,
     externalScore: null,
     observation:
-      'Cálculo obtido via Painel de Monitoramento dos Serviços Federais (Página "Governo Digital").',
+      'Impossibilidade de preenchimento registrada pelo Ifes: não houve avaliações de serviços do Ifes no Painel de Monitoramento dos Serviços Federais em 2025.',
     externalUrl:
       'https://www.gov.br/governodigital/pt-br/estrategias-e-governanca-digital/transformacao-digital/central-de-qualidade/painel-de-monitoramento-de-servicos-federaisv2',
     externalUrlLabel: 'Acessar Painel de Monitoramento dos Serviços Federais (Governo Digital)',

@@ -19,6 +19,8 @@ export interface IndicatorEntry {
   denominator: number | null;
   /** Used for Ind. 01 extra context (e.g. "Entregas pactuadas sem vinculação: 11.426") or general notes */
   extraDetail?: string;
+  /** Relato do Ifes registrado na planilha (ex.: motivo de um resultado atípico) */
+  context?: string;
   /** Used for Ind. 03 ("Sem avaliações no período" vs evaluated score) */
   hasEvaluations?: boolean;
   externalScore?: number | null;
@@ -38,4 +40,4 @@ export interface PgdPeriod {
   indicators: IndicatorEntry[];
 }
 
-export type AppView = 'overview' | 'details' | 'simulator' | 'manage' | 'report';
+export type AppView = 'overview' | 'details' | 'qualitative' | 'simulator' | 'report';

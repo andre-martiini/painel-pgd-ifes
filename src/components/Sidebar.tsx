@@ -3,7 +3,7 @@ import {
   BarChart3,
   ListChecks,
   SlidersHorizontal,
-  Database,
+  MessageSquareText,
   FileText,
   X,
 } from 'lucide-react';
@@ -26,8 +26,9 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { id: 'overview', label: 'Visão Geral', icon: BarChart3 },
   { id: 'details', label: 'Detalhamento dos Indicadores', icon: ListChecks },
+  { id: 'qualitative', label: 'Perguntas Qualitativas', icon: MessageSquareText },
   { id: 'simulator', label: 'Simulador de Cenários', icon: SlidersHorizontal },
-  { id: 'manage', label: 'Gerenciar Períodos / Dados', icon: Database },
+
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({
