@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { FileText, Maximize2, Menu, Share2 } from 'lucide-react';
 import { AppView } from './types/pgd';
 import { INITIAL_PERIODS } from './data/initialData';
@@ -12,6 +12,9 @@ import { ShareEmbedModal } from './components/ShareEmbedModal';
 import { IfesMark } from './components/IfesMark';
 import { PLANILHA_ID, SIMULADOR_LIGADO } from './config';
 import { loadPeriods } from './data/planilha';
+
+// Tela da equipe (#editar): carregada à parte, para o painel público não baixar o login.
+const EditorView = lazy(() => import('./components/EditorView').then((m) => ({ default: m.EditorView })));
 
 const VIEW_TITLES: Record<AppView, string> = {
   overview: 'Visão Geral',
@@ -50,6 +53,13 @@ export default function App() {
     };
   }, []);
 
+  const [editar, setEditar] = useState(() => typeof window !== 'undefined' && window.location.hash === '#editar');
+  useEffect(() => {
+    const ver = () => setEditar(window.location.hash === '#editar');
+    window.addEventListener('hashchange', ver);
+    return () => window.removeEventListener('hashchange', ver);
+  }, []);
+
   const [activeView, setActiveView] = useState<AppView>('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
@@ -73,6 +83,14 @@ export default function App() {
     setFocusedIndicatorId(null);
     setActiveView(view);
   };
+
+  if (editar) {
+    return (
+      <Suspense fallback={<div className="p-6 text-sm text-slate-500">Carregando…</div>}>
+        <EditorView periods={periods} />
+      </Suspense>
+    );
+  }
 
   // Compact Embed Mode Layout (iframe-friendly, zero sidebar, zero editing menus)
   if (isEmbedMode) {
