@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { AppView } from '../types/pgd';
 import { IfesMark } from './IfesMark';
+import { SIMULADOR_LIGADO } from '../config';
 
 interface SidebarProps {
   activeView: AppView;
@@ -27,8 +28,9 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'overview', label: 'Visão Geral', icon: BarChart3 },
   { id: 'details', label: 'Detalhamento dos Indicadores', icon: ListChecks },
   { id: 'qualitative', label: 'Perguntas Qualitativas', icon: MessageSquareText },
-  { id: 'simulator', label: 'Simulador de Cenários', icon: SlidersHorizontal },
-
+  ...(SIMULADOR_LIGADO
+    ? [{ id: 'simulator' as const, label: 'Simulador de Cenários', icon: SlidersHorizontal }]
+    : []),
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({
