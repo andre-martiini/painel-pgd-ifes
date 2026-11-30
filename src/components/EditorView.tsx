@@ -17,6 +17,12 @@ export function EditorView({ periods }: { periods: PgdPeriod[] }) {
   const [sessao, setSessao] = useState<{ email: string; token: string } | null>(null);
   const [abas, setAbas] = useState<{ periodos: Grade; indicadores: Grade } | null>(null);
   const [form, setForm] = useState<Formulario | null>(null);
+  const [original, setOriginal] = useState<Formulario | null>(null); // como veio da planilha
+  const abrir = (f: Formulario) => {
+    setForm(f);
+    setOriginal(f);
+  };
+  const alterado = JSON.stringify(form) !== JSON.stringify(original);
   const [novoAno, setNovoAno] = useState('');
   const [ocupado, setOcupado] = useState(false);
   const [erro, setErro] = useState('');
@@ -31,7 +37,7 @@ export function EditorView({ periods }: { periods: PgdPeriod[] }) {
     const a = await lerAbas(token);
     setAbas(a);
     const alvo = ano ?? anosDaPlanilha(a.periodos)[0] ?? String(new Date().getFullYear());
-    setForm(formularioDoAno(a.periodos, a.indicadores, alvo));
+    abrir(formularioDoAno(a.periodos, a.indicadores, alvo));
   };
 
   const login = async () => {
@@ -45,7 +51,9 @@ export function EditorView({ periods }: { periods: PgdPeriod[] }) {
         return;
       }
       setSessao(s);
-      await carregar(s.token);
+      // login vencido no meio da edição: relê a planilha e mantém o que foi digitado
+      if (form) setAbas(await lerAbas(s.token));
+      else await carregar(s.token);
     } catch (e) {
       falhou(e);
     } finally {
@@ -54,6 +62,7 @@ export function EditorView({ periods }: { periods: PgdPeriod[] }) {
   };
 
   const logout = () => {
+    if (alterado && !window.confirm('Sair sem publicar o que foi alterado?')) return;
     sair();
     setSessao(null);
     setAbas(null);
@@ -62,9 +71,10 @@ export function EditorView({ periods }: { periods: PgdPeriod[] }) {
 
   const trocarAno = (ano: string) => {
     if (!abas || !/^\d{4}$/.test(ano)) return;
+    if (alterado && !window.confirm('Descartar o que foi alterado e ainda não foi publicado?')) return;
     setAviso('');
     setErro('');
-    setForm(formularioDoAno(abas.periodos, abas.indicadores, ano));
+    abrir(formularioDoAno(abas.periodos, abas.indicadores, ano));
   };
 
   const erros = useMemo(() => (form ? validar(form) : []), [form]);
@@ -158,6 +168,7 @@ export function EditorView({ periods }: { periods: PgdPeriod[] }) {
                 publicar();
               }}
             >
+              <fieldset disabled={ocupado} className="space-y-5 min-w-0">
               <section className="p-4 bg-white border border-slate-200 rounded-xl space-y-3">
                 <div className="flex flex-wrap items-end gap-3">
                   <div>
@@ -197,6 +208,7 @@ export function EditorView({ periods }: { periods: PgdPeriod[] }) {
 
               {OFFICIAL_2025_INDICATORS.map((meta, i) => {
                 const x = form.indicadores[i];
+                const o = original?.indicadores[i];
                 const nota = meta.kind === 'external_score';
                 return (
                   <section key={meta.id} className="p-4 bg-white border border-slate-200 rounded-xl space-y-3">
@@ -217,7 +229,7 @@ export function EditorView({ periods }: { periods: PgdPeriod[] }) {
                         </div>
                       )}
                     </div>
-                    <details className="text-sm" open={Boolean(x.detalhe || x.relato || x.observacao)}>
+                    <details className="text-sm" open={Boolean(o?.detalhe || o?.relato || o?.observacao)}>
                       <summary className="cursor-pointer text-xs font-medium text-[#1B5E20]">Textos do indicador (opcional)</summary>
                       <div className="mt-3 space-y-3">
                         <div>
@@ -237,6 +249,7 @@ export function EditorView({ periods }: { periods: PgdPeriod[] }) {
                   </section>
                 );
               })}
+              </fieldset>
 
               <div className="sticky bottom-0 -mx-1 px-1 py-3 bg-[#F8FAFC]/95 backdrop-blur border-t border-slate-200">
                 {erros.length > 0 && (

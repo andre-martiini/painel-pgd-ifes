@@ -53,6 +53,13 @@ export default function App() {
     };
   }, []);
 
+  const [editar, setEditar] = useState(() => typeof window !== 'undefined' && window.location.hash === '#editar');
+  useEffect(() => {
+    const ver = () => setEditar(window.location.hash === '#editar');
+    window.addEventListener('hashchange', ver);
+    return () => window.removeEventListener('hashchange', ver);
+  }, []);
+
   const [activeView, setActiveView] = useState<AppView>('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
@@ -77,7 +84,7 @@ export default function App() {
     setActiveView(view);
   };
 
-  if (typeof window !== 'undefined' && window.location.hash === '#editar') {
+  if (editar) {
     return (
       <Suspense fallback={<div className="p-6 text-sm text-slate-500">Carregando…</div>}>
         <EditorView periods={periods} />

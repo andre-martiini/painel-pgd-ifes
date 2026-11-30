@@ -31,7 +31,13 @@ export function anosDaPlanilha(periodos: Grade): string[] {
   return [...new Set(anos)].sort().reverse();
 }
 
-const linhaPeriodo = (g: Grade, ano: string) => g.findIndex((l, i) => i > 0 && cel(g, i, 0) === ano);
+// última linha do ano, como o painel (buildPeriods) faz quando o ano aparece repetido
+const linhaPeriodo = (g: Grade, ano: string) => {
+  for (let i = g.length - 1; i > 0; i--) if (cel(g, i, 0) === ano) return i;
+  return -1;
+};
+// 1/7/2026 -> 01/07/2026 (a planilha pode devolver dia e mês sem zero)
+const data = (t: string) => t.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/, (_, d, m, a) => `${d.padStart(2, '0')}/${m.padStart(2, '0')}/${a}`);
 const linhaIndicador = (g: Grade, ano: string, n: number) =>
   g.findIndex((l, i) => i > 0 && cel(g, i, 0) === ano && num({ v: cel(g, i, 1) }) === n);
 
@@ -40,8 +46,8 @@ export function formularioDoAno(periodos: Grade, indicadores: Grade, ano: string
   const p = linhaPeriodo(periodos, ano);
   return {
     ano,
-    inicio: p > 0 ? cel(periodos, p, 1) : `01/01/${ano}`,
-    fim: p > 0 ? cel(periodos, p, 2) : `31/12/${ano}`,
+    inicio: p > 0 ? data(cel(periodos, p, 1)) : `01/01/${ano}`,
+    fim: p > 0 ? data(cel(periodos, p, 2)) : `31/12/${ano}`,
     sintese: p > 0 ? cel(periodos, p, 3) : '',
     indicadores: OFFICIAL_2025_INDICATORS.map((_, i) => {
       const r = linhaIndicador(indicadores, ano, i + 1);
@@ -52,7 +58,7 @@ export function formularioDoAno(periodos: Grade, indicadores: Grade, ano: string
 }
 
 const dataValida = (t: string) => {
-  const m = t.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  const m = data(t.trim()).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
   if (!m) return false;
   const d = new Date(+m[3], +m[2] - 1, +m[1]);
   return d.getDate() === +m[1] && d.getMonth() === +m[2] - 1;
@@ -75,6 +81,9 @@ export function validar(f: Formulario): string[] {
       return;
     }
     if (x.denominador.trim() && (d == null || d < 0)) erros.push(`${nome}: o denominador precisa ser um número.`);
+    // contagens: "5,548" (milhar em inglês) viraria 5,548 sem aviso
+    if ((n != null && !Number.isInteger(n)) || (d != null && !Number.isInteger(d)))
+      erros.push(`${nome}: numerador e denominador são contagens, sem casas decimais (milhar com ponto: 11.426).`);
     if (n != null && d != null && n > d) erros.push(`${nome}: o numerador não pode passar o denominador.`);
   });
   return erros;
@@ -82,7 +91,12 @@ export function validar(f: Formulario): string[] {
 
 // Texto vai com apóstrofo para a planilha não transformar "50%" ou "1/2" em número ou data.
 const texto = (t: string) => (t.trim() ? `'${t.trim()}` : '');
-const numero = (t: string) => num({ v: t }) ?? '';
+// célula formatada como % na planilha: devolve com % para não virar 8750%
+const numero = (t: string) => {
+  const n = num({ v: t });
+  if (n == null) return '';
+  return t.trim().endsWith('%') ? `${String(n).replace('.', ',')}%` : n;
+};
 
 export interface Escrita {
   range: string;
@@ -96,7 +110,7 @@ export function planoDeEscrita(periodos: Grade, indicadores: Grade, f: Formulari
 
   let p = linhaPeriodo(periodos, f.ano);
   if (p < 0) p = Math.max(periodos.length, 1);
-  out.push({ range: `Periodos!A${p + 1}:D${p + 1}`, values: [[ano, f.inicio, f.fim, texto(f.sintese)]] });
+  out.push({ range: `Periodos!A${p + 1}:D${p + 1}`, values: [[ano, data(f.inicio.trim()), data(f.fim.trim()), texto(f.sintese)]] });
 
   let proxima = Math.max(indicadores.length, 1);
   OFFICIAL_2025_INDICATORS.forEach((meta, i) => {

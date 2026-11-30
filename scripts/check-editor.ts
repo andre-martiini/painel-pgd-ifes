@@ -58,4 +58,17 @@ assert.equal(p?.label, '2026 (01/01/2026 a 31/12/2026)');
 assert.equal(p?.indicators[1].numerator, 87.5);
 assert.equal(previa(f)?.indicators[2].hasEvaluations, false);
 
+// achados da revisão: data sem zero, milhar em inglês, célula em %, ano repetido
+const semZero = formularioDoAno([periodos[0], ['2026', '1/7/2026', '30/6/2027', '']], indicadores, '2026');
+assert.equal(semZero.fim, '30/06/2027');
+assert.ok(!validar(semZero).some((e) => e.startsWith('Fim')));
+const milhar = formularioDoAno(periodos, indicadores, '2025');
+milhar.indicadores[1] = { ...milhar.indicadores[1], numerador: '5,548' };
+assert.ok(validar(milhar).some((e) => e.includes('contagens')));
+const pct = formularioDoAno(periodos, [indicadores[0], ['2025', '3', 'x', '87,50%']], '2025');
+assert.equal(planoDeEscrita(periodos, [indicadores[0], ['2025', '3', 'x', '87,50%']], pct)[3].values[0][0], '87,5%');
+const dup = [...periodos, ['2025', '01/01/2025', '31/12/2025', 'segunda']];
+assert.equal(formularioDoAno(dup, indicadores, '2025').sintese, 'segunda');
+assert.equal(planoDeEscrita(dup, indicadores, f)[0].range, 'Periodos!A3:D3');
+
 console.log('Check-editor: ok');

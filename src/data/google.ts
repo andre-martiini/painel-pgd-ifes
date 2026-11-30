@@ -37,7 +37,7 @@ async function api(token: string, path: string, init?: RequestInit) {
   if (r.ok) return r.json();
   const detalhe = (await r.json().catch(() => null))?.error?.message ?? '';
   if (r.status === 401) throw new ErroPlanilha(401, 'O login expirou. Entre de novo.');
-  if (r.status === 403) throw new ErroPlanilha(403, 'Sua conta não tem permissão de edição na planilha do painel. Peça ao André.');
+  if (r.status === 403) throw new ErroPlanilha(403, `Sua conta não tem permissão de edição na planilha do painel. Peça ao André. (${detalhe})`);
   throw new ErroPlanilha(r.status, `A planilha recusou (${r.status}). ${detalhe}`);
 }
 
