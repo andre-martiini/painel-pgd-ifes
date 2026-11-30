@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FileText, Maximize2, Menu, Share2 } from 'lucide-react';
 import { AppView } from './types/pgd';
 import { INITIAL_PERIODS } from './data/initialData';
@@ -10,7 +10,8 @@ import { QualitativeView } from './components/QualitativeView';
 import { PrintReportView } from './components/PrintReportView';
 import { ShareEmbedModal } from './components/ShareEmbedModal';
 import { IfesMark } from './components/IfesMark';
-import { SIMULADOR_LIGADO } from './config';
+import { PLANILHA_ID, SIMULADOR_LIGADO } from './config';
+import { loadPeriods } from './data/planilha';
 
 const VIEW_TITLES: Record<AppView, string> = {
   overview: 'Visão Geral',
@@ -21,9 +22,17 @@ const VIEW_TITLES: Record<AppView, string> = {
 };
 
 export default function App() {
-  const periods = INITIAL_PERIODS;
-  const [activePeriodId, setActivePeriodId] = useState(periods[0].id);
+  const [periods, setPeriods] = useState(INITIAL_PERIODS);
+  // null = ano mais recente; vira id quando a pessoa escolhe no seletor
+  const [activePeriodId, setActivePeriodId] = useState<string | null>(null);
   const activePeriod = periods.find((p) => p.id === activePeriodId) ?? periods[0];
+
+  useEffect(() => {
+    if (!PLANILHA_ID) return;
+    loadPeriods(PLANILHA_ID, INITIAL_PERIODS)
+      .then((loaded) => loaded.length && setPeriods(loaded))
+      .catch((err) => console.warn('Painel PGD: planilha indisponível, usando os dados gravados.', err));
+  }, []);
 
   const { isEmbedMode, fullScreenUrl } = useMemo(() => {
     if (typeof window === 'undefined') {
@@ -172,7 +181,7 @@ export default function App() {
               />
             )}
 
-            {safeEmbedView === 'qualitative' && <QualitativeView />}
+            {safeEmbedView === 'qualitative' && <QualitativeView period={activePeriod} />}
 
             {safeEmbedView === 'report' && (
               <PrintReportView
@@ -240,7 +249,7 @@ export default function App() {
                 </label>
                 <select
                   id="header-period-select"
-                  value={activePeriodId}
+                  value={activePeriod.id}
                   onChange={(e) => setActivePeriodId(e.target.value)}
                   aria-label="Selecionar período de referência"
                   className="px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B5E20] max-w-[200px] sm:max-w-[250px] truncate"
@@ -303,7 +312,7 @@ export default function App() {
               />
             )}
 
-            {activeView === 'qualitative' && <QualitativeView />}
+            {activeView === 'qualitative' && <QualitativeView period={activePeriod} />}
 
             {activeView === 'report' && (
               <PrintReportView

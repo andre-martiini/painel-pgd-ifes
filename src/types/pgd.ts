@@ -38,6 +38,14 @@ export interface PgdPeriod {
   analyticalSynthesis: string;
   updatedAt: string;
   indicators: IndicatorEntry[];
+  /** Respostas qualitativas vindas da planilha; sem elas, 2025 usa a tela própria */
+  qualitative?: QualitativeAnswer[];
+}
+
+export interface QualitativeAnswer {
+  pergunta: 'I' | 'II' | 'III' | 'IV';
+  resposta: string;
+  paragrafos: string[];
 }
 
 export type AppView = 'overview' | 'details' | 'qualitative' | 'simulator' | 'report';
