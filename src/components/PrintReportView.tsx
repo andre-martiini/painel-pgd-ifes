@@ -52,7 +52,7 @@ export const PrintReportView: React.FC<PrintReportViewProps> = ({
             <span>Voltar ao Painel</span>
           </button>
           <span className="text-xs text-slate-500">
-            Pré-visualização do relatório em formato A4. Edite a síntese analítica antes de gerar o PDF.
+            Pré-visualização do relatório em formato A4{readOnlySynthesis ? "." : ". Edite a síntese analítica antes de gerar o PDF."}
           </span>
         </div>
 
