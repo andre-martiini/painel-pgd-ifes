@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { FileText, Maximize2, Menu, Share2 } from 'lucide-react';
 import { AppView } from './types/pgd';
-import { usePgdStorage } from './hooks/usePgdStorage';
+import { INITIAL_PERIODS } from './data/initialData';
 import { Sidebar } from './components/Sidebar';
 import { OverviewView } from './components/OverviewView';
 import { DetailsView } from './components/DetailsView';
 import { SimulatorView } from './components/SimulatorView';
-import { ManagePeriodsView } from './components/ManagePeriodsView';
+import { QualitativeView } from './components/QualitativeView';
 import { PrintReportView } from './components/PrintReportView';
 import { ShareEmbedModal } from './components/ShareEmbedModal';
 import { IfesMark } from './components/IfesMark';
@@ -15,23 +15,14 @@ const VIEW_TITLES: Record<AppView, string> = {
   overview: 'Visão Geral',
   details: 'Detalhamento dos Indicadores',
   simulator: 'Simulador de Cenários',
-  manage: 'Gerenciar Períodos / Dados',
+  qualitative: 'Perguntas Qualitativas',
   report: 'Relatório Executivo (PDF / A4)',
 };
 
 export default function App() {
-  const {
-    periods,
-    activePeriod,
-    activePeriodId,
-    setActivePeriodId,
-    createPeriod,
-    updatePeriodMetadata,
-    updateIndicatorInPeriod,
-    deletePeriod,
-    importPeriodsFromJson,
-    resetToOfficialDefaults,
-  } = usePgdStorage();
+  const periods = INITIAL_PERIODS;
+  const [activePeriodId, setActivePeriodId] = useState(periods[0].id);
+  const activePeriod = periods.find((p) => p.id === activePeriodId) ?? periods[0];
 
   const { isEmbedMode, fullScreenUrl } = useMemo(() => {
     if (typeof window === 'undefined') {
@@ -66,7 +57,7 @@ export default function App() {
   };
 
   const handleSelectView = (view: AppView) => {
-    if (isEmbedMode && (view === 'manage' || view === 'simulator')) {
+    if (isEmbedMode && (view === 'simulator')) {
       return;
     }
     setFocusedIndicatorId(null);
@@ -76,7 +67,9 @@ export default function App() {
   // Compact Embed Mode Layout (iframe-friendly, zero sidebar, zero editing menus)
   if (isEmbedMode) {
     const safeEmbedView: AppView =
-      activeView === 'details' || activeView === 'report' ? activeView : 'overview';
+      activeView === 'details' || activeView === 'report' || activeView === 'qualitative'
+        ? activeView
+        : 'overview';
 
     return (
       <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
@@ -121,6 +114,17 @@ export default function App() {
                   }`}
                 >
                   Detalhamento
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectView('qualitative')}
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    safeEmbedView === 'qualitative'
+                      ? 'bg-white text-[#1B5E20] font-semibold shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Qualitativas
                 </button>
               </nav>
 
@@ -167,12 +171,12 @@ export default function App() {
               />
             )}
 
+            {safeEmbedView === 'qualitative' && <QualitativeView />}
+
             {safeEmbedView === 'report' && (
               <PrintReportView
                 period={activePeriod}
-                onUpdateSynthesis={(periodId, analyticalSynthesis) =>
-                  updatePeriodMetadata(periodId, { analyticalSynthesis })
-                }
+                onUpdateSynthesis={() => {}}
                 onBack={() => handleSelectView('overview')}
                 readOnlySynthesis
               />
@@ -297,27 +301,14 @@ export default function App() {
               />
             )}
 
-            {activeView === 'manage' && (
-              <ManagePeriodsView
-                periods={periods}
-                activePeriod={activePeriod}
-                onSelectPeriod={setActivePeriodId}
-                onCreatePeriod={createPeriod}
-                onUpdatePeriodMetadata={updatePeriodMetadata}
-                onUpdateIndicator={updateIndicatorInPeriod}
-                onDeletePeriod={deletePeriod}
-                onImportJson={importPeriodsFromJson}
-                onResetDefaults={resetToOfficialDefaults}
-              />
-            )}
+            {activeView === 'qualitative' && <QualitativeView />}
 
             {activeView === 'report' && (
               <PrintReportView
                 period={activePeriod}
-                onUpdateSynthesis={(periodId, analyticalSynthesis) =>
-                  updatePeriodMetadata(periodId, { analyticalSynthesis })
-                }
+                onUpdateSynthesis={() => {}}
                 onBack={() => handleSelectView('overview')}
+                readOnlySynthesis
               />
             )}
           </div>
