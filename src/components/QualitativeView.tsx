@@ -12,6 +12,7 @@ import {
   Target,
 } from 'lucide-react';
 import texts from '../data/qualitativeTexts.json';
+import { PgdPeriod, QualitativeAnswer } from '../types/pgd';
 
 type QuestionId = 'i' | 'ii' | 'iii' | 'iv';
 
@@ -321,7 +322,7 @@ const BODIES: Record<QuestionId, React.FC> = {
   iv: QuestionIV,
 };
 
-export const QualitativeView: React.FC = () => {
+const Qualitative2025: React.FC = () => {
   const [active, setActive] = useState<QuestionId>('iii');
   const q = QUESTIONS.find((x) => x.id === active)!;
   const Body = BODIES[active];
@@ -431,5 +432,82 @@ export const QualitativeView: React.FC = () => {
 
       <Body />
     </div>
+  );
+};
+
+/** Anos lidos da planilha: título da pergunta, opção marcada e o texto em parágrafos. */
+const QualitativeFromSheet: React.FC<{ answers: QualitativeAnswer[]; year: string }> = ({
+  answers,
+  year,
+}) => {
+  const [active, setActive] = useState(answers[0].pergunta);
+  const a = answers.find((x) => x.pergunta === active) ?? answers[0];
+  const q = QUESTIONS.find((x) => x.roman === a.pergunta)!;
+  return (
+    <div className="space-y-6">
+      <p className="text-sm text-slate-600">
+        Respostas abertas do Ifes ao Instrumento de Avaliação do PGD (ano de referência {year}).
+      </p>
+      <nav aria-label="Escolher pergunta" className="grid grid-cols-2 lg:grid-cols-4 gap-2 no-print">
+        {answers.map((x) => {
+          const meta = QUESTIONS.find((m) => m.roman === x.pergunta)!;
+          return (
+            <button
+              key={x.pergunta}
+              type="button"
+              onClick={() => setActive(x.pergunta)}
+              aria-pressed={a.pergunta === x.pergunta}
+              className={`text-left rounded-xl border px-4 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-[#1B5E20] ${
+                a.pergunta === x.pergunta
+                  ? 'bg-[#1B5E20] border-[#1B5E20] text-white'
+                  : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-900'
+              }`}
+            >
+              <div
+                className={`text-xs font-semibold ${a.pergunta === x.pergunta ? 'text-white/70' : 'text-slate-500'}`}
+              >
+                Pergunta {x.pergunta}
+              </div>
+              <div className="mt-0.5 text-sm font-bold font-display">{meta.short}</div>
+            </button>
+          );
+        })}
+      </nav>
+      <header className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-slate-500">
+            Pergunta {q.roman} · {q.mandatory ? 'obrigatória' : 'opcional'}
+          </span>
+          {a.resposta && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border bg-emerald-50 text-emerald-800 border-emerald-200">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              Resposta: “{a.resposta}”
+            </span>
+          )}
+        </div>
+        <h2 className="text-lg sm:text-xl font-bold font-display text-slate-900 leading-snug">
+          {q.title}
+        </h2>
+      </header>
+      {a.paragrafos.length > 0 && (
+        <Card>
+          <Paragraphs items={a.paragrafos} />
+        </Card>
+      )}
+    </div>
+  );
+};
+
+export const QualitativeView: React.FC<{ period: PgdPeriod }> = ({ period }) => {
+  if (period.qualitative?.length) {
+    return <QualitativeFromSheet key={period.id} answers={period.qualitative} year={period.year} />;
+  }
+  if (period.year === '2025') return <Qualitative2025 />;
+  return (
+    <Card>
+      <p className="text-sm text-slate-600">
+        Ainda não há respostas qualitativas registradas para {period.year}.
+      </p>
+    </Card>
   );
 };
