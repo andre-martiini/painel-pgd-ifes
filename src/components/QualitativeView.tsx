@@ -224,10 +224,10 @@ const QuestionIII: React.FC = () => {
   const [sel, setSel] = useState(0);
   return (
     <div className="space-y-4">
-      <Card className="border-l-4 border-l-[#1B5E20]">
+      <section className="bg-emerald-50 border border-emerald-200 rounded-xl p-5 sm:p-6">
         <h3 className="text-xs font-semibold text-slate-500">Síntese do desafio</h3>
         <p className="mt-2 text-base text-slate-900 leading-relaxed font-medium">{p[0]}</p>
-      </Card>
+      </section>
       <Card>
         <h3 className="text-xs font-semibold text-slate-500">
           Dimensões do desafio · toque em uma para ler o trecho
