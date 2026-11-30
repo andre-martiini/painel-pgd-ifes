@@ -1,0 +1,6 @@
+{
+  "name": "Painel de Indicadores do PGD – Ifes",
+  "description": "Sistema institucional para monitoramento, análise, simulação de cenários e exportação em PDF dos indicadores do Programa de Gestão e Desempenho (PGD) do Instituto Federal do Espírito Santo (Ifes).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
