@@ -21,7 +21,8 @@ interface QuestionMeta {
   short: string;
   title: string;
   mandatory: boolean;
-  answered: boolean;
+  /** Resposta registrada sem conteúdo de mérito (ex.: “Não sei informar”). */
+  semMerito?: boolean;
   status: string;
   chars: number;
   limit: number;
@@ -37,7 +38,7 @@ const QUESTIONS: QuestionMeta[] = [
     title:
       'O PGD contribuiu para a racionalização do uso de recursos administrativos no seu órgão ou entidade?',
     mandatory: true,
-    answered: false,
+    semMerito: true,
     status: `Resposta: “${texts.qual_i.resposta}”`,
     chars: joinChars(texts.qual_i.impossibilidade),
     limit: 6000,
@@ -48,7 +49,6 @@ const QUESTIONS: QuestionMeta[] = [
     short: 'Maior contribuição',
     title: 'Qual foi a maior contribuição do PGD para a melhoria do Desempenho Organizacional?',
     mandatory: false,
-    answered: true,
     status: 'Respondida',
     chars: texts.qual_ii.caracteres,
     limit: 3000,
@@ -60,7 +60,6 @@ const QUESTIONS: QuestionMeta[] = [
     title:
       'Qual é o principal desafio a ser enfrentado para que o PGD atinja o seu potencial para melhorar o Desempenho Organizacional?',
     mandatory: false,
-    answered: true,
     status: 'Respondida',
     chars: texts.qual_iii.caracteres,
     limit: 3000,
@@ -71,7 +70,6 @@ const QUESTIONS: QuestionMeta[] = [
     short: 'Boas práticas',
     title: 'Boas práticas implementadas',
     mandatory: false,
-    answered: true,
     status: `Houve boas práticas: “${texts.qual_iv.resposta}”`,
     chars: texts.qual_iv.caracteres,
     limit: 6000,
@@ -327,7 +325,6 @@ export const QualitativeView: React.FC = () => {
   const [active, setActive] = useState<QuestionId>('iii');
   const q = QUESTIONS.find((x) => x.id === active)!;
   const Body = BODIES[active];
-  const answered = QUESTIONS.filter((x) => x.answered).length;
   const chartData = QUESTIONS.map((x) => ({
     name: `Perg. ${x.roman}`,
     usados: x.chars,
@@ -342,9 +339,9 @@ export const QualitativeView: React.FC = () => {
           <div className="text-xs font-medium text-slate-500">Perguntas qualitativas</div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-3xl font-bold font-display text-slate-900 tabular-nums">
-              {answered} de {QUESTIONS.length}
+              {QUESTIONS.length} de {QUESTIONS.length}
             </span>
-            <span className="text-xs text-slate-500">respondidas</span>
+            <span className="text-xs text-slate-500">com resposta registrada</span>
           </div>
           <p className="mt-3 text-xs text-slate-600 leading-relaxed">
             Respostas abertas do Ifes ao Instrumento de Avaliação do PGD (ano de referência 2025). A
@@ -414,12 +411,12 @@ export const QualitativeView: React.FC = () => {
           </span>
           <span
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border ${
-              q.answered
+              !q.semMerito
                 ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                 : 'bg-amber-50 text-amber-800 border-amber-200'
             }`}
           >
-            {q.answered ? (
+            {!q.semMerito ? (
               <CheckCircle2 className="w-3.5 h-3.5" />
             ) : (
               <AlertTriangle className="w-3.5 h-3.5" />
