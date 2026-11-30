@@ -10,6 +10,7 @@ import { QualitativeView } from './components/QualitativeView';
 import { PrintReportView } from './components/PrintReportView';
 import { ShareEmbedModal } from './components/ShareEmbedModal';
 import { IfesMark } from './components/IfesMark';
+import { SIMULADOR_LIGADO } from './config';
 
 const VIEW_TITLES: Record<AppView, string> = {
   overview: 'Visão Geral',
@@ -51,13 +52,13 @@ export default function App() {
   };
 
   const handleGoToSimulator = (indicatorId: string) => {
-    if (isEmbedMode) return;
+    if (isEmbedMode || !SIMULADOR_LIGADO) return;
     setFocusedIndicatorId(indicatorId);
     setActiveView('simulator');
   };
 
   const handleSelectView = (view: AppView) => {
-    if (isEmbedMode && (view === 'simulator')) {
+    if ((isEmbedMode || !SIMULADOR_LIGADO) && view === 'simulator') {
       return;
     }
     setFocusedIndicatorId(null);
@@ -291,10 +292,11 @@ export default function App() {
                 focusedIndicatorId={focusedIndicatorId}
                 onClearFocus={() => setFocusedIndicatorId(null)}
                 onGoToSimulator={handleGoToSimulator}
+                hideSimulatorLink={!SIMULADOR_LIGADO}
               />
             )}
 
-            {activeView === 'simulator' && (
+            {SIMULADOR_LIGADO && activeView === 'simulator' && (
               <SimulatorView
                 period={activePeriod}
                 focusedIndicatorId={focusedIndicatorId}
