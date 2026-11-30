@@ -11,7 +11,7 @@ export type Row = Record<string, Cell>;
 export function parseGviz(text: string): Row[] {
   const json = JSON.parse(text.slice(text.indexOf('(') + 1, text.lastIndexOf(')')));
   if (json.status !== 'ok') throw new Error(`Planilha: ${json.errors?.[0]?.detailed_message ?? json.status}`);
-  const labels: string[] = json.table.cols.map((c: { label?: string }) => (c.label ?? '').trim().toLowerCase());
+  const labels: string[] = json.table.cols.map((c: { label?: string }) => (c.label ?? '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''));
   return json.table.rows.map((r: { c: Cell[] }) =>
     Object.fromEntries(labels.map((l, i) => [l, r.c?.[i] ?? null])),
   );
@@ -21,8 +21,11 @@ const str = (c: Cell | undefined) => (c?.v == null ? '' : String(c.v).trim());
 
 export function num(c: Cell | undefined): number | null {
   if (c?.v == null || c.v === '') return null;
-  if (typeof c.v === 'number') return c.v;
-  const n = Number(String(c.v).trim().replace(/\./g, '').replace(',', '.'));
+  // célula formatada como % chega como fração (87,5% -> 0.875)
+  if (typeof c.v === 'number') return c.f?.trim().endsWith('%') ? c.v * 100 : c.v;
+  let t = String(c.v).replace(/[%\s]/g, '');
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ''); // 11.426 = milhar
+  const n = Number(t.replace(',', '.'));
   return Number.isFinite(n) ? n : null;
 }
 
@@ -50,6 +53,8 @@ export function buildPeriods(
   for (const p of periodos) {
     const year = String(num(p['ano']) ?? '');
     if (!/^\d{4}$/.test(year)) continue;
+    // ano aberto em Periodos mas ainda sem números não vira o ano padrão do painel
+    if (!indicadores.some((x) => String(num(x['ano'])) === year)) continue;
     const start = isoDate(p['inicio']) || `${year}-01-01`;
     const end = isoDate(p['fim']) || `${year}-12-31`;
 
@@ -72,15 +77,19 @@ export function buildPeriods(
       return entry;
     });
 
-    const qualitative: QualitativeAnswer[] = qualitativas
-      .filter((q) => String(num(q['ano'])) === year)
-      .map((q) => ({
-        pergunta: str(q['pergunta']).toUpperCase() as QualitativeAnswer['pergunta'],
-        resposta: str(q['resposta']),
-        paragrafos: str(q['texto']).split(/\n+/).map((s) => s.trim()).filter(Boolean),
-      }))
-      .filter((q) => ROMANOS.includes(q.pergunta))
-      .sort((a, b) => ROMANOS.indexOf(a.pergunta) - ROMANOS.indexOf(b.pergunta));
+    // várias linhas da mesma pergunta viram uma resposta só, na ordem da planilha
+    const qualitative: QualitativeAnswer[] = [];
+    for (const romano of ROMANOS) {
+      const linhas = qualitativas.filter(
+        (q) => String(num(q['ano'])) === year && str(q['pergunta']).toUpperCase() === romano,
+      );
+      if (!linhas.length) continue;
+      qualitative.push({
+        pergunta: romano,
+        resposta: linhas.map((q) => str(q['resposta'])).find(Boolean) ?? '',
+        paragrafos: linhas.flatMap((q) => str(q['texto']).split(/\n+/).map((t) => t.trim()).filter(Boolean)),
+      });
+    }
 
     byYear.set(year, {
       id: `period-${year}`,

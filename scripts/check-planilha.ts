@@ -15,11 +15,21 @@ const gviz = (cols: string[], rows: unknown[][]) =>
 assert.equal(num({ v: '11.426' }), 11426);
 assert.equal(num({ v: 5548 }), 5548);
 assert.equal(num({ v: '' }), null);
+assert.equal(num({ v: '87.5' }), 87.5);
+assert.equal(num({ v: '87,5%' }), 87.5);
+assert.equal(num({ v: 0.875, f: '87,5%' }), 87.5);
 assert.equal(isoDate({ v: 'Date(2026,0,1)' }), '2026-01-01');
 assert.equal(isoDate({ v: '31/12/2026' }), '2026-12-31');
 
 const periodos = parseGviz(
-  gviz(['ano', 'inicio', 'fim', 'sintese'], [[2026, 'Date(2026,0,1)', 'Date(2026,11,31)', 'Síntese 2026'], [null, null, null, null]]),
+  gviz(
+    ['Ano', 'Início', 'Fim', 'Síntese'],
+    [
+      [2026, 'Date(2026,0,1)', 'Date(2026,11,31)', 'Síntese 2026'],
+      [2027, null, null, 'sem números ainda'],
+      [null, null, null, null],
+    ],
+  ),
 );
 const indicadores = parseGviz(
   gviz(
@@ -32,7 +42,7 @@ const indicadores = parseGviz(
   ),
 );
 const qualitativas = parseGviz(
-  gviz(['ano', 'pergunta', 'resposta', 'texto'], [[2026, 'iii', 'Sim', 'Primeiro.\n\nSegundo.'], [2026, 'V', '', 'ignorada']]),
+  gviz(['ano', 'pergunta', 'resposta', 'texto'], [[2026, 'iii', 'Sim', 'Primeiro.\n\nSegundo.'], [2026, 'V', '', 'ignorada'], [2026, 'III', '', 'Terceiro.']]),
 );
 
 const periods = buildPeriods(periodos, indicadores, qualitativas, INITIAL_PERIODS);
@@ -45,7 +55,8 @@ assert.equal(p26.indicators[1].context, 'Relato');
 assert.equal(p26.indicators[0].numerator, null); // indicador sem linha = sem dado
 assert.equal(p26.indicators[2].externalScore, 87.5);
 assert.equal(p26.indicators[2].hasEvaluations, true);
-assert.deepEqual(p26.qualitative, [{ pergunta: 'III', resposta: 'Sim', paragrafos: ['Primeiro.', 'Segundo.'] }]);
+assert.deepEqual(p26.qualitative, [{ pergunta: 'III', resposta: 'Sim', paragrafos: ['Primeiro.', 'Segundo.', 'Terceiro.'] }]);
+assert.equal(p26.analyticalSynthesis, 'Síntese 2026');
 // 2025 sem linha na aba Periodos fica como está no código, mesmo com linha em Indicadores
 assert.equal(periods[1], INITIAL_PERIODS[0]);
 
