@@ -72,3 +72,12 @@ assert.equal(formularioDoAno(dup, indicadores, '2025').sintese, 'segunda');
 assert.equal(planoDeEscrita(dup, indicadores, f)[0].range, 'Periodos!A3:D3');
 
 console.log('Check-editor: ok');
+
+// erros da planilha em linguagem simples; falta de escopo volta ao botão de entrar
+const { erroDaPlanilha } = await import('../src/data/google');
+const escopo = erroDaPlanilha(403, 'Request had insufficient authentication scopes.');
+assert.equal(escopo.status, 401);
+assert.match(escopo.message, /marque a caixa/);
+assert.match(erroDaPlanilha(403, 'The caller does not have permission').message, /permissão de edição/);
+assert.equal(erroDaPlanilha(401, '').status, 401);
+console.log('erros da planilha ok');
