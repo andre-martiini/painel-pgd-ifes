@@ -8,7 +8,7 @@ export const PLANILHA_ID = '1hBkI3wAgTr-WRYs2aavGICHWM_XNdep-u8UvIvpC5fI';
 
 // Tela "Atualizar dados" (endereço do painel + #editar). A lista só decide quem vê o formulário;
 // quem pode gravar é o Google, pelo compartilhamento de edição da planilha.
-export const EDITORES = ['andre.martiini@gmail.com', 'paulaaraujo@ifes.edu.br', 'gilson.costa@ifes.edu.br'];
+export const EDITORES = ['andre.martiini@gmail.com', 'andre.martini@ifes.edu.br', 'paulaaraujo@ifes.edu.br', 'gilson.costa@ifes.edu.br'];
 
 // Login Google pelo Firebase do projeto sgch-ifes (configuração pública por natureza, não é segredo).
 export const FIREBASE = {
