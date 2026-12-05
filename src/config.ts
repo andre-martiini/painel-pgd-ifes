@@ -19,4 +19,4 @@ export const FIREBASE = {
 };
 
 // Chave só da janela de escolha de arquivo do Google (Picker), restrita ao site do painel e à Picker API.
-export const PICKER_CHAVE = '';
+export const PICKER_CHAVE = 'AIzaSyC1PQGuWCuSeQpvJK80aF8WBawrdAhSZYE';
