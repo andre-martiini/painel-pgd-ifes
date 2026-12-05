@@ -80,4 +80,6 @@ assert.equal(escopo.status, 401);
 assert.match(escopo.message, /marque a caixa/);
 assert.match(erroDaPlanilha(403, 'The caller does not have permission').message, /permissão de edição/);
 assert.equal(erroDaPlanilha(401, '').status, 401);
+assert.match(erroDaPlanilha(404, 'Requested entity was not found.').message, /selecione a planilha/);
+assert.match(escopo.message, /arquivos específicos/);
 console.log('erros da planilha ok');

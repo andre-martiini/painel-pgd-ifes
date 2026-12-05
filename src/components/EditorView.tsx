@@ -4,7 +4,7 @@ import { CheckCircle2, LogIn, LogOut, Save, TriangleAlert } from 'lucide-react';
 import { EDITORES } from '../config';
 import { OFFICIAL_2025_INDICATORS } from '../data/initialData';
 import { anosDaPlanilha, formularioDoAno, Formulario, Grade, planoDeEscrita, previa, validar } from '../data/editor';
-import { entrar, ErroPlanilha, gravar, lerAbas, sair } from '../data/google';
+import { entrar, ErroPlanilha, escolherPlanilha, gravar, lerAbas, sair } from '../data/google';
 import { PgdPeriod } from '../types/pgd';
 import { OverviewView } from './OverviewView';
 import { IfesMark } from './IfesMark';
@@ -50,10 +50,18 @@ export function EditorView({ periods }: { periods: PgdPeriod[] }) {
         setErro(`A conta ${s.email} não está autorizada a atualizar o painel.`);
         return;
       }
-      setSessao(s);
       // login vencido no meio da edição: relê a planilha e mantém o que foi digitado
-      if (form) setAbas(await lerAbas(s.token));
-      else await carregar(s.token);
+      const ler = async () => (form ? setAbas(await lerAbas(s.token)) : carregar(s.token));
+      try {
+        await ler();
+      } catch (e) {
+        // primeira vez da conta: a planilha ainda não foi liberada a esta tela
+        if (!(e instanceof ErroPlanilha) || (e.status !== 403 && e.status !== 404)) throw e;
+        if (!(await escolherPlanilha(s.token)))
+          throw new Error('Para continuar, clique em "Entrar com Google" de novo e, na janela do Google, selecione a planilha do painel e clique em Selecionar.');
+        await ler();
+      }
+      setSessao(s);
     } catch (e) {
       falhou(e);
     } finally {
@@ -147,6 +155,7 @@ export function EditorView({ periods }: { periods: PgdPeriod[] }) {
           <div className="max-w-md mx-auto mt-10 p-6 bg-white border border-slate-200 rounded-xl text-center">
             <p className="text-sm text-slate-600 mb-5">
               Área da equipe do PGD. Entre com a conta Google do Ifes autorizada para editar os números do painel.
+              Na primeira vez, o Google pede para você selecionar a planilha do painel.
             </p>
             <button
               type="button"
