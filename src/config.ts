@@ -17,3 +17,6 @@ export const FIREBASE = {
   projectId: 'sgch-ifes',
   appId: '1:520038134228:web:c2227796dd25b84c69e641',
 };
+
+// Chave só da janela de escolha de arquivo do Google (Picker), restrita ao site do painel e à Picker API.
+export const PICKER_CHAVE = 'AIzaSyC1PQGuWCuSeQpvJK80aF8WBawrdAhSZYE';

@@ -3,7 +3,7 @@
 // cabeçalhos e nomes de abas estão protegidos para só o André mudar.
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, inMemoryPersistence, setPersistence, signInWithPopup, signOut } from 'firebase/auth';
-import { FIREBASE, PLANILHA_ID } from '../config';
+import { FIREBASE, PICKER_CHAVE, PLANILHA_ID } from '../config';
 import type { Escrita, Grade } from './editor';
 
 const auth = getAuth(initializeApp(FIREBASE));
@@ -19,9 +19,11 @@ export class ErroPlanilha extends Error {
 export async function entrar(): Promise<{ email: string; token: string }> {
   await pronto;
   const provider = new GoogleAuthProvider();
-  provider.addScope('https://www.googleapis.com/auth/spreadsheets');
-  // 'consent' mostra sempre a tela de permissões: se a pessoa desmarcou a caixa das planilhas
-  // numa vez anterior, o Google não pergunta de novo sozinho.
+  // drive.file = só os arquivos que a pessoa abriu com esta tela (não sensível: sem o aviso de
+  // "app não verificado"). A planilha é liberada uma vez pela janela do Google (escolherPlanilha).
+  provider.addScope('https://www.googleapis.com/auth/drive.file');
+  // 'consent' mostra sempre a tela de permissões: se a pessoa desmarcou a caixa numa vez anterior,
+  // o Google não pergunta de novo sozinho.
   provider.setCustomParameters({ prompt: 'consent select_account' });
   const r = await signInWithPopup(auth, provider);
   const token = GoogleAuthProvider.credentialFromResult(r)?.accessToken;
@@ -46,8 +48,10 @@ export function erroDaPlanilha(status: number, detalhe: string): ErroPlanilha {
   if (status === 403 && /insufficient authentication scopes/i.test(detalhe))
     return new ErroPlanilha(
       401,
-      'O Google não liberou o acesso à planilha. Clique em "Entrar com Google" de novo e, na tela de permissões, marque a caixa "Ver, editar, criar e excluir todas as suas planilhas do Google Planilhas" antes de continuar.',
+      'O Google não liberou o acesso à planilha. Clique em "Entrar com Google" de novo e, na tela de permissões, marque a caixa "Ver, editar, criar e excluir apenas os arquivos específicos do Google Drive que você usa com este app" antes de continuar.',
     );
+  if (status === 404)
+    return new ErroPlanilha(404, 'A planilha do painel ainda não foi liberada para esta tela. Clique em "Entrar com Google" de novo e, na janela do Google, selecione a planilha do painel.');
   if (status === 403) return new ErroPlanilha(403, 'Sua conta ainda não tem permissão de edição na planilha do painel. Peça ao André para compartilhar a planilha com você como editor.');
   return new ErroPlanilha(status, `A planilha recusou (${status}). ${detalhe}`);
 }
@@ -61,3 +65,41 @@ export async function lerAbas(token: string): Promise<{ periodos: Grade; indicad
 
 export const gravar = (token: string, data: Escrita[]) =>
   api(token, '/values:batchUpdate', { method: 'POST', body: JSON.stringify({ valueInputOption: 'USER_ENTERED', data }) });
+
+// Janela do Google (Picker) para a pessoa liberar a planilha do painel a esta tela, uma vez por conta:
+// o Google guarda a liberação e as próximas entradas já leem direto.
+const PROJETO_NUMERO = FIREBASE.appId.split(':')[1];
+let gapiPronto: Promise<void> | undefined;
+function carregarPicker() {
+  return (gapiPronto ??= new Promise<void>((ok, falha) => {
+    const erro = () => {
+      gapiPronto = undefined;
+      falha(new Error('Não foi possível abrir a janela do Google. Confira a internet e tente de novo.'));
+    };
+    const s = document.createElement('script');
+    s.src = 'https://apis.google.com/js/api.js';
+    s.onload = () => (window as any).gapi.load('picker', { callback: ok, onerror: erro });
+    s.onerror = erro;
+    document.head.append(s);
+  }));
+}
+
+export async function escolherPlanilha(token: string): Promise<boolean> {
+  await carregarPicker();
+  const p = (window as any).google.picker;
+  return new Promise((ok) => {
+    new p.PickerBuilder()
+      .setAppId(PROJETO_NUMERO)
+      .setOAuthToken(token)
+      .setDeveloperKey(PICKER_CHAVE)
+      .setLocale('pt-BR')
+      .setTitle('Selecione a planilha do painel do PGD e clique em Selecionar')
+      .addView(new p.DocsView(p.ViewId.SPREADSHEETS).setFileIds(PLANILHA_ID).setMode(p.DocsViewMode.LIST))
+      .setCallback((d: { action: string; docs?: { id: string }[] }) => {
+        if (d.action === p.Action.PICKED) ok(!!d.docs?.some((x) => x.id === PLANILHA_ID));
+        else if (d.action === p.Action.CANCEL) ok(false);
+      })
+      .build()
+      .setVisible(true);
+  });
+}
