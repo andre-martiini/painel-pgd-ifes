@@ -1408,12 +1408,13 @@
             const agora = appState.modules.map((m, i) => m.completed ? i : -1).filter(i => i >= 0);
             const email = usuarioIfes.email.toLowerCase();
             const ref = firebase.firestore().collection("capacitacao_chefias").doc(email);
-            ref.get().then(d => {
+            // transação: se outra aba gravou no meio, a união é refeita (nunca perde conclusão)
+            firebase.firestore().runTransaction(async t => {
+                const d = await t.get(ref);
                 const antes = d.exists && Array.isArray(d.data().modulos) ? d.data().modulos : [];
                 const modulos = Array.from(new Set(antes.concat(agora))).sort();
-                if (d.exists && modulos.length === antes.length) return;
-                if (!modulos.length) return;
-                return ref.set({
+                if (!modulos.length || (d.exists && modulos.length === antes.length)) return;
+                t.set(ref, {
                     email: email,
                     nome: usuarioIfes.displayName || "",
                     modulos: modulos,
