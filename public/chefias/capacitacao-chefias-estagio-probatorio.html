@@ -1528,7 +1528,7 @@
                                                 }
                                             }
                                             return `
-                                                <div onclick="selectQuizOption('${q.id}', ${oIdx})" role="radio" aria-checked="${isSel}" tabindex="0"
+                                                <div onclick="selectQuizOption('${q.id}', ${oIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuizOption('${q.id}', ${oIdx})}" role="radio" aria-checked="${isSel}" tabindex="0"
                                                     class="flex items-start gap-3 p-3 rounded-xl border ${cls} cursor-pointer transition-all select-none">
                                                     <div class="mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? 'border-ifes-green bg-ifes-green' : 'border-slate-400 bg-white'}">
                                                         ${isSel ? '<div class="w-1.5 h-1.5 rounded-full bg-white"></div>' : ''}
@@ -1733,9 +1733,9 @@
         }
 
         // Grava os módulos concluídos somando aos já registrados (reabrir o curso nunca apaga conclusão); falha não trava o curso.
-        function salvarAndamento() {
+        function salvarAndamento(soModulo) {
             if (!usuarioIfes) return;
-            const agora = appState.modules.map((m, i) => m.completed ? i : -1).filter(i => i >= 0);
+            const agora = appState.modules.map((m, i) => m.completed && (soModulo === undefined || soModulo === i) ? i : -1).filter(i => i >= 0);
             const email = usuarioIfes.email.toLowerCase();
             const ref = firebase.firestore().collection("capacitacao_chefias").doc(email);
             // transação: se outra aba gravou no meio, a união é refeita (nunca perde conclusão)
@@ -1758,7 +1758,8 @@
         { const b = document.getElementById("login-btn"); b.classList.remove("hidden"); b.classList.add("flex"); }
 
         const _submitOriginal = submitCurrentQuiz;
-        submitCurrentQuiz = function () { _submitOriginal(); salvarAndamento(); };
+        // no teste só vale o módulo que acabou de ser feito agora (nunca o que veio do progresso guardado de outra pessoa)
+        submitCurrentQuiz = function () { const i = appState.currentModuleIdx; _submitOriginal(); salvarAndamento(i); };
 
         firebase.auth().onAuthStateChanged(u => {
             const label = document.getElementById("login-label");
@@ -1769,7 +1770,11 @@
             }
             usuarioIfes = u;
             label.textContent = u ? "Registrando: " + u.email : "Entrar para registrar";
-            salvarAndamento();
+            // progresso guardado no navegador pertence a quem o fez: só sincroniza se for dono dessa pessoa (ou ainda sem dono)
+            if (u) try {
+                const dono = localStorage.getItem("ifes_ep_dono");
+                if (!dono || dono === u.email.toLowerCase()) { localStorage.setItem("ifes_ep_dono", u.email.toLowerCase()); salvarAndamento(); }
+            } catch (e) { /* sem localStorage: só o teste feito agora é registrado */ }
         });
     </script>
 </body>
