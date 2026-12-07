@@ -271,10 +271,14 @@
             finish() {
                 if (!this.api) return;
                 try {
+                    // curso incompleto sai como "suspend", para o AVA devolver o progresso na próxima abertura
+                    const incompleto = appState.modules.some(m => !m.completed);
                     if (this.version === "1.2") {
+                        if (incompleto) this.api.LMSSetValue("cmi.core.exit", "suspend");
                         this.api.LMSCommit("");
                         this.api.LMSFinish("");
                     } else {
+                        if (incompleto) this.api.SetValue("cmi.exit", "suspend");
                         this.api.Commit("");
                         this.api.Terminate("");
                     }
