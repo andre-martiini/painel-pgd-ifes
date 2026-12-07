@@ -23,6 +23,7 @@ assert.equal(nomes({ funcao: 'todos' }), 'ANA,BIA');
 assert.equal(nomes({ funcao: 'FG-' }), '');
 assert.equal(nomes({ funcao: 'todos', unidade: 'VIT' }), 'BIA');
 assert.equal(nomes({ busca: 'énsino' }), 'ANA');
+assert.equal(nomes({ busca: 'ana2@ifes' }), 'ANA');
 
 // Colar de novo não apaga função nem setor; e-mail alternativo atualiza a mesma pessoa; colado à mão entra como chefia.
 const m = mesclarLista(gravada, lerLista('Ana Maria;ana2@ifes.edu.br\nBia;bia@ifes.edu.br\nCaio;caio@ifes.edu.br;CGP'));

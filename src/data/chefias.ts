@@ -54,7 +54,7 @@ export function filtrar<T extends Chefia>(linhas: T[], f: Filtro): T[] {
     (l) =>
       (f.funcao === 'todos' || (f.funcao === 'com' ? !!l.funcao : f.funcao === 'sem' ? !l.funcao : !!l.funcao?.startsWith(f.funcao))) &&
       (!f.unidade || l.unidade === f.unidade) &&
-      (!busca || semAcento(`${l.nome} ${l.email} ${l.setor}`).includes(busca)),
+      (!busca || semAcento([l.nome, l.email, l.setor, ...(l.outrosEmails ?? [])].join(' ')).includes(busca)),
   );
 }
 
