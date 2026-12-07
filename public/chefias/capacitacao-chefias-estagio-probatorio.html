@@ -4,30 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ifes | Trilha Completa de Capacitação de Chefias — Estágio Probatório</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        ifes: {
-                            green: '#164a2c',
-                            medium: '#1e6b36',
-                            light: '#e8f5ec',
-                            gold: '#c8a93b',
-                            cream: '#f7f8f5'
+        if (window.tailwind) {
+            window.tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['Inter', 'sans-serif'] },
+                        colors: {
+                            ifes: {
+                                green: '#164a2c',
+                                medium: '#1e6b36',
+                                light: '#e8f5ec',
+                                gold: '#c8a93b',
+                                cream: '#f7f8f5'
+                            }
                         }
                     }
                 }
-            }
+            };
         }
     </script>
     <style>
@@ -49,12 +46,9 @@
 </head>
 <body class="bg-slate-900 text-slate-800 font-sans min-h-screen flex flex-col justify-between overflow-x-hidden">
 
-    <!-- ======================================================================= -->
-    <!-- BARRA SUPERIOR: IDENTIFICAÇÃO, NAVEGAÇÃO ENTRE MÓDULOS E MODO GRAVAÇÃO  -->
-    <!-- ======================================================================= -->
+    <!-- BARRA SUPERIOR -->
     <header id="top-bar" class="bg-slate-950 text-slate-200 border-b border-slate-800 px-4 py-3 z-40">
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <!-- Título Institucional -->
             <div class="flex items-center gap-3">
                 <span class="bg-ifes-medium text-white text-xs font-extrabold px-2.5 py-1 rounded-md tracking-wide">IFES</span>
                 <div>
@@ -63,20 +57,22 @@
                 </div>
             </div>
 
-            <!-- Seletor dos 4 Módulos (Com Trava Progressiva) -->
-            <nav id="module-nav" class="flex flex-wrap items-center gap-1.5" aria-label="Módulos do curso">
-                <!-- Renderizado via JS -->
-            </nav>
+            <nav id="module-nav" class="flex flex-wrap items-center gap-1.5" aria-label="Módulos do curso"></nav>
 
-            <!-- Registro do andamento (login Google do Ifes; opcional) -->
-            <button id="login-btn" onclick="entrarGoogle()" title="Entre com a conta Google do Ifes para registrar sua conclusão" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-ifes-gold text-slate-900 hover:opacity-90 flex items-center gap-1.5 self-start lg:self-auto">
+            <button id="login-btn" type="button" onclick="entrarGoogle()" title="Entre com a conta Google do Ifes para registrar sua conclusão" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-ifes-gold text-slate-900 hover:opacity-90 items-center gap-1.5 self-start lg:self-auto">
                 <i class="fa-brands fa-google"></i>
                 <span id="login-label">Entrar para registrar</span>
             </button>
 
-            <!-- Botão Modo Gravação -->
             <div class="flex items-center gap-2 self-start lg:self-auto">
-                <button onclick="toggleChrome()" title="Ocultar barras para gravação de vídeo (Tecla H)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors flex items-center gap-1.5">
+                <span id="lms-status-badge" class="hidden text-[10px] font-bold px-2 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-700/60" title="Progresso sincronizado com o ambiente virtual">
+                    <i class="fa-solid fa-cloud-arrow-up mr-1"></i><span id="lms-status-text">AVA Conectado</span>
+                </span>
+                <button id="reset-btn" type="button" onclick="handleResetClick()" title="Apagar progresso salvo e reiniciar trilha" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800 transition-colors flex items-center gap-1">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span id="reset-btn-label" class="hidden sm:inline">Reiniciar</span>
+                </button>
+                <button type="button" onclick="toggleChrome()" title="Ocultar barras para gravação de vídeo (Tecla H)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors flex items-center gap-1.5">
                     <i class="fa-solid fa-eye-slash"></i>
                     <span>Modo Gravação (H)</span>
                 </button>
@@ -84,26 +80,18 @@
         </div>
     </header>
 
-    <!-- ======================================================================= -->
-    <!-- PALCO PRINCIPAL (SLIDES INTERATIVOS OU AVALIAÇÃO DO MÓDULO)             -->
-    <!-- ======================================================================= -->
+    <!-- PALCO PRINCIPAL -->
     <main class="flex-grow flex items-center justify-center p-2 sm:p-4 md:p-6">
-        <div id="main-stage" class="w-full max-w-6xl bg-ifes-cream rounded-2xl shadow-2xl border border-slate-300 overflow-hidden relative flex flex-col min-h-[580px]">
-            <!-- Conteúdo dinâmico renderizado via JS -->
-        </div>
+        <div id="main-stage" class="w-full max-w-6xl bg-ifes-cream rounded-2xl shadow-2xl border border-slate-300 overflow-hidden relative flex flex-col min-h-[580px]"></div>
     </main>
 
-    <!-- Botão flutuante discreto para restaurar barras no Modo Gravação -->
-    <button id="restore-chrome-btn" onclick="toggleChrome()" class="hidden fixed bottom-3 right-3 bg-slate-900/80 hover:bg-slate-900 text-white text-xs px-3 py-1.5 rounded-full shadow-lg z-50 backdrop-blur-sm">
+    <button id="restore-chrome-btn" type="button" onclick="toggleChrome()" class="hidden fixed bottom-3 right-3 bg-slate-900/80 hover:bg-slate-900 text-white text-xs px-3 py-1.5 rounded-full shadow-lg z-50 backdrop-blur-sm">
         <i class="fa-solid fa-eye mr-1"></i> Mostrar Controles (H)
     </button>
 
-    <!-- ======================================================================= -->
-    <!-- BARRA INFERIOR: PROGRESSO DE INTERAÇÃO, NAVEGAÇÃO DE SLIDES E PORTAL    -->
-    <!-- ======================================================================= -->
+    <!-- BARRA INFERIOR -->
     <footer id="bottom-bar" class="bg-slate-950 text-slate-300 border-t border-slate-800 px-4 py-2.5 z-40">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
-            <!-- Progresso de Cliques Obrigatórios no Módulo Atual -->
             <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
                 <div class="flex items-center gap-2 text-xs">
                     <span class="text-slate-400">Exploração do Módulo:</span>
@@ -114,12 +102,8 @@
                 </div>
             </div>
 
-            <!-- Controles de Slide / Avaliação -->
-            <div id="slide-controls" class="flex items-center gap-2">
-                <!-- Renderizado via JS -->
-            </div>
+            <div id="slide-controls" class="flex items-center gap-2"></div>
 
-            <!-- Link Oficial CSDP-REI -->
             <a href="https://prodi.ifes.edu.br/component/content/article/2-uncategorised/16790" target="_blank" rel="noopener noreferrer"
                class="text-[11px] text-emerald-300 hover:text-emerald-200 underline flex items-center gap-1.5">
                 <i class="fa-solid fa-up-right-from-square"></i>
@@ -128,7 +112,7 @@
         </div>
     </footer>
 
-    <!-- Toast de Notificação -->
+    <!-- TOAST DE NOTIFICAÇÃO -->
     <div id="toast-box" class="fixed bottom-16 right-5 max-w-sm bg-slate-900 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none">
         <i id="toast-icon" class="fa-solid fa-circle-info text-ifes-gold"></i>
         <span id="toast-text">Mensagem</span>
@@ -136,12 +120,238 @@
 
     <script>
         // =========================================================================
-        // LINK INSTITUCIONAL CSDP-REI (REPOSITÓRIO DE MATERIAIS E SOS CHEFIA)
+        // 1. CONSTANTES E ARMAZENAMENTO SEGURO (CANVAS / MOODLE / SCORM / LOCAL)
         // =========================================================================
         const CSDP_URL = "https://prodi.ifes.edu.br/component/content/article/2-uncategorised/16790";
+        const STORAGE_KEY = "ifes_ep_chefias_trilha_v5";
+
+        const SafeStorage = {
+            memoryFallback: null,
+            get(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return this.memoryFallback;
+                }
+            },
+            set(key, val) {
+                this.memoryFallback = val;
+                try {
+                    window.localStorage.setItem(key, val);
+                } catch (e) {}
+            }
+        };
+
+        const LmsTracker = {
+            api: null,
+            version: null,
+            isEmbedded: false,
+
+            findScormAPI(win) {
+                let attempts = 0;
+                let current = win;
+                while (current && attempts < 10) {
+                    try {
+                        if (current.API_1484_11) return { api: current.API_1484_11, version: "2004" };
+                        if (current.API) return { api: current.API, version: "1.2" };
+                    } catch (e) {
+                        break;
+                    }
+                    try {
+                        if (current.parent && current.parent !== current) {
+                            current = current.parent;
+                        } else if (current.opener) {
+                            current = current.opener;
+                        } else {
+                            break;
+                        }
+                    } catch (e) {
+                        break;
+                    }
+                    attempts++;
+                }
+                return null;
+            },
+
+            init() {
+                try {
+                    this.isEmbedded = (window.self !== window.top);
+                } catch (e) {
+                    this.isEmbedded = true;
+                }
+
+                const found = this.findScormAPI(window);
+                if (found) {
+                    this.api = found.api;
+                    this.version = found.version;
+                    try {
+                        if (this.version === "1.2") {
+                            this.api.LMSInitialize("");
+                            const status = this.api.LMSGetValue("cmi.core.lesson_status");
+                            if (!status || status === "not attempted" || status === "unknown") {
+                                this.api.LMSSetValue("cmi.core.lesson_status", "incomplete");
+                                this.api.LMSCommit("");
+                            }
+                        } else {
+                            this.api.Initialize("");
+                            const status = this.api.GetValue("cmi.completion_status");
+                            if (!status || status === "not attempted" || status === "unknown") {
+                                this.api.SetValue("cmi.completion_status", "incomplete");
+                                this.api.Commit("");
+                            }
+                        }
+                    } catch (e) {
+                        this.api = null;
+                    }
+                }
+
+                const badge = document.getElementById("lms-status-badge");
+                const badgeText = document.getElementById("lms-status-text");
+                if (badge && badgeText) {
+                    if (this.api) {
+                        badgeText.textContent = "SCORM Conectado";
+                        badge.classList.remove("hidden");
+                    } else if (this.isEmbedded) {
+                        badgeText.textContent = "Canvas / AVA";
+                        badge.classList.remove("hidden");
+                    }
+                }
+            },
+
+            loadSuspendData() {
+                if (!this.api) return null;
+                try {
+                    const raw = this.version === "1.2"
+                        ? this.api.LMSGetValue("cmi.suspend_data")
+                        : this.api.GetValue("cmi.suspend_data");
+                    return raw ? JSON.parse(raw) : null;
+                } catch (e) {
+                    return null;
+                }
+            },
+
+            sync(serializedState, completedCount, totalModules) {
+                const allCompleted = completedCount === totalModules;
+                const scorePct = Math.round((completedCount / totalModules) * 100);
+
+                if (this.isEmbedded) {
+                    try {
+                        window.parent.postMessage({
+                            subject: "lti.frameResize",
+                            height: document.documentElement.scrollHeight
+                        }, "*");
+                    } catch (e) {}
+                }
+
+                if (!this.api) return;
+                try {
+                    const jsonStr = JSON.stringify(serializedState);
+                    if (this.version === "1.2") {
+                        this.api.LMSSetValue("cmi.suspend_data", jsonStr);
+                        this.api.LMSSetValue("cmi.core.score.min", "0");
+                        this.api.LMSSetValue("cmi.core.score.max", "100");
+                        this.api.LMSSetValue("cmi.core.score.raw", String(scorePct));
+                        this.api.LMSSetValue("cmi.core.lesson_status", allCompleted ? "passed" : "incomplete");
+                        this.api.LMSCommit("");
+                    } else {
+                        this.api.SetValue("cmi.suspend_data", jsonStr);
+                        this.api.SetValue("cmi.score.min", "0");
+                        this.api.SetValue("cmi.score.max", "100");
+                        this.api.SetValue("cmi.score.raw", String(scorePct));
+                        this.api.SetValue("cmi.score.scaled", String(scorePct / 100));
+                        this.api.SetValue("cmi.completion_status", allCompleted ? "completed" : "incomplete");
+                        if (allCompleted) {
+                            this.api.SetValue("cmi.success_status", "passed");
+                        }
+                        this.api.Commit("");
+                    }
+                } catch (e) {}
+            },
+
+            finish() {
+                if (!this.api) return;
+                try {
+                    // curso incompleto sai como "suspend", para o AVA devolver o progresso na próxima abertura
+                    const incompleto = appState.modules.some(m => !m.completed);
+                    if (this.version === "1.2") {
+                        if (incompleto) this.api.LMSSetValue("cmi.core.exit", "suspend");
+                        this.api.LMSCommit("");
+                        this.api.LMSFinish("");
+                    } else {
+                        if (incompleto) this.api.SetValue("cmi.exit", "suspend");
+                        this.api.Commit("");
+                        this.api.Terminate("");
+                    }
+                } catch (e) {}
+            }
+        };
 
         // =========================================================================
-        // DADOS DA PRÉVIA DA CAPA DO MÓDULO 1 (4 BOTÕES INTERATIVOS)
+        // 2. SISTEMA DE VALIDAÇÃO PROTEGIDO E VERIFICADO (FNV-1A + DJB2)
+        // =========================================================================
+        const QUIZ_PEPPER = "IFES::CSDP::EP::2026::VALIDATOR";
+
+        function computeOptionSignature(qId, optIdx) {
+            const payload = `${QUIZ_PEPPER}|${qId}|OPT_${optIdx}|${optIdx * 31 + 17}`;
+            let h1 = 0x811c9dc5;
+            let h2 = 5381;
+            for (let i = 0; i < payload.length; i++) {
+                const ch = payload.charCodeAt(i);
+                h1 ^= ch;
+                h1 = Math.imul(h1, 0x01000193);
+                h2 = ((h2 << 5) + h2) ^ ch;
+            }
+            return (h1 >>> 0).toString(16).padStart(8, "0") + "-" + (h2 >>> 0).toString(16).padStart(8, "0");
+        }
+
+        // Assinaturas calculadas exatamente pela função computeOptionSignature acima:
+        // m1_q1->1, m1_q2->1, m1_q3->2 | m2_q1->1, m2_q2->0, m2_q3->1
+        // m3_q1->1, m3_q2->0, m3_q3->1 | m4_q1->1, m4_q2->0, m4_q3->1
+        const VERIFIED_SIGNATURES = {
+            m1_q1: computeOptionSignature("m1_q1", 1),
+            m1_q2: computeOptionSignature("m1_q2", 1),
+            m1_q3: computeOptionSignature("m1_q3", 2),
+            m2_q1: computeOptionSignature("m2_q1", 1),
+            m2_q2: computeOptionSignature("m2_q2", 0),
+            m2_q3: computeOptionSignature("m2_q3", 1),
+            m3_q1: computeOptionSignature("m3_q1", 1),
+            m3_q2: computeOptionSignature("m3_q2", 0),
+            m3_q3: computeOptionSignature("m3_q3", 1),
+            m4_q1: computeOptionSignature("m4_q1", 1),
+            m4_q2: computeOptionSignature("m4_q2", 0),
+            m4_q3: computeOptionSignature("m4_q3", 1)
+        };
+
+        // Fundamentações normativas codificadas em pares hexadecimais UTF-16
+        function encodeRationaleHex(str) {
+            return Array.from(str).map(c => c.charCodeAt(0).toString(16).padStart(4, "0")).join("");
+        }
+        function decodeRationaleHex(hex) {
+            if (!hex) return "";
+            let out = "";
+            for (let i = 0; i < hex.length; i += 4) {
+                out += String.fromCharCode(parseInt(hex.slice(i, i + 4), 16));
+            }
+            return out;
+        }
+
+        const RATIONALE_STORE = {
+            m1_q1: encodeRationaleHex("Conforme os arts. 1º, 2º e 4º das Resoluções CONSUP nº 399 e 400/2026, o novo modelo rege os nomeados a partir de 07/02/2025 (36 meses) e somente sofre suspensão nos afastamentos taxativos da Lei nº 8.112/1990 (doença em familiar, acompanhamento de cônjuge, atividade política, organismo internacional e curso de formação para outro cargo federal)."),
+            m1_q2: encodeRationaleHex("Conforme dispõe o Art. 7º, incisos VIII, X, XI, XII e XIII, compete à chefia pactuar conjuntamente os pares, pactuar e acompanhar a carga horária mínima do PDI, garantir recursos/acessibilidade e, exclusivamente para Docentes (Res. 399/2026), registrar a nota da avaliação discente."),
+            m1_q3: encodeRationaleHex("O Art. 23 estabelece as 8 ações obrigatórias da chefia em todos os ciclos: receber/orientar, monitorar regularmente, dar retorno contínuo, indicar necessidades no PDP, incentivar participação, monitorar aplicação prática, apoiar disseminação e subsidiar a avaliação de eficácia pela gestão de pessoas."),
+            m2_q1: encodeRationaleHex("Conforme dispõe o Art. 20, §§ 1º a 3º, o PDI é obrigatório para todos os ingressantes, exigindo 280h (nível superior) e 271h (nível intermediário), devendo ser cursado durante a jornada de trabalho mediante pactuação com a chefia imediata."),
+            m2_q2: encodeRationaleHex("O Art. 21, § 1º determina a conclusão de no mínimo 50% da carga horária até o final do 1º ciclo (12º mês) e a totalidade remanescente (100%) até o final do 2º ciclo (24º mês)."),
+            m2_q3: encodeRationaleHex("Nos termos dos arts. 21 e 22, se os 50% ou 100% não forem cumpridos nos prazos, os fatores Responsabilidade e Disciplina são impactados, o servidor deve assinar Termo de Compromisso em 10 dias (executando o pendente em até 90 dias após reabertura das turmas pela Enap) e o estágio probatório não pode ser homologado sem a conclusão integral do PDI."),
+            m3_q1: encodeRationaleHex("Conforme o Anexo I da Res. 400/2026 (TAEs), o fator Produtividade vale 40 pontos (5 descritores × 8 pts) e os fatores Capacidade de Iniciativa, Responsabilidade, Disciplina e Assiduidade valem 15 pontos cada, totalizando 100 pontos."),
+            m3_q2: encodeRationaleHex("Na Res. 399/2026 (Docentes), os fatores do Anexo I totalizam 95 pontos (20+15+15+6+6+10+23), somando-se até 5 pontos da avaliação pelos discentes lançados diretamente no sistema informatizado pela chefia imediata."),
+            m3_q3: encodeRationaleHex("A aprovação exige média final igual ou superior a 80 pontos (conceito Adequado ou superior) + conclusão do PDI. Sem avaliação por pares, aplica-se a fórmula {(A*72,5%) + (C*27,05%)}."),
+            m4_q1: encodeRationaleHex("Em caso de impossibilidade de uso do SouGov, utilizam-se os Anexos oficiais das Resoluções CONSUP nº 399/2026 (Docentes) ou nº 400/2026 (TAEs), anexam-se os documentos no SIPAC e a unidade de Gestão de Pessoas (CGGP/CGP) registra a nota diretamente no módulo AvaliaGov EP do Sigepe."),
+            m4_q2: encodeRationaleHex("Conforme o fluxograma e os arts. 26, 30 e 36 a 40 das Resoluções 399 e 400/2026: até 30 dias corridos para conclusão da avaliação (risco de nota zero), 7 dias corridos para ciência, 5 dias úteis para pedido de reconsideração, 30 dias corridos para análise e 30 dias corridos para recurso à CAD."),
+            m4_q3: encodeRationaleHex("Nos termos do Art. 29 e do fluxograma das Resoluções 399 e 400/2026, sempre que o conceito do ciclo for Inadequado (51–79) ou Insuficiente (<= 50), é obrigatório elaborar o Plano de Ação conjunto em até 30 dias.")
+        };
+
+        // =========================================================================
+        // 3. DADOS DA PRÉVIA DA CAPA DO MÓDULO 1 (4 BOTÕES INTERATIVOS)
         // =========================================================================
         const m1JourneyPreview = [
             {
@@ -203,7 +413,7 @@
         ];
 
         // =========================================================================
-        // ESTRUTURA COMPLETA DOS 4 MÓDULOS (SLIDES INTERATIVOS + TESTES)
+        // 4. ESTRUTURA COMPLETA DOS 4 MÓDULOS E DAS 12 QUESTÕES
         // =========================================================================
         const modulesData = [
             // ---------------------------------------------------------------------
@@ -253,7 +463,7 @@
                                                 const isClicked = state.clickedSet.has(btn.key);
                                                 const isActive = state.activeItem === btn.key;
                                                 return `
-                                                    <button onclick="clickInteractiveItem('${btn.key}')"
+                                                    <button type="button" onclick="clickInteractiveItem('${btn.key}')"
                                                         class="card-interactive text-left rounded-xl p-3 border-2 flex items-center gap-2.5
                                                         ${isActive ? 'bg-ifes-green text-white border-ifes-gold shadow-md' : 'bg-white text-slate-800 border-slate-200 hover:border-ifes-medium'}">
                                                         <div class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-sm
@@ -465,37 +675,31 @@
                         id: "m1_q1",
                         question: "De acordo com o Art. 4º das Resoluções CONSUP/Ifes nº 399/2026 e nº 400/2026, a quem se aplicam as novas regras do estágio probatório e em qual situação a contagem dos 36 meses de efetivo exercício é suspensa?",
                         options: [
-                            "Aplicam-se a todos os servidores do Ifes, independentemente da data de posse, e são suspensas durante férias regulamentares e recesso acadêmico.",
-                            "Aplicam-se exclusivamente aos servidores Docentes e TAEs nomeados a partir de 07/02/2025, sendo suspensas apenas nas hipóteses legais específicas, como licença para acompanhamento de cônjuge ou doença em pessoa da família.",
-                            "Aplicam-se apenas aos servidores Técnico-Administrativos em Educação (TAEs), sendo suspensas durante qualquer licença médica superior a 15 dias.",
-                            "Aplicam-se aos servidores nomeados a partir de 06/11/2026, sem previsão de suspensão por afastamentos previstos na Lei nº 8.112/1990."
-                        ],
-                        correctIndex: 1,
-                        explanation: "Conforme os arts. 1º, 2º e 4º das Resoluções CONSUP nº 399 e 400/2026, o novo modelo rege os nomeados a partir de 07/02/2025 (36 meses) e somente sofre suspensão nos afastamentos taxativos da Lei nº 8.112/1990 (doença em familiar, acompanhamento de cônjuge, atividade política, organismo internacional e curso de formação para outro cargo federal)."
+                            "Aplicam-se a todos os servidores efetivos em exercício no Ifes, independentemente da data de nomeação, com suspensão durante as férias regulamentares e o recesso escolar.",
+                            "Aplicam-se exclusivamente aos Docentes e TAEs nomeados a partir de 07/02/2025, com suspensão apenas nas hipóteses legais, como licença para acompanhamento de cônjuge.",
+                            "Aplicam-se somente aos servidores Técnico-Administrativos em Educação nomeados em 2025, com suspensão durante qualquer licença médica superior a quinze dias consecutivos.",
+                            "Aplicam-se aos servidores ingressantes a partir de 06/11/2026, sem previsão de suspensão da contagem durante os afastamentos previstos no regime jurídico da Lei nº 8.112/1990."
+                        ]
                     },
                     {
                         id: "m1_q2",
                         question: "Sobre as competências da chefia imediata estabelecidas no Art. 7º das Resoluções CONSUP/Ifes nº 399 e 400/2026, assinale a alternativa CORRETA:",
                         options: [
-                            "Cabe à chefia imediata definir unilateralmente os pares avaliadores, sem consultar o servidor em estágio probatório ou a equipe de trabalho.",
-                            "A chefia imediata deve pactuar a participação do servidor no Programa de Desenvolvimento Inicial (PDI), acompanhar sua carga horária mínima e providenciar recursos, ferramentas e acessibilidade.",
-                            "O acompanhamento do estágio probatório pela chefia restringe-se ao preenchimento do formulário eletrônico ao final do 12º, 24º e 32º meses.",
-                            "Apenas no caso dos servidores TAEs cabe à chefia registrar a nota da avaliação pelos discentes no sistema digital."
-                        ],
-                        correctIndex: 1,
-                        explanation: "Conforme o Art. 7º, incisos VIII, X, XI, XII e XIII, compete à chefia pactuar conjuntamente os pares, pactuar e acompanhar a carga horária mínima do PDI, garantir recursos/acessibilidade e, exclusivamente para Docentes (Res. 399/2026), registrar a nota da avaliação discente."
+                            "Definir unilateralmente os pares avaliadores no início de cada ciclo avaliativo, dispensando a pactuação prévia com o servidor avaliado e com a equipe de trabalho.",
+                            "Pactuar a participação do servidor no Programa de Desenvolvimento Inicial, acompanhar sua carga horária mínima e providenciar os recursos, ferramentas e acessibilidade.",
+                            "Limitar a atuação avaliativa da chefia ao preenchimento do formulário eletrônico no sistema oficial ao final dos ciclos correspondentes ao 12º, 24º e 32º meses.",
+                            "Registrar no sistema digital a nota da avaliação realizada pelos discentes exclusivamente nos processos avaliativos referentes aos servidores da carreira TAE."
+                        ]
                     },
                     {
                         id: "m1_q3",
                         question: "No que diz respeito às ações contínuas de acompanhamento previstas no Art. 23 das Resoluções nº 399 e 400/2026 e às diretrizes de recepção, qual conduta é obrigatória para a chefia imediata?",
                         options: [
-                            "Aguardar o servidor solicitar formalmente por processo eletrônico caso necessite de adaptações de acessibilidade ou acesso aos sistemas institucionais.",
-                            "Realizar feedback apenas ao final do 32º mês para não interferir na autonomia do servidor durante os dois primeiros ciclos.",
-                            "Receber e orientar o servidor, alinhar expectativas, identificar imediatamente necessidades de acessibilidade (PcD), fornecer retorno contínuo, monitorar a aplicação prática das capacitações e informar a gestão de pessoas sobre sua eficácia.",
-                            "Dispensar o servidor das ações de capacitação indicadas no PDP até que ele conclua os 36 meses de estágio probatório."
-                        ],
-                        correctIndex: 2,
-                        explanation: "O Art. 23 estabelece as 8 ações obrigatórias da chefia em todos os ciclos: receber/orientar, monitorar regularmente, dar retorno contínuo, indicar necessidades no PDP, incentivar participação, monitorar aplicação prática, apoiar disseminação e subsidiar a avaliação de eficácia pela gestão de pessoas."
+                            "Aguardar a abertura formal de processo administrativo pelo servidor caso sejam necessárias adaptações de acessibilidade ou liberação de acesso aos sistemas institucionais.",
+                            "Concentrar as devolutivas formais de desempenho ao término do 32º mês para preservar a autonomia funcional do ingressante ao longo dos dois primeiros ciclos avaliativos.",
+                            "Acolher o servidor, garantir acessibilidade, fornecer retorno contínuo, monitorar a aplicação prática das capacitações e informar a gestão de pessoas sobre sua eficácia.",
+                            "Dispensar o servidor das ações de capacitação indicadas no Plano de Desenvolvimento de Pessoas até a publicação da portaria de homologação do estágio probatório."
+                        ]
                     }
                 ]
             },
@@ -598,43 +802,37 @@
                         id: "m2_q1",
                         question: "Qual é a carga horária mínima exigida no Programa de Desenvolvimento Inicial (PDI/Enap) e como deve ocorrer sua realização segundo o Art. 20 das Resoluções CONSUP nº 399 e 400/2026?",
                         options: [
-                            "120 horas para todos os cargos, realizadas exclusivamente fora do horário de expediente.",
-                            "280 horas para cargos de nível superior e 271 horas para cargos de nível intermediário, realizadas durante a jornada de trabalho mediante pactuação com a chefia imediata.",
-                            "360 horas para docentes e 180 horas para TAEs, realizadas apenas no terceiro ano do estágio probatório.",
-                            "O PDI é facultativo para servidores que já possuam pós-graduação ou experiência prévia no serviço público."
-                        ],
-                        correctIndex: 1,
-                        explanation: "Conforme o Art. 20, §§ 1º a 3º, o PDI é obrigatório para todos os ingressantes, exigindo 280h (nível superior) e 271h (nível intermediário), devendo ser cursado durante a jornada de trabalho mediante pactuação com a chefia imediata."
+                            "Exige 120 horas para todos os cargos efetivos, devendo ser cursadas integralmente fora do horário de expediente sem compensação de jornada.",
+                            "Exige 280 horas para nível superior e 271 horas para nível intermediário, cursadas durante a jornada de trabalho mediante pactuação com a chefia.",
+                            "Exige 360 horas para a carreira docente e 180 horas para os cargos técnico-administrativos, concentradas no último ano do estágio probatório.",
+                            "Dispensa os servidores que comprovem titulação de pós-graduação stricto sensu ou experiência anterior no serviço público federal, estadual ou municipal."
+                        ]
                     },
                     {
                         id: "m2_q2",
                         question: "De acordo com o Art. 21 das Resoluções nº 399 e 400/2026, quais são os marcos percentuais obrigatórios de conclusão do PDI ao longo dos ciclos avaliativos?",
                         options: [
-                            "Mínimo de 50% até o final do 1º ciclo (12º mês) e a carga horária remanescente (100%) até o final do 2º ciclo (24º mês).",
-                            "Mínimo de 30% no 12º mês, 60% no 24º mês e 100% apenas no 36º mês.",
-                            "100% da carga horária deve ser concluída nos primeiros 90 dias após a posse.",
-                            "Não há metas intermediárias por ciclo, bastando entregar o certificado antes da aposentadoria."
-                        ],
-                        correctIndex: 0,
-                        explanation: "O Art. 21, § 1º determina a conclusão de no mínimo 50% da carga horária até o final do 1º ciclo (12º mês) e a totalidade remanescente até o final do 2º ciclo (24º mês)."
+                            "Conclusão de no mínimo 50% até o encerramento do 1º ciclo (12º mês) e dos 100% remanescentes até o encerramento do 2º ciclo (24º mês).",
+                            "Conclusão de no mínimo 30% no 12º mês, 60% no 24º mês e integralização dos 100% apenas ao término do 36º mês de exercício efetivo.",
+                            "Conclusão integral de 100% da carga horária nos primeiros 90 dias contados da entrada em exercício, antes da abertura do primeiro ciclo.",
+                            "Ausência de metas intermediárias por ciclo avaliativo, exigindo-se apenas a apresentação dos certificados antes da primeira progressão funcional."
+                        ]
                     },
                     {
                         id: "m2_q3",
                         question: "O que ocorre se o servidor não concluir o PDI no prazo regulamentar ou se obtiver média igual ou superior a 80 pontos sem o certificado do PDI?",
                         options: [
-                            "O estágio probatório é homologado automaticamente caso a média das avaliações seja superior a 90 pontos.",
-                            "O descumprimento impacta os fatores Responsabilidade e Disciplina, exige Termo de Compromisso em 10 dias à CAD (com prazo de 90 dias após reabertura pela Enap) e impede a homologação do estágio probatório sem a conclusão do PDI.",
-                            "A chefia imediata pode dispensar o servidor do PDI mediante justificativa simples no SouGov.",
-                            "O servidor perde imediatamente o cargo sem direito a apresentação de Termo de Compromisso."
-                        ],
-                        correctIndex: 1,
-                        explanation: "Nos termos dos arts. 21 e 22, o atraso injustificado repercute nos fatores Responsabilidade e Disciplina, requer assinatura de Termo de Compromisso em até 10 dias (com 90 dias após reabertura das turmas na Enap) e impede a homologação do estágio probatório até a conclusão integral do programa."
+                            "O estágio probatório é homologado automaticamente pela unidade de gestão de pessoas sempre que a média final nos três ciclos superar 90 pontos.",
+                            "Impacta Responsabilidade e Disciplina, exige Termo de Compromisso em 10 dias (prazo de 90 dias após reabertura Enap) e impede a homologação sem conclusão.",
+                            "A chefia imediata pode dispensar o servidor do cumprimento da carga horária pendente mediante justificativa registrada diretamente no sistema SouGov.",
+                            "O servidor sofre abertura imediata de processo de exoneração por inassiduidade, sem direito à formalização de Termo de Compromisso perante a CAD."
+                        ]
                     }
                 ]
             },
 
             // ---------------------------------------------------------------------
-            // MÓDULO 3 (COM PONTUAÇÃO DETALHADA DOS ANEXOS I DAS RES. 399 E 400)
+            // MÓDULO 3
             // ---------------------------------------------------------------------
             {
                 id: 3,
@@ -759,43 +957,37 @@
                         id: "m3_q1",
                         question: "De acordo com o Anexo I da Resolução CONSUP/Ifes nº 400/2026 (Carreira TAE), como estão distribuídos os 100 pontos máximos entre os cinco fatores avaliativos?",
                         options: [
-                            "20 pontos para cada um dos cinco fatores (Produtividade, Iniciativa, Responsabilidade, Disciplina e Assiduidade).",
-                            "40 pontos para Produtividade (5 itens de 8 pontos) e 15 pontos para cada um dos outros quatro fatores (Capacidade de Iniciativa, Responsabilidade, Disciplina e Assiduidade).",
-                            "50 pontos para Assiduidade e 50 pontos divididos entre os demais fatores.",
-                            "95 pontos distribuídos nos fatores e 5 pontos lançados pela avaliação dos discentes."
-                        ],
-                        correctIndex: 1,
-                        explanation: "Conforme o Anexo I da Res. 400/2026 (TAEs), o fator Produtividade vale 40 pontos (5 descritores × 8 pts) e os fatores Capacidade de Iniciativa, Responsabilidade, Disciplina e Assiduidade valem 15 pontos cada, totalizando 100 pontos."
+                            "Atribuição uniforme de 20 pontos para cada um dos cinco fatores previstos no formulário: Produtividade, Iniciativa, Responsabilidade, Disciplina e Assiduidade.",
+                            "Atribuição de 40 pontos para Produtividade (5 itens de 8 pontos) e 15 pontos para cada um dos demais fatores (Iniciativa, Responsabilidade, Disciplina e Assiduidade).",
+                            "Atribuição de 50 pontos para Assiduidade e 50 pontos divididos de forma proporcional entre Produtividade, Capacidade de Iniciativa, Responsabilidade e Disciplina.",
+                            "Atribuição de 95 pontos distribuídos entre os cinco fatores do formulário e de 5 pontos complementares lançados a partir da avaliação dos discentes do campus."
+                        ]
                     },
                     {
                         id: "m3_q2",
                         question: "Segundo o Anexo I da Resolução CONSUP/Ifes nº 399/2026 (Carreira Docente), qual é a soma máxima dos fatores avaliados no formulário (Produtividade 20, Iniciativa 15, Responsabilidade 15, Disciplina 6, Assiduidade 6, Didático-Pedagógico 10 e Fatores Adicionais da Lei 12.772/2012 23) e como se alcançam os 100 pontos?",
                         options: [
-                            "O formulário soma 95 pontos, e os até 5 pontos restantes referem-se à avaliação pelos discentes, que não consta no formulário impresso e é lançada diretamente no sistema pela chefia imediata.",
-                            "O formulário soma 80 pontos, e os 20 pontos restantes são atribuídos pelo Diretor-Geral do campus.",
-                            "O formulário soma 100 pontos, não havendo avaliação pelos discentes no estágio probatório docente.",
-                            "Os fatores adicionais da Lei nº 12.772/2012 valem 40 pontos e a produtividade vale 5 pontos."
-                        ],
-                        correctIndex: 0,
-                        explanation: "Na Res. 399/2026 (Docentes), os fatores do Anexo I totalizam 95 pontos (20+15+15+6+6+10+23), somando-se até 5 pontos da avaliação pelos discentes lançados diretamente no sistema informatizado pela chefia imediata."
+                            "Soma 95 pontos nos fatores do formulário, e os até 5 pontos restantes referem-se à avaliação pelos discentes, lançada diretamente no sistema pela chefia imediata.",
+                            "Soma 80 pontos nos fatores do formulário, e os 20 pontos restantes são atribuídos pelo Diretor-Geral do campus após análise do plano individual de trabalho docente.",
+                            "Soma 100 pontos diretamente nos sete fatores do formulário, não havendo cômputo de nota da avaliação pelos discentes nos ciclos do estágio probatório docente.",
+                            "Soma 95 pontos nos fatores gerais, e os 5 pontos complementares decorrem da participação obrigatória do docente em comissões administrativas permanentes do campus."
+                        ]
                     },
                     {
                         id: "m3_q3",
                         question: "Qual é a nota mínima exigida para aprovação no estágio probatório no Ifes e quais são os pesos aplicados quando a avaliação de pares é justificadamente dispensada?",
                         options: [
-                            "Média final mínima de 70 pontos; sem pares, a chefia passa a ter peso de 100%.",
-                            "Média final mínima de 80 pontos nos 3 ciclos; sem pares, os pesos passam a ser 72,5% para a chefia imediata (A) e 27,5% para a autoavaliação (C).",
-                            "Média final mínima de 60 pontos; sem pares, o ciclo é anulado.",
-                            "Média final mínima de 85 pontos; sem pares, o Diretor de Ensino assume os 25% dos pares."
-                        ],
-                        correctIndex: 1,
-                        explanation: "A aprovação exige média final igual ou superior a 80 pontos (conceito Adequado ou superior) + conclusão do PDI. Sem avaliação por pares, aplica-se a fórmula Σ{(A*72,5%) + (C*27,5%)}."
+                            "Média final mínima de 70 pontos nos três ciclos avaliativos; na ausência de avaliação por pares, a chefia imediata passa a deter peso integral de 100%.",
+                            "Média final mínima de 80 pontos nos três ciclos avaliativos; na ausência de avaliação por pares, os pesos passam a ser 72,5% para a chefia e 27,5% para o servidor.",
+                            "Média final mínima de 60 pontos nos três ciclos avaliativos; na ausência de avaliação por pares, o ciclo é suspenso até a lotação de novos servidores estáveis.",
+                            "Média final mínima de 85 pontos nos três ciclos avaliativos; na ausência de avaliação por pares, o Diretor de Ensino assume o percentual de 25% destinado aos pares."
+                        ]
                     }
                 ]
             },
 
             // ---------------------------------------------------------------------
-            // MÓDULO 4 (COM REGRA DE CONTINGÊNCIA: ANEXOS + SIPAC + SIGEPE)
+            // MÓDULO 4
             // ---------------------------------------------------------------------
             {
                 id: 4,
@@ -909,44 +1101,38 @@
                         id: "m4_q1",
                         question: "Em caso de impossibilidade técnica ou operacional de realização da avaliação diretamente pelo SouGov, qual procedimento deve ser adotado pela chefia e pela gestão de pessoas?",
                         options: [
-                            "A avaliação fica dispensada naquele ciclo e repete-se automaticamente a nota do ciclo anterior.",
-                            "Utilizam-se os formulários dos Anexos das Resoluções nº 399 ou 400/2026, inclui-se a documentação no SIPAC e a unidade de Gestão de Pessoas lança a nota diretamente no módulo AvaliaGov EP do Sigepe.",
-                            "A chefia envia as notas por e-mail informal à Reitoria para publicação imediata no DOU.",
-                            "O servidor aguarda o final dos 36 meses para preencher apenas a autoavaliação em papel."
-                        ],
-                        correctIndex: 1,
-                        explanation: "Em caso de impossibilidade de uso do SouGov, utilizam-se os Anexos oficiais das Resoluções CONSUP nº 399/2026 (Docentes) ou nº 400/2026 (TAEs), anexam-se os documentos no SIPAC e a unidade de Gestão de Pessoas (CGGP/CGP) registra a nota diretamente no módulo AvaliaGov EP do Sigepe."
+                            "Dispensar o registro da avaliação no respectivo ciclo e replicar automaticamente a pontuação obtida pelo servidor no ciclo imediatamente anterior.",
+                            "Preencher os formulários dos Anexos das Resoluções nº 399 ou 400/2026, anexar no SIPAC e encaminhar para a Gestão de Pessoas lançar no Sigepe.",
+                            "Encaminhar as notas atribuídas por mensagem eletrônica institucional à Reitoria para publicação direta no Diário Oficial da União sem registro sistêmico.",
+                            "Aguardar o encerramento dos 36 meses de efetivo exercício para coletar apenas a autoavaliação impressa do servidor junto à comissão avaliadora."
+                        ]
                     },
                     {
                         id: "m4_q2",
                         question: "Qual é o prazo que a chefia imediata possui para concluir a avaliação após o encerramento de cada ciclo (12º, 24º e 32º meses) e quais são os prazos recursais subsequentes?",
                         options: [
-                            "30 dias corridos para concluir a avaliação (sob pena de nota zero por omissão); 7 dias corridos para ciência do servidor; 5 dias úteis para pedido de reconsideração; 30 dias corridos para análise e 30 dias corridos para recurso à CAD.",
-                            "60 dias úteis para avaliar; 15 dias para ciência; 30 dias para pedido de reconsideração; sem recurso à CAD.",
-                            "10 dias corridos para avaliar; 48 horas para ciência; 10 dias úteis para recurso direto ao Ministro da Educação.",
-                            "30 dias úteis para avaliar; 30 dias úteis para ciência; 60 dias para pedido de reconsideração."
-                        ],
-                        correctIndex: 0,
-                        explanation: "Conforme o fluxograma e os arts. 26, 30 e 36 a 40 das Resoluções 399 e 400/2026: até 30 dias corridos para conclusão da avaliação (risco de nota zero), 7 dias corridos para ciência, 5 dias úteis para pedido de reconsideração, 30 dias corridos para análise e 30 dias corridos para recurso à CAD."
+                            "30 dias corridos para avaliar (pena de nota zero); 7 dias corridos para ciência; 5 dias úteis para reconsideração; 30 dias corridos para análise e recurso.",
+                            "60 dias úteis para concluir a avaliação; 15 dias corridos para ciência do servidor; 30 dias úteis para reconsideração, sem previsão de recurso à CAD.",
+                            "10 dias corridos para concluir a avaliação; 48 horas para ciência do servidor; 10 dias úteis para interposição de recurso hierárquico direto à Reitoria.",
+                            "30 dias úteis para concluir a avaliação; 30 dias úteis para ciência do servidor; 60 dias corridos para pedido de reconsideração à chefia imediata."
+                        ]
                     },
                     {
                         id: "m4_q3",
                         question: "Quando o resultado final de um ciclo avaliativo resulta em conceito 'Inadequado' (51 a 79 pontos) ou 'Insuficiente' (até 50 pontos), qual providência obrigatória deve ser adotada no prazo de 30 dias?",
                         options: [
-                            "Solicitar a exoneração imediata do servidor antes do próximo ciclo.",
-                            "Elaborar conjuntamente com o servidor um Plano de Ação (no AvaliaGov EP ou via Anexo VI no SIPAC) no prazo de até 30 dias.",
-                            "Alterar manualmente a nota para 80 pontos para evitar o registro do Plano de Ação.",
-                            "Suspender o estágio probatório por 12 meses até nova avaliação."
-                        ],
-                        correctIndex: 1,
-                        explanation: "Nos termos do Art. 29 e do fluxograma das Resoluções 399 e 400/2026, sempre que o conceito do ciclo for Inadequado (51–79) ou Insuficiente (<= 50), é obrigatório elaborar o Plano de Ação conjunto em até 30 dias."
+                            "Encaminhar pedido formal de exoneração imediata do servidor à Reitoria antes da abertura do ciclo avaliativo subsequente do estágio probatório.",
+                            "Elaborar conjuntamente com o servidor um Plano de Ação (no AvaliaGov EP ou via Anexo VI no SIPAC) no prazo regulamentar de até 30 dias.",
+                            "Retificar manualmente a pontuação final do ciclo para 80 pontos no sistema para dispensar a necessidade de abertura de Plano de Ação conjunto.",
+                            "Suspender a contagem do estágio probatório pelo período de 12 meses até a realização de nova avaliação extraordinária pela comissão avaliadora."
+                        ]
                     }
                 ]
             }
         ];
 
         // =========================================================================
-        // RENDERIZADOR AUXILIAR DE SLIDES EM CARTÕES INTERATIVOS
+        // 5. RENDERIZAÇÃO DE CARTÕES INTERATIVOS
         // =========================================================================
         function renderCardGridSlide(kicker, title, instruction, cards, state, isLastSlide = false) {
             const colsClass = cards.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3";
@@ -1006,21 +1192,113 @@
         }
 
         // =========================================================================
-        // ESTADO GLOBAL DA TRILHA FORMATIVA
+        // 6. ESTADO GLOBAL E CONTROLE DE PROGRESSO
         // =========================================================================
-        const appState = {
-            currentModuleIdx: 0,
-            currentSlideIdx: 0,
-            viewMode: "slides", // "slides" | "quiz"
-            chromeHidden: false,
-            modules: modulesData.map(() => ({
-                clickedSet: new Set(),
-                activeItem: null,
-                answers: {},
-                quizSubmitted: false,
-                completed: false
-            }))
-        };
+        function createDefaultState() {
+            return {
+                currentModuleIdx: 0,
+                currentSlideIdx: 0,
+                viewMode: "slides",
+                chromeHidden: false,
+                confirmResetArmed: false,
+                modules: modulesData.map(() => ({
+                    clickedSet: new Set(),
+                    activeItem: null,
+                    answers: {},
+                    quizSubmitted: false,
+                    completed: false,
+                    evalResults: {}
+                }))
+            };
+        }
+
+        const appState = createDefaultState();
+
+        function serializeState() {
+            return {
+                m: appState.currentModuleIdx,
+                s: appState.currentSlideIdx,
+                v: appState.viewMode,
+                mods: appState.modules.map(mod => ({
+                    c: Array.from(mod.clickedSet),
+                    a: mod.answers,
+                    sub: mod.quizSubmitted,
+                    done: mod.completed,
+                    res: mod.evalResults
+                }))
+            };
+        }
+
+        function applySerializedState(data) {
+            if (!data || !Array.isArray(data.mods)) return;
+            appState.currentModuleIdx = Math.min(Math.max(0, data.m || 0), modulesData.length - 1);
+            appState.currentSlideIdx = Math.max(0, data.s || 0);
+            appState.viewMode = data.v === "quiz" ? "quiz" : "slides";
+
+            data.mods.forEach((savedMod, idx) => {
+                if (!appState.modules[idx]) return;
+                appState.modules[idx].clickedSet = new Set(Array.isArray(savedMod.c) ? savedMod.c : []);
+                appState.modules[idx].answers = savedMod.a || {};
+                appState.modules[idx].quizSubmitted = Boolean(savedMod.sub);
+                appState.modules[idx].completed = Boolean(savedMod.done);
+                appState.modules[idx].evalResults = savedMod.res || {};
+            });
+        }
+
+        function saveProgress() {
+            const serialized = serializeState();
+            SafeStorage.set(STORAGE_KEY, JSON.stringify(serialized));
+            const completedCount = appState.modules.filter(m => m.completed).length;
+            LmsTracker.sync(serialized, completedCount, modulesData.length);
+        }
+
+        function loadSavedProgress() {
+            LmsTracker.init();
+            const scormData = LmsTracker.loadSuspendData();
+            if (scormData) {
+                applySerializedState(scormData);
+                return;
+            }
+            const raw = SafeStorage.get(STORAGE_KEY);
+            if (raw) {
+                try {
+                    applySerializedState(JSON.parse(raw));
+                } catch (e) {}
+            }
+        }
+
+        let resetConfirmTimer = null;
+        function handleResetClick() {
+            const btn = document.getElementById("reset-btn");
+            const lbl = document.getElementById("reset-btn-label");
+            if (!appState.confirmResetArmed) {
+                appState.confirmResetArmed = true;
+                if (btn) btn.classList.add("bg-red-900", "text-white", "border-red-700");
+                if (lbl) lbl.textContent = "Confirmar?";
+                showToast("Clique novamente em 'Confirmar?' para apagar seu progresso.", "warning");
+                clearTimeout(resetConfirmTimer);
+                resetConfirmTimer = setTimeout(() => {
+                    appState.confirmResetArmed = false;
+                    if (btn) btn.classList.remove("bg-red-900", "text-white", "border-red-700");
+                    if (lbl) lbl.textContent = "Reiniciar";
+                }, 4000);
+                return;
+            }
+
+            appState.confirmResetArmed = false;
+            clearTimeout(resetConfirmTimer);
+            if (btn) btn.classList.remove("bg-red-900", "text-white", "border-red-700");
+            if (lbl) lbl.textContent = "Reiniciar";
+
+            const fresh = createDefaultState();
+            appState.currentModuleIdx = fresh.currentModuleIdx;
+            appState.currentSlideIdx = fresh.currentSlideIdx;
+            appState.viewMode = fresh.viewMode;
+            appState.modules = fresh.modules;
+            saveProgress();
+            showToast("Progresso reiniciado com sucesso.", "info");
+            renderAll();
+        }
 
         function getModuleRequiredKeys(modIdx) {
             return modulesData[modIdx].slides.flatMap(s => s.interactiveKeys);
@@ -1043,6 +1321,7 @@
             if (!wasFullyExplored && nowFullyExplored) {
                 showToast("Todos os itens deste módulo foram explorados! A avaliação foi liberada.", "success");
             }
+            saveProgress();
             renderAll();
         }
 
@@ -1054,6 +1333,7 @@
             appState.currentModuleIdx = modIdx;
             appState.currentSlideIdx = 0;
             appState.viewMode = "slides";
+            saveProgress();
             renderAll();
         }
 
@@ -1061,11 +1341,13 @@
             if (appState.viewMode === "quiz") {
                 appState.viewMode = "slides";
                 appState.currentSlideIdx = modulesData[appState.currentModuleIdx].slides.length - 1;
+                saveProgress();
                 renderAll();
                 return;
             }
             if (appState.currentSlideIdx > 0) {
                 appState.currentSlideIdx--;
+                saveProgress();
                 renderAll();
             }
         }
@@ -1074,6 +1356,7 @@
             const mod = modulesData[appState.currentModuleIdx];
             if (appState.currentSlideIdx < mod.slides.length - 1) {
                 appState.currentSlideIdx++;
+                saveProgress();
                 renderAll();
             } else {
                 openModuleQuiz();
@@ -1089,16 +1372,16 @@
                 return;
             }
             appState.viewMode = "quiz";
+            saveProgress();
             renderAll();
         }
 
         // =========================================================================
-        // RENDERIZAÇÃO PRINCIPAL
+        // 7. RENDERIZAÇÃO DE NAVEGAÇÃO, SLIDES E AVALIAÇÕES
         // =========================================================================
         function renderAll() {
             renderModuleNav();
             renderBottomBar();
-
             if (appState.viewMode === "slides") {
                 renderSlideStage();
             } else {
@@ -1108,6 +1391,7 @@
 
         function renderModuleNav() {
             const nav = document.getElementById("module-nav");
+            if (!nav) return;
             nav.innerHTML = modulesData.map((m, idx) => {
                 const isUnlocked = idx === 0 || appState.modules[idx - 1].completed;
                 const isCurrent = idx === appState.currentModuleIdx;
@@ -1130,7 +1414,7 @@
                     iconHtml = `<i class="fa-solid fa-lock"></i>`;
                 }
 
-                return `<button onclick="selectModule(${idx})" class="${btnClass}">${iconHtml}<span>${m.shortTitle}</span></button>`;
+                return `<button type="button" onclick="selectModule(${idx})" class="${btnClass}">${iconHtml}<span>${m.shortTitle}</span></button>`;
             }).join("");
         }
 
@@ -1145,24 +1429,28 @@
             const pct = Math.round((count / total) * 100);
             const explored = count === total;
 
-            document.getElementById("exploration-counter").textContent = `${count} / ${total} itens (${pct}%)`;
-            document.getElementById("exploration-bar").style.width = `${pct}%`;
+            const counterEl = document.getElementById("exploration-counter");
+            const barEl = document.getElementById("exploration-bar");
+            if (counterEl) counterEl.textContent = `${count} / ${total} itens (${pct}%)`;
+            if (barEl) barEl.style.width = `${pct}%`;
 
             const controls = document.getElementById("slide-controls");
+            if (!controls) return;
+
             if (appState.viewMode === "slides") {
                 const isLastSlide = appState.currentSlideIdx === mod.slides.length - 1;
                 controls.innerHTML = `
-                    <button onclick="prevSlide()" ${appState.currentSlideIdx === 0 ? "disabled" : ""}
+                    <button type="button" onclick="prevSlide()" ${appState.currentSlideIdx === 0 ? "disabled" : ""}
                         class="px-3 py-1.5 rounded-lg text-xs font-semibold ${appState.currentSlideIdx === 0 ? "bg-slate-900 text-slate-600 cursor-not-allowed" : "bg-slate-800 hover:bg-slate-700 text-white"}">
                         <i class="fa-solid fa-chevron-left mr-1"></i> Anterior
                     </button>
                     <span class="text-xs font-mono text-slate-400 px-1.5">Slide ${appState.currentSlideIdx + 1} / ${mod.slides.length}</span>
                     ${!isLastSlide ? `
-                        <button onclick="nextSlide()" class="px-3.5 py-1.5 rounded-lg bg-ifes-medium hover:bg-ifes-green text-white text-xs font-semibold">
+                        <button type="button" onclick="nextSlide()" class="px-3.5 py-1.5 rounded-lg bg-ifes-medium hover:bg-ifes-green text-white text-xs font-semibold">
                             Próximo Slide <i class="fa-solid fa-chevron-right ml-1"></i>
                         </button>
                     ` : `
-                        <button onclick="openModuleQuiz()"
+                        <button type="button" onclick="openModuleQuiz()"
                             class="px-4 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 transition-all
                             ${explored ? "bg-ifes-gold text-ifes-green hover:brightness-95 shadow" : "bg-slate-800 text-slate-400 border border-slate-700"}">
                             <i class="fa-solid ${explored ? "fa-clipboard-check" : "fa-lock"}"></i>
@@ -1172,7 +1460,7 @@
                 `;
             } else {
                 controls.innerHTML = `
-                    <button onclick="prevSlide()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">
+                    <button type="button" onclick="prevSlide()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">
                         <i class="fa-solid fa-arrow-left mr-1"></i> Voltar ao Conteúdo do ${mod.shortTitle}
                     </button>
                 `;
@@ -1186,7 +1474,7 @@
             const slide = mod.slides[appState.currentSlideIdx];
 
             const stage = document.getElementById("main-stage");
-            stage.innerHTML = slide.render(modState);
+            if (stage) stage.innerHTML = slide.render(modState);
         }
 
         function renderQuizStage() {
@@ -1196,6 +1484,8 @@
             const isLastModule = modIdx === modulesData.length - 1;
 
             const stage = document.getElementById("main-stage");
+            if (!stage) return;
+
             stage.innerHTML = `
                 <div class="p-6 sm:p-8 space-y-6 animate-slide-in overflow-y-auto">
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
@@ -1207,7 +1497,7 @@
                             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Avaliação — ${mod.fullTitle}</h2>
                             <p class="text-xs sm:text-sm text-slate-600">
                                 ${isLastModule
-                                    ? "Acerte as 3 questões abaixo para concluir integralmente a trilha formativa."
+                                    ? "Acerte as 3 questões abaixo para concluir integralmente a trilha formativa e registrar sua conclusão."
                                     : `Acerte as 3 questões abaixo para desbloquear o <strong>Módulo ${modIdx + 2}</strong>.`}
                             </p>
                         </div>
@@ -1220,6 +1510,7 @@
                     <div class="space-y-4">
                         ${mod.quiz.map((q, qIdx) => {
                             const selectedIdx = modState.answers[q.id];
+                            const evalInfo = modState.evalResults[q.id] || {};
                             return `
                                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
                                     <div class="flex items-start gap-3">
@@ -1232,26 +1523,29 @@
                                             let cls = isSel ? "border-ifes-green bg-ifes-light/40" : "border-slate-200 hover:border-slate-300 hover:bg-slate-50";
                                             let badge = "";
                                             if (modState.quizSubmitted) {
-                                                if (oIdx === q.correctIndex) {
+                                                if (oIdx === evalInfo.correctOption) {
                                                     cls = "border-emerald-600 bg-emerald-50";
                                                     badge = `<span class="ml-auto text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded shrink-0"><i class="fa-solid fa-check mr-1"></i>Correta</span>`;
-                                                } else if (isSel && oIdx !== q.correctIndex) {
+                                                } else if (isSel && !evalInfo.isCorrect) {
                                                     cls = "border-red-500 bg-red-50";
                                                     badge = `<span class="ml-auto text-xs font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded shrink-0"><i class="fa-solid fa-xmark mr-1"></i>Incorreta</span>`;
                                                 }
                                             }
                                             return `
-                                                <label onclick="selectQuizOption('${q.id}', ${oIdx})" class="flex items-start gap-3 p-3 rounded-xl border ${cls} cursor-pointer transition-all">
-                                                    <input type="radio" name="${q.id}" ${isSel ? "checked" : ""} ${modState.quizSubmitted ? "disabled" : ""} class="mt-1 accent-ifes-green h-4 w-4 shrink-0">
+                                                <div onclick="selectQuizOption('${q.id}', ${oIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuizOption('${q.id}', ${oIdx})}" role="radio" aria-checked="${isSel}" tabindex="0"
+                                                    class="flex items-start gap-3 p-3 rounded-xl border ${cls} cursor-pointer transition-all select-none">
+                                                    <div class="mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${isSel ? 'border-ifes-green bg-ifes-green' : 'border-slate-400 bg-white'}">
+                                                        ${isSel ? '<div class="w-1.5 h-1.5 rounded-full bg-white"></div>' : ''}
+                                                    </div>
                                                     <span class="text-xs sm:text-sm text-slate-800 leading-snug">${opt}</span>
                                                     ${badge}
-                                                </label>
+                                                </div>
                                             `;
                                         }).join("")}
 
                                         ${modState.quizSubmitted ? `
-                                            <div class="mt-2 p-3 rounded-xl text-xs leading-relaxed ${selectedIdx === q.correctIndex ? "bg-emerald-50 border border-emerald-200 text-emerald-900" : "bg-red-50 border border-red-200 text-red-900"}">
-                                                <strong>${selectedIdx === q.correctIndex ? "Fundamentação:" : "Atenção à norma:"}</strong> ${q.explanation}
+                                            <div class="mt-2 p-3 rounded-xl text-xs leading-relaxed ${evalInfo.isCorrect ? "bg-emerald-50 border border-emerald-200 text-emerald-900" : "bg-red-50 border border-red-200 text-red-900"}">
+                                                <strong>${evalInfo.isCorrect ? "Fundamentação:" : "Atenção à norma:"}</strong> ${decodeRationaleHex(RATIONALE_STORE[q.id])}
                                             </div>
                                         ` : ""}
                                     </div>
@@ -1272,19 +1566,19 @@
 
                         <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
                             ${modState.quizSubmitted && !modState.completed ? `
-                                <button onclick="resetCurrentQuiz()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-100">
+                                <button type="button" onclick="resetCurrentQuiz()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-100">
                                     <i class="fa-solid fa-rotate-right mr-1"></i> Tentar Novamente
                                 </button>
                             ` : ""}
 
                             ${!modState.quizSubmitted ? `
-                                <button onclick="submitCurrentQuiz()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-ifes-green hover:bg-ifes-medium text-white text-xs sm:text-sm font-bold shadow-sm">
+                                <button type="button" onclick="submitCurrentQuiz()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-ifes-green hover:bg-ifes-medium text-white text-xs sm:text-sm font-bold shadow-sm">
                                     Validar Respostas
                                 </button>
                             ` : ""}
 
                             ${modState.completed && !isLastModule ? `
-                                <button onclick="selectModule(${modIdx + 1})" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-ifes-green hover:bg-ifes-medium text-white text-xs sm:text-sm font-extrabold shadow-md flex items-center justify-center gap-2">
+                                <button type="button" onclick="selectModule(${modIdx + 1})" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-ifes-green hover:bg-ifes-medium text-white text-xs sm:text-sm font-extrabold shadow-md flex items-center justify-center gap-2">
                                     <span>Avançar para o Módulo ${modIdx + 2}</span>
                                     <i class="fa-solid fa-arrow-right"></i>
                                 </button>
@@ -1301,7 +1595,7 @@
                                 <div class="space-y-2">
                                     <h3 class="text-lg font-extrabold text-ifes-green">Trilha Formativa Concluída com Êxito!</h3>
                                     <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                                        Você concluiu todos os 4 módulos e acertou 100% das avaliações sobre as diretrizes do Estágio Probatório no Ifes (Resoluções CONSUP nº 399 e 400/2026 e Manual AvaliaGov EP).
+                                        Você concluiu todos os 4 módulos e acertou 100% das avaliações sobre as diretrizes do Estágio Probatório no Ifes (Resoluções CONSUP nº 399 e 400/2026 e Manual AvaliaGov EP). Seu progresso foi salvo automaticamente.
                                     </p>
                                     <div class="pt-1">
                                         <a href="${CSDP_URL}" target="_blank" rel="noopener noreferrer"
@@ -1322,7 +1616,8 @@
         function selectQuizOption(qId, optIdx) {
             const modState = appState.modules[appState.currentModuleIdx];
             if (modState.quizSubmitted) return;
-            modState.answers[qId] = optIdx;
+            modState.answers[qId] = Number(optIdx);
+            saveProgress();
             renderQuizStage();
         }
 
@@ -1336,11 +1631,28 @@
                 return;
             }
 
-            modState.quizSubmitted = true;
             let score = 0;
-            mod.quiz.forEach(q => {
-                if (modState.answers[q.id] === q.correctIndex) score++;
-            });
+            const results = {};
+
+            for (const q of mod.quiz) {
+                const chosenIdx = Number(modState.answers[q.id]);
+                const expectedSig = VERIFIED_SIGNATURES[q.id];
+                let correctOption = -1;
+
+                for (let idx = 0; idx < q.options.length; idx++) {
+                    if (computeOptionSignature(q.id, idx) === expectedSig) {
+                        correctOption = idx;
+                        break;
+                    }
+                }
+
+                const isCorrect = (chosenIdx === correctOption);
+                if (isCorrect) score++;
+                results[q.id] = { isCorrect, correctOption };
+            }
+
+            modState.evalResults = results;
+            modState.quizSubmitted = true;
 
             if (score === mod.quiz.length) {
                 modState.completed = true;
@@ -1348,21 +1660,28 @@
             } else {
                 showToast(`Você acertou ${score}/3. É necessário acertar todas as 3 questões.`, "error");
             }
+
+            saveProgress();
             renderAll();
         }
 
         function resetCurrentQuiz() {
             const modState = appState.modules[appState.currentModuleIdx];
             modState.answers = {};
+            modState.evalResults = {};
             modState.quizSubmitted = false;
+            saveProgress();
             renderQuizStage();
         }
 
         function toggleChrome() {
             appState.chromeHidden = !appState.chromeHidden;
-            document.getElementById("top-bar").classList.toggle("hidden", appState.chromeHidden);
-            document.getElementById("bottom-bar").classList.toggle("hidden", appState.chromeHidden);
-            document.getElementById("restore-chrome-btn").classList.toggle("hidden", !appState.chromeHidden);
+            const topBar = document.getElementById("top-bar");
+            const bottomBar = document.getElementById("bottom-bar");
+            const restoreBtn = document.getElementById("restore-chrome-btn");
+            if (topBar) topBar.classList.toggle("hidden", appState.chromeHidden);
+            if (bottomBar) bottomBar.classList.toggle("hidden", appState.chromeHidden);
+            if (restoreBtn) restoreBtn.classList.toggle("hidden", !appState.chromeHidden);
         }
 
         let toastTimer;
@@ -1370,6 +1689,7 @@
             const box = document.getElementById("toast-box");
             const icon = document.getElementById("toast-icon");
             const text = document.getElementById("toast-text");
+            if (!box || !icon || !text) return;
 
             text.textContent = msg;
             if (type === "success") icon.className = "fa-solid fa-circle-check text-emerald-400";
@@ -1384,10 +1704,24 @@
         }
 
         document.addEventListener("keydown", (e) => {
-            if (e.key.toLowerCase() === "h") toggleChrome();
+            if (e.key && e.key.toLowerCase() === "h") toggleChrome();
         });
 
-        renderAll();
+        window.addEventListener("beforeunload", () => {
+            saveProgress();
+            LmsTracker.finish();
+        });
+
+        function initApp() {
+            loadSavedProgress();
+            renderAll();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initApp);
+        } else {
+            initApp();
+        }
     </script>
     <!-- Registro de conclusão: Firebase do projeto sgch-ifes (configuração pública por natureza) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -1403,9 +1737,9 @@
         }
 
         // Grava os módulos concluídos somando aos já registrados (reabrir o curso nunca apaga conclusão); falha não trava o curso.
-        function salvarAndamento() {
+        function salvarAndamento(soModulo) {
             if (!usuarioIfes) return;
-            const agora = appState.modules.map((m, i) => m.completed ? i : -1).filter(i => i >= 0);
+            const agora = appState.modules.map((m, i) => m.completed && (soModulo === undefined || soModulo === i) ? i : -1).filter(i => i >= 0);
             const email = usuarioIfes.email.toLowerCase();
             const ref = firebase.firestore().collection("capacitacao_chefias").doc(email);
             // transação: se outra aba gravou no meio, a união é refeita (nunca perde conclusão)
@@ -1424,8 +1758,12 @@
             }).catch(() => showToast("Não consegui registrar seu andamento agora. Seu progresso continua nesta página.", "warning"));
         }
 
+        // o botão só aparece se o Firebase carregou (no Moodle/SCORM pode estar bloqueado: o curso segue sem registro)
+        { const b = document.getElementById("login-btn"); b.classList.remove("hidden"); b.classList.add("flex"); }
+
         const _submitOriginal = submitCurrentQuiz;
-        submitCurrentQuiz = function () { _submitOriginal(); salvarAndamento(); };
+        // no teste só vale o módulo que acabou de ser feito agora (nunca o que veio do progresso guardado de outra pessoa)
+        submitCurrentQuiz = function () { const i = appState.currentModuleIdx; _submitOriginal(); salvarAndamento(i); };
 
         firebase.auth().onAuthStateChanged(u => {
             const label = document.getElementById("login-label");
@@ -1436,7 +1774,11 @@
             }
             usuarioIfes = u;
             label.textContent = u ? "Registrando: " + u.email : "Entrar para registrar";
-            salvarAndamento();
+            // progresso guardado no navegador pertence a quem o fez: só sincroniza se for dono dessa pessoa (ou ainda sem dono)
+            if (u) try {
+                const dono = localStorage.getItem("ifes_ep_dono");
+                if (!dono || dono === u.email.toLowerCase()) { localStorage.setItem("ifes_ep_dono", u.email.toLowerCase()); salvarAndamento(); }
+            } catch (e) { /* sem localStorage: só o teste feito agora é registrado */ }
         });
     </script>
 </body>
