@@ -28,11 +28,16 @@ export function lerLista(texto: string): Chefia[] {
 }
 
 // Lista colada por cima da gravada: campo vazio não apaga o que já existe, e quem foi colado à mão conta como chefia.
-// E-mail colado que já é o alternativo de alguém atualiza essa pessoa, sem criar outra.
+// E-mail colado que já é o alternativo de alguém atualiza essa pessoa, sem criar outra. E-mail do Ifes colado com o mesmo
+// nome de quem só tinha e-mail de fora é a correção dele: entra como alternativo.
 export function mesclarLista(atual: Chefia[], nova: Chefia[]): Chefia[] {
   const saida = new Map<string, Chefia>();
   for (const n of nova) {
-    const gravado = atual.find((c) => c.email === n.email) ?? atual.find((c) => c.outrosEmails?.includes(n.email));
+    let gravado = atual.find((c) => c.email === n.email) ?? atual.find((c) => c.outrosEmails?.includes(n.email));
+    if (!gravado && n.nome && !emailDeFora(n)) {
+      const iguais = atual.filter((c) => semAcento(c.nome) === semAcento(n.nome));
+      if (iguais.length === 1 && emailDeFora(iguais[0])) gravado = { ...iguais[0], outrosEmails: [...(iguais[0].outrosEmails ?? []), n.email] };
+    }
     const email = gravado?.email ?? n.email;
     const a = saida.get(email) ?? gravado;
     saida.set(email, { ...a, email, nome: n.nome || a?.nome || '', setor: n.setor || a?.setor || '', funcao: a?.funcao || MANUAL });
@@ -54,7 +59,7 @@ export function filtrar<T extends Chefia>(linhas: T[], f: Filtro): T[] {
 }
 
 // A capacitação só aceita login @ifes.edu.br: quem está na lista só com e-mail pessoal nunca apareceria como concluído.
-export const emailDeFora = (c: Chefia) => !c.email.endsWith('@ifes.edu.br');
+export const emailDeFora = (c: Chefia) => ![c.email, ...(c.outrosEmails ?? [])].some((e) => e.endsWith('@ifes.edu.br'));
 
 export function cruzar(lista: Chefia[], andamentos: Record<string, Andamento>): Linha[] {
   return lista

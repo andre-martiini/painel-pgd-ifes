@@ -109,7 +109,7 @@ export function ChefiasView() {
             </div>
             <p className="text-xs text-slate-500">
               Mostrando {linhas.length} de {todas.length}. Os totais e o rascunho abaixo valem só para quem está no filtro.
-              {deFora > 0 && ` ${deFora} sem e-mail @ifes.edu.br na lista: a conclusão dessas pessoas não é reconhecida até o e-mail ser corrigido.`}
+              {deFora > 0 && ` ${deFora} sem e-mail @ifes.edu.br na lista: a conclusão dessas pessoas não é reconhecida. Para corrigir, cole abaixo o mesmo nome com o e-mail do Ifes.`}
             </p>
             <div className="flex flex-wrap gap-3 text-sm">
               <span className="px-3 py-1 rounded-full bg-green-50 text-green-700">{linhas.filter((l) => l.situacao === 'concluiu').length} concluíram</span>
@@ -121,9 +121,10 @@ export function ChefiasView() {
                 </button>
               )}
             </div>
-            <table className="w-full text-sm bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div className="overflow-x-auto bg-white rounded-xl border border-slate-200">
+            <table className="w-full text-sm">
               <thead className="bg-slate-100 text-left text-xs text-slate-600">
-                <tr><th className="p-2">Nome</th><th>Setor</th><th>Função</th><th>Situação</th><th>Módulos</th><th className="text-center">Lembrete</th></tr>
+                <tr><th className="p-2">Nome</th><th>Setor</th><th>Função</th><th>Situação</th><th>Módulos</th><th className="text-center px-2">Lembrete</th></tr>
               </thead>
               <tbody>
                 {linhas.map((l) => (
@@ -131,7 +132,7 @@ export function ChefiasView() {
                     <td className="p-2">{l.nome || l.email}<div className="text-xs text-slate-400">{l.email}{emailDeFora(l) && <span className="ml-1 text-amber-700">(não é do Ifes)</span>}</div></td>
                     <td>{l.setor}{l.unidade && <div className="text-xs text-slate-400">{l.unidade}</div>}</td>
                     <td className="whitespace-nowrap pr-2">{l.funcao || '—'}</td>
-                    <td><span className={`px-2 py-0.5 rounded-full text-xs ${cor[l.situacao]}`}>{rotulo[l.situacao]}</span></td>
+                    <td><span className={`px-2 py-0.5 rounded-full text-xs whitespace-nowrap ${cor[l.situacao]}`}>{rotulo[l.situacao]}</span></td>
                     <td>{l.modulos}/{MODULOS_TOTAL}</td>
                     <td className="text-center">
                       {l.situacao === 'concluiu' ? <CheckCircle2 size={16} className="inline text-green-600" /> : (
@@ -143,6 +144,7 @@ export function ChefiasView() {
                 {!linhas.length && <tr><td colSpan={6} className="p-4 text-center text-slate-400">{todas.length ? 'Ninguém neste filtro.' : 'Lista vazia. Cole abaixo as chefias (nome, e-mail, setor).'}</td></tr>}
               </tbody>
             </table>
+            </div>
             <div className="space-y-2">
               <label className="block text-xs text-slate-600">Lista de servidores ({lista.length} gravados): cole do Excel/Planilhas — nome, e-mail, setor, uma pessoa por linha. Gravar de novo atualiza as pessoas citadas.</label>
               <textarea value={colado} onChange={(e) => setColado(e.target.value)} rows={5} className="w-full p-2 text-sm border border-slate-300 rounded-lg" />

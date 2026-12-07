@@ -1,5 +1,5 @@
 // bun scripts/check-chefias.ts — conferência rápida da lista e do cruzamento do painel de chefias.
-import { cruzar, Filtro, filtrar, lerLista, MANUAL, mesclarLista, rascunho } from '../src/data/chefias';
+import { cruzar, emailDeFora, Filtro, filtrar, lerLista, MANUAL, mesclarLista, rascunho } from '../src/data/chefias';
 import assert from 'node:assert/strict';
 
 const lista = lerLista('Nome;E-mail;Setor\nAna Souza;ANA@ifes.edu.br;DG\n"Bia Lima",bia@ifes.edu.br,CSDP\nlinha sem email\nAna Souza;ana@ifes.edu.br;DG');
@@ -30,4 +30,10 @@ assert.equal(m.length, 3);
 assert.deepEqual(m[0], { ...gravada[0], nome: 'Ana Maria' });
 assert.equal(m[1].funcao, MANUAL);
 assert.equal(m[2].setor, 'CGP');
+
+// E-mail do Ifes colado com o mesmo nome corrige quem só tinha e-mail de fora, sem criar outra pessoa.
+const dani = { email: 'dani@gmail.com', nome: 'DANIELA SÁ', setor: 'CGP', funcao: 'FG-0001' };
+const corrigida = mesclarLista([dani], lerLista('Daniela Sa;daniela.sa@ifes.edu.br'));
+assert.deepEqual(corrigida, [{ ...dani, nome: 'Daniela Sa', outrosEmails: ['daniela.sa@ifes.edu.br'] }]);
+assert.deepEqual([dani, ...corrigida].map(emailDeFora), [true, false]);
 console.log('ok');
