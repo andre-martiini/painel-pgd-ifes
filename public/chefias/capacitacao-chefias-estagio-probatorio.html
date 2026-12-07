@@ -1402,16 +1402,24 @@
             firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => showToast("Não foi possível entrar: " + e.message, "error"));
         }
 
-        // Grava só os módulos concluídos (índices) e se terminou todos; falha não trava o curso.
+        // Grava os módulos concluídos somando aos já registrados (reabrir o curso nunca apaga conclusão); falha não trava o curso.
         function salvarAndamento() {
             if (!usuarioIfes) return;
-            const modulos = appState.modules.map((m, i) => m.completed ? i : -1).filter(i => i >= 0);
-            firebase.firestore().collection("capacitacao_chefias").doc(usuarioIfes.email.toLowerCase()).set({
-                email: usuarioIfes.email.toLowerCase(),
-                nome: usuarioIfes.displayName || "",
-                modulos: modulos,
-                concluido: modulos.length === appState.modules.length,
-                atualizadoEm: firebase.firestore.Timestamp.now()
+            const agora = appState.modules.map((m, i) => m.completed ? i : -1).filter(i => i >= 0);
+            const email = usuarioIfes.email.toLowerCase();
+            const ref = firebase.firestore().collection("capacitacao_chefias").doc(email);
+            ref.get().then(d => {
+                const antes = d.exists && Array.isArray(d.data().modulos) ? d.data().modulos : [];
+                const modulos = Array.from(new Set(antes.concat(agora))).sort();
+                if (d.exists && modulos.length === antes.length) return;
+                if (!modulos.length) return;
+                return ref.set({
+                    email: email,
+                    nome: usuarioIfes.displayName || "",
+                    modulos: modulos,
+                    concluido: modulos.length === appState.modules.length,
+                    atualizadoEm: firebase.firestore.Timestamp.now()
+                });
             }).catch(() => showToast("Não consegui registrar seu andamento agora. Seu progresso continua nesta página.", "warning"));
         }
 
