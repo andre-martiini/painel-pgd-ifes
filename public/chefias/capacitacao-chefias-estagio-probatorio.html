@@ -962,7 +962,7 @@
                                 const isClicked = state.clickedSet.has(c.key);
                                 const isActive = state.activeItem === c.key;
                                 return `
-                                    <div onclick="clickInteractiveItem('${c.key}')"
+                                    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();clickInteractiveItem('${c.key}')}" onclick="clickInteractiveItem('${c.key}')"
                                         class="card-interactive cursor-pointer rounded-2xl p-4 sm:p-5 border-2 flex flex-col justify-between
                                         ${isActive ? 'bg-white border-ifes-green shadow-lg ring-2 ring-ifes-gold/40' : isClicked ? 'bg-white border-emerald-400/70' : 'bg-white border-slate-200 hover:border-ifes-medium'}">
                                         <div class="space-y-3">
