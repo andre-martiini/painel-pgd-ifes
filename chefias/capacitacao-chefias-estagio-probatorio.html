@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ifes | Trilha Completa de Capacitação de Chefias — Estágio Probatório</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ifes: {
+                            green: '#164a2c',
+                            medium: '#1e6b36',
+                            light: '#e8f5ec',
+                            gold: '#c8a93b',
+                            cream: '#f7f8f5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes panelExpand {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-in { animation: slideFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-panel { animation: panelExpand 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .card-interactive { transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-800 font-sans min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- ======================================================================= -->
+    <!-- BARRA SUPERIOR: IDENTIFICAÇÃO, NAVEGAÇÃO ENTRE MÓDULOS E MODO GRAVAÇÃO  -->
+    <!-- ======================================================================= -->
+    <header id="top-bar" class="bg-slate-950 text-slate-200 border-b border-slate-800 px-4 py-3 z-40">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Título Institucional -->
+            <div class="flex items-center gap-3">
+                <span class="bg-ifes-medium text-white text-xs font-extrabold px-2.5 py-1 rounded-md tracking-wide">IFES</span>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold text-white leading-tight">Estágio Probatório — Trilha Formativa de Chefias</h1>
+                    <p class="text-[11px] text-slate-400">Resoluções CONSUP/Ifes nº 399 e 400/2026 • IN SGP/MGI nº 122/2025 • Manual AvaliaGov EP</p>
+                </div>
+            </div>
+
+            <!-- Seletor dos 4 Módulos (Com Trava Progressiva) -->
+            <nav id="module-nav" class="flex flex-wrap items-center gap-1.5" aria-label="Módulos do curso">
+                <!-- Renderizado via JS -->
+            </nav>
+
+            <!-- Botão Modo Gravação -->
+            <div class="flex items-center gap-2 self-start lg:self-auto">
+                <button onclick="toggleChrome()" title="Ocultar barras para gravação de vídeo (Tecla H)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-eye-slash"></i>
+                    <span>Modo Gravação (H)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================= -->
+    <!-- PALCO PRINCIPAL (SLIDES INTERATIVOS OU AVALIAÇÃO DO MÓDULO)             -->
+    <!-- ======================================================================= -->
+    <main class="flex-grow flex items-center justify-center p-2 sm:p-4 md:p-6">
+        <div id="main-stage" class="w-full max-w-6xl bg-ifes-cream rounded-2xl shadow-2xl border border-slate-300 overflow-hidden relative flex flex-col min-h-[580px]">
+            <!-- Conteúdo dinâmico renderizado via JS -->
+        </div>
+    </main>
+
+    <!-- Botão flutuante discreto para restaurar barras no Modo Gravação -->
+    <button id="restore-chrome-btn" onclick="toggleChrome()" class="hidden fixed bottom-3 right-3 bg-slate-900/80 hover:bg-slate-900 text-white text-xs px-3 py-1.5 rounded-full shadow-lg z-50 backdrop-blur-sm">
+        <i class="fa-solid fa-eye mr-1"></i> Mostrar Controles (H)
+    </button>
+
+    <!-- ======================================================================= -->
+    <!-- BARRA INFERIOR: PROGRESSO DE INTERAÇÃO, NAVEGAÇÃO DE SLIDES E PORTAL    -->
+    <!-- ======================================================================= -->
+    <footer id="bottom-bar" class="bg-slate-950 text-slate-300 border-t border-slate-800 px-4 py-2.5 z-40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+            <!-- Progresso de Cliques Obrigatórios no Módulo Atual -->
+            <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
+                <div class="flex items-center gap-2 text-xs">
+                    <span class="text-slate-400">Exploração do Módulo:</span>
+                    <span id="exploration-counter" class="font-bold text-ifes-gold">0 / 0 itens</span>
+                </div>
+                <div class="w-28 bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div id="exploration-bar" class="bg-ifes-gold h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Controles de Slide / Avaliação -->
+            <div id="slide-controls" class="flex items-center gap-2">
+                <!-- Renderizado via JS -->
+            </div>
+
+            <!-- Link Oficial CSDP-REI -->
+            <a href="https://prodi.ifes.edu.br/component/content/article/2-uncategorised/16790" target="_blank" rel="noopener noreferrer"
+               class="text-[11px] text-emerald-300 hover:text-emerald-200 underline flex items-center gap-1.5">
+                <i class="fa-solid fa-up-right-from-square"></i>
+                <span>Portal CSDP-REI: Manuais, Normativos e SOS Chefia</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Toast de Notificação -->
+    <div id="toast-box" class="fixed bottom-16 right-5 max-w-sm bg-slate-900 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none">
+        <i id="toast-icon" class="fa-solid fa-circle-info text-ifes-gold"></i>
+        <span id="toast-text">Mensagem</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // LINK INSTITUCIONAL CSDP-REI (REPOSITÓRIO DE MATERIAIS E SOS CHEFIA)
+        // =========================================================================
+        const CSDP_URL = "https://prodi.ifes.edu.br/component/content/article/2-uncategorised/16790";
+
+        // =========================================================================
+        // DADOS DA PRÉVIA DA CAPA DO MÓDULO 1 (4 BOTÕES INTERATIVOS)
+        // =========================================================================
+        const m1JourneyPreview = [
+            {
+                key: "m1_s1_b1",
+                icon: "fa-user-tie",
+                label: "1. Liderança",
+                badge: "Etapa 1 • Acolhimento e Ambiente Seguro",
+                titulo: "Liderança Humanizada, Integração e Prevenção ao Assédio",
+                resumo: "A atuação da chefia inicia antes mesmo do exercício, preparando recursos, acessibilidade e um ambiente institucional inclusivo, ético e seguro para o novo servidor.",
+                acoes: [
+                    "Promover o acolhimento e a integração institucional do servidor na unidade e na equipe.",
+                    "Garantir recursos, ferramentas, sistemas e acessibilidade desde o início do exercício.",
+                    "Capacitar-se em liderança e atuar na prevenção e combate ao assédio moral, sexual e à discriminação."
+                ],
+                normas: "IN SGP/MGI nº 122/2025 (art. 4º, II e III); Resoluções CONSUP/Ifes nº 399 e 400/2026 (art. 7º, I, IX e XII); Caderno de Orientações MGI (Cap. 2); Competências Transversais (IN SGP-ENAP nº 21/2021)."
+            },
+            {
+                key: "m1_s1_b2",
+                icon: "fa-bullseye",
+                label: "2. Metas",
+                badge: "Etapa 2 • Alinhamento de Expectativas e PDI",
+                titulo: "Definição Clara de Entregas, Resultados e Capacitação Inicial",
+                resumo: "Logo após a recepção, chefia e servidor pactuam objetivamente o plano de trabalho, os resultados esperados e a realização do Programa de Desenvolvimento Inicial (PDI).",
+                acoes: [
+                    "Estabelecer alinhamento claro e objetivo das atividades, entregas e resultados individuais esperados.",
+                    "Pactuar a participação no Programa de Desenvolvimento Inicial (PDI/Enap) durante a jornada de trabalho.",
+                    "Indicar necessidades específicas de capacitação no Plano de Desenvolvimento de Pessoas (PDP)."
+                ],
+                normas: "Resoluções CONSUP/Ifes nº 399 e 400/2026 (art. 7º, II, IV e X; art. 20, § 3º); Caderno de Orientações MGI (Seção 2.2); Competência de Orientação por Resultados (IN SGP-ENAP nº 21/2021)."
+            },
+            {
+                key: "m1_s1_b3",
+                icon: "fa-chart-line",
+                label: "3. Desempenho",
+                badge: "Etapa 3 • Monitoramento e Retorno Contínuo",
+                titulo: "Acompanhamento Regular, Feedback Estruturado e Apoio Prático",
+                resumo: "Ao longo de todo o ciclo, a chefia acompanha a execução das tarefas, orienta ajustes de rota e apoia a aplicação prática dos conhecimentos adquiridos.",
+                acoes: [
+                    "Monitorar regularmente o desempenho e fornecer retorno contínuo (feedback) estruturado ao servidor.",
+                    "Acompanhar o cumprimento da carga horária mínima do PDI e incentivar a aplicação prática das capacitações.",
+                    "Elaborar Plano de Ação conjunto (em 30 dias) caso o servidor apresente conceito Inadequado ou Insuficiente."
+                ],
+                normas: "Resoluções CONSUP/Ifes nº 399 e 400/2026 (art. 7º, III e XI; art. 23; art. 29); Manual do Líder AvaliaGov EP (Seção 8); Competências de Comunicação e Trabalho em Equipe (IN SGP-ENAP nº 21/2021)."
+            },
+            {
+                key: "m1_s1_b4",
+                icon: "fa-clipboard-check",
+                label: "4. Avaliação",
+                badge: "Etapa 4 • Ciclos Avaliativos no AvaliaGov EP",
+                titulo: "Avaliação Objetiva, Imparcial e Tempestiva nos 3 Ciclos",
+                resumo: "Nos marcos do 12º, 24º e 32º meses, a chefia conduz o rito formal no sistema SouGov (AvaliaGov EP) dentro do prazo improrrogável de 30 dias corridos.",
+                acoes: [
+                    "Pactuar conjuntamente com o servidor e a equipe os pares avaliadores (3 a 5 servidores estáveis).",
+                    "Preencher as notas e justificativas fundamentadas no AvaliaGov EP em até 30 dias (evitando nota zero por omissão).",
+                    "Registrar a nota da avaliação discente (para docentes) e analisar eventuais pedidos de reconsideração."
+                ],
+                normas: "Decreto nº 12.374/2025; IN SGP/MGI nº 122/2025; Resoluções CONSUP/Ifes nº 399 e 400/2026 (arts. 11 a 16, 26 e 36); Manual do Líder AvaliaGov EP (Seções 4 a 7)."
+            }
+        ];
+
+        // =========================================================================
+        // ESTRUTURA COMPLETA DOS 4 MÓDULOS (SLIDES INTERATIVOS + TESTES)
+        // =========================================================================
+        const modulesData = [
+            // ---------------------------------------------------------------------
+            // MÓDULO 1
+            // ---------------------------------------------------------------------
+            {
+                id: 1,
+                shortTitle: "Módulo 1",
+                fullTitle: "Módulo 1 — Competências da Chefia, Acolhimento e Acompanhamento",
+                subtitle: "Diretrizes e procedimentos administrativos para chefias imediatas de Docentes e TAEs.",
+                slides: [
+                    {
+                        title: "Capa e Prévia do Processo da Chefia",
+                        interactiveKeys: ["m1_s1_b1", "m1_s1_b2", "m1_s1_b3", "m1_s1_b4"],
+                        render: (state) => {
+                            const selected = m1JourneyPreview.find(b => b.key === state.activeItem) || null;
+                            return `
+                                <div class="flex-grow flex flex-col justify-between p-6 sm:p-8 bg-gradient-to-br from-ifes-cream via-white to-ifes-light/40 relative animate-slide-in">
+                                    <div class="absolute top-0 left-0 w-2 h-full bg-ifes-green"></div>
+                                    <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+                                        <div class="flex-1 space-y-3">
+                                            <div class="inline-flex items-center gap-2 bg-ifes-green text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold">
+                                                <i class="fa-solid fa-building-columns text-ifes-gold"></i>
+                                                <span>Instituto Federal de Educação, Ciência e Tecnologia do Espírito Santo (Ifes)</span>
+                                            </div>
+                                            <h2 class="text-xl sm:text-3xl font-extrabold text-ifes-green leading-tight">
+                                                Módulo 1 - Competências da Chefia, Acolhimento e Acompanhamento no Estágio Probatório (Ifes)
+                                            </h2>
+                                            <p class="text-xs sm:text-sm text-slate-700 font-medium border-l-4 border-ifes-gold pl-3">
+                                                Diretrizes e procedimentos administrativos para chefias imediatas de Docentes e Técnicos Administrativos em Educação (TAEs).
+                                            </p>
+                                        </div>
+                                        <div class="shrink-0 w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-ifes-green border-4 border-ifes-gold shadow-lg flex items-center justify-center">
+                                            <div class="w-26 h-26 sm:w-32 sm:h-32 rounded-full border border-ifes-gold/40"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-5 pt-4 border-t border-slate-200 space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold uppercase tracking-wider text-ifes-green">
+                                                <i class="fa-solid fa-hand-pointer text-ifes-gold mr-1"></i>
+                                                Clique nos 4 botões abaixo para explorar a jornada da chefia (obrigatório):
+                                            </span>
+                                        </div>
+                                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                                            ${m1JourneyPreview.map(btn => {
+                                                const isClicked = state.clickedSet.has(btn.key);
+                                                const isActive = state.activeItem === btn.key;
+                                                return `
+                                                    <button onclick="clickInteractiveItem('${btn.key}')"
+                                                        class="card-interactive text-left rounded-xl p-3 border-2 flex items-center gap-2.5
+                                                        ${isActive ? 'bg-ifes-green text-white border-ifes-gold shadow-md' : 'bg-white text-slate-800 border-slate-200 hover:border-ifes-medium'}">
+                                                        <div class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-sm
+                                                            ${isActive ? 'bg-ifes-gold text-ifes-green' : 'bg-ifes-light text-ifes-green'}">
+                                                            <i class="fa-solid ${btn.icon}"></i>
+                                                        </div>
+                                                        <div class="min-w-0 flex-1">
+                                                            <div class="text-xs sm:text-sm font-extrabold truncate flex items-center justify-between">
+                                                                <span>${btn.label}</span>
+                                                                ${isClicked ? `<i class="fa-solid fa-circle-check text-xs ${isActive ? 'text-ifes-gold' : 'text-emerald-600'}"></i>` : ''}
+                                                            </div>
+                                                            <div class="text-[11px] truncate ${isActive ? 'text-emerald-100' : 'text-slate-500'}">
+                                                                ${isClicked ? 'Explorado' : 'Clique para abrir'}
+                                                            </div>
+                                                        </div>
+                                                    </button>
+                                                `;
+                                            }).join('')}
+                                        </div>
+
+                                        ${selected ? `
+                                            <div class="animate-panel bg-white border-2 border-ifes-medium rounded-2xl p-4 shadow-sm space-y-2.5">
+                                                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                                                    <div>
+                                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-ifes-light text-ifes-green">${selected.badge}</span>
+                                                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">${selected.titulo}</h3>
+                                                    </div>
+                                                </div>
+                                                <p class="text-xs text-slate-700 leading-relaxed">${selected.resumo}</p>
+                                                <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                                                    ${selected.acoes.map(a => `
+                                                        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2 flex items-start gap-2 text-xs text-slate-800">
+                                                            <i class="fa-solid fa-check text-ifes-medium mt-0.5 shrink-0"></i>
+                                                            <span>${a}</span>
+                                                        </div>
+                                                    `).join('')}
+                                                </div>
+                                                <div class="bg-ifes-light/60 border border-ifes-green/20 rounded-lg px-3 py-1.5 text-[11px] text-ifes-green">
+                                                    <strong>Base Normativa:</strong> ${selected.normas}
+                                                </div>
+                                            </div>
+                                        ` : `
+                                            <div class="bg-white/80 border border-dashed border-ifes-medium/40 rounded-xl p-3 text-center text-xs text-slate-600">
+                                                Clique em cada um dos 4 cartões acima para visualizar os detalhes normativos e registrar seu progresso neste slide.
+                                            </div>
+                                        `}
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    },
+                    {
+                        title: "Parâmetros do Estágio Probatório",
+                        interactiveKeys: ["m1_s2_p1", "m1_s2_p2", "m1_s2_p3"],
+                        render: (state) => {
+                            const panels = [
+                                {
+                                    key: "m1_s2_p1",
+                                    num: "1",
+                                    title: "Painel 1: Vigência e Prazo",
+                                    content: `
+                                        <div class="space-y-2.5 text-xs sm:text-sm">
+                                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                                <div class="font-bold text-ifes-green mb-1">Aplicação:</div>
+                                                <p class="text-slate-700">Exclusiva a servidores (Docentes e TAEs) nomeados a partir de <strong>07/02/2025</strong>.</p>
+                                            </div>
+                                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                                <div class="font-bold text-ifes-green mb-1">Duração Estipulada:</div>
+                                                <p class="text-slate-700"><strong>36 meses</strong> de efetivo exercício.</p>
+                                            </div>
+                                        </div>
+                                    `
+                                },
+                                {
+                                    key: "m1_s2_p2",
+                                    num: "2",
+                                    title: "Painel 2: Base Normativa",
+                                    content: `
+                                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                                            <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-100"><strong>Resoluções CONSUP/Ifes nº 399/2026</strong> (Docentes).</li>
+                                            <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-100"><strong>Resoluções CONSUP/Ifes nº 400/2026</strong> (TAEs).</li>
+                                            <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-100"><strong>Instrução Normativa SGP/MGI nº 122/2025</strong>.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m1_s2_p3",
+                                    num: "3",
+                                    title: "Painel 3: Causas Suspensivas (Art. 4º)",
+                                    content: `
+                                        <p class="text-xs text-slate-600 mb-2">Suspensão apenas nos afastamentos previstos na Lei nº 8.112/1990:</p>
+                                        <ul class="space-y-1.5 text-xs text-slate-700">
+                                            <li>• Licença por doença em pessoa da família;</li>
+                                            <li>• Licença para acompanhamento do cônjuge;</li>
+                                            <li>• Licença para atividade política;</li>
+                                            <li>• Afastamento para organismo internacional; e</li>
+                                            <li>• Curso de formação para outro cargo na Administração Pública Federal.</li>
+                                        </ul>
+                                    `
+                                }
+                            ];
+                            return renderCardGridSlide(
+                                "Módulo 1 • Visão Geral",
+                                "Parâmetros do Estágio Probatório",
+                                "Clique nos 3 painéis para confirmar a leitura dos parâmetros legais:",
+                                panels,
+                                state
+                            );
+                        }
+                    },
+                    {
+                        title: "Atribuições da Chefia Imediata (Art. 7º)",
+                        interactiveKeys: ["m1_s3_g1", "m1_s3_g2", "m1_s3_g3"],
+                        render: (state) => {
+                            const groups = [
+                                {
+                                    key: "m1_s3_g1",
+                                    num: "I a V",
+                                    title: "Planejamento e Acompanhamento Inicial",
+                                    content: `
+                                        <ul class="space-y-2 text-xs text-slate-700">
+                                            <li><strong>I.</strong> Promover o acolhimento e a integração institucional do servidor na unidade.</li>
+                                            <li><strong>II.</strong> Estabelecer de forma clara e objetiva o alinhamento das atividades, entregas e resultados esperados.</li>
+                                            <li><strong>III.</strong> Monitorar regularmente o desempenho e dar retorno contínuo.</li>
+                                            <li><strong>IV.</strong> Indicar no PDP as necessidades de desenvolvimento e incentivar a participação.</li>
+                                            <li><strong>V.</strong> Participar de forma ativa de cada ciclo avaliativo, em todas as etapas.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m1_s3_g2",
+                                    num: "VI a IX",
+                                    title: "Prazos, Imparcialidade e Liderança",
+                                    content: `
+                                        <ul class="space-y-2 text-xs text-slate-700">
+                                            <li><strong>VI.</strong> Observar os prazos dos ciclos avaliativos e dos pedidos de reconsideração.</li>
+                                            <li><strong>VII.</strong> Conduzir a avaliação de forma objetiva, imparcial e inclusiva (fatores do art. 12).</li>
+                                            <li><strong>VIII.</strong> Pactuar conjuntamente com o servidor e a equipe os pares avaliadores de cada ciclo.</li>
+                                            <li><strong>IX.</strong> Participar de ações de desenvolvimento em liderança e prevenção/combate ao assédio moral, sexual e à discriminação.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m1_s3_g3",
+                                    num: "X a XIII",
+                                    title: "PDI, Acessibilidade e Avaliação Discente",
+                                    content: `
+                                        <ul class="space-y-2 text-xs text-slate-700">
+                                            <li><strong>X.</strong> Pactuar com o servidor a participação no Programa de Desenvolvimento Inicial (PDI).</li>
+                                            <li><strong>XI.</strong> Acompanhar periodicamente o cumprimento da carga horária mínima do PDI.</li>
+                                            <li><strong>XII.</strong> Providenciar acesso a recursos e ferramentas, inclusive garantindo a acessibilidade.</li>
+                                            <li class="bg-emerald-50 p-2 rounded-lg border border-emerald-200"><strong>XIII. (Exclusivo Docentes):</strong> Registrar na solução digital (art. 14) a nota obtida na "avaliação pelos discentes".</li>
+                                        </ul>
+                                    `
+                                }
+                            ];
+                            return renderCardGridSlide(
+                                "Competências Legais",
+                                "Atribuições da Chefia Imediata (Art. 7º, incisos I a XIII, Res. 399 e 400/2026)",
+                                "Clique nos 3 blocos para revisar todos os 13 incisos obrigatórios:",
+                                groups,
+                                state
+                            );
+                        }
+                    },
+                    {
+                        title: "Diretrizes de Recepção e Ações Contínuas (Art. 23)",
+                        interactiveKeys: ["m1_s4_p1", "m1_s4_p2", "m1_s4_p3", "m1_s4_art23"],
+                        render: (state) => {
+                            const cards = [
+                                {
+                                    key: "m1_s4_p1",
+                                    num: "Pilar 1",
+                                    title: "Acolhimento na Unidade",
+                                    content: `<p class="text-xs text-slate-700 leading-relaxed">Execução de processo estruturado de ambientação logo após a posse, com apresentação da unidade, rotinas e alinhamento formal de expectativas quanto ao plano de trabalho e atribuições do cargo.</p>`
+                                },
+                                {
+                                    key: "m1_s4_p2",
+                                    num: "Pilar 2",
+                                    title: "Acessibilidade (PcD)",
+                                    content: `<p class="text-xs text-slate-700 leading-relaxed">Identificação imediata de singularidades e necessidades específicas de servidores com deficiência (PcD), com adaptação física e procedimental do local, sistemas e comunicação, assegurando igualdade de condições.</p>`
+                                },
+                                {
+                                    key: "m1_s4_p3",
+                                    num: "Pilar 3",
+                                    title: "Recursos, Sistemas e Integração",
+                                    content: `<p class="text-xs text-slate-700 leading-relaxed">Disponibilização de estação de trabalho, materiais e acesso aos sistemas institucionais (SIPAC, e-mail, Sigrh, sistemas acadêmicos etc.) no início do exercício, além do engajamento dos pares da equipe na acolhida.</p>`
+                                },
+                                {
+                                    key: "m1_s4_art23",
+                                    num: "Art. 23",
+                                    title: "8 Ações Contínuas em Todos os Ciclos",
+                                    content: `<p class="text-xs text-slate-700 leading-relaxed"><strong>I.</strong> Receber e orientar; <strong>II.</strong> Monitorar regularmente; <strong>III.</strong> Informar desempenho continuamente; <strong>IV.</strong> Indicar necessidades no PDP; <strong>V.</strong> Incentivar participação; <strong>VI.</strong> Monitorar aplicação prática; <strong>VII.</strong> Apoiar disseminação; <strong>VIII.</strong> Fornecer informações à gestão de pessoas sobre eficácia e efetividade.</p>`
+                                }
+                            ];
+                            return renderCardGridSlide(
+                                "Recepção e Acompanhamento Contínuo",
+                                "Diretrizes de Recepção e Ações Obrigatórias do Art. 23",
+                                "Clique nos 4 cartões abaixo (incluindo o Art. 23) para concluir a leitura do Módulo 1:",
+                                cards,
+                                state,
+                                true
+                            );
+                        }
+                    }
+                ],
+                quiz: [
+                    {
+                        id: "m1_q1",
+                        question: "De acordo com o Art. 4º das Resoluções CONSUP/Ifes nº 399/2026 e nº 400/2026, a quem se aplicam as novas regras do estágio probatório e em qual situação a contagem dos 36 meses de efetivo exercício é suspensa?",
+                        options: [
+                            "Aplicam-se a todos os servidores do Ifes, independentemente da data de posse, e são suspensas durante férias regulamentares e recesso acadêmico.",
+                            "Aplicam-se exclusivamente aos servidores Docentes e TAEs nomeados a partir de 07/02/2025, sendo suspensas apenas nas hipóteses legais específicas, como licença para acompanhamento de cônjuge ou doença em pessoa da família.",
+                            "Aplicam-se apenas aos servidores Técnico-Administrativos em Educação (TAEs), sendo suspensas durante qualquer licença médica superior a 15 dias.",
+                            "Aplicam-se aos servidores nomeados a partir de 06/11/2026, sem previsão de suspensão por afastamentos previstos na Lei nº 8.112/1990."
+                        ],
+                        correctIndex: 1,
+                        explanation: "Conforme os arts. 1º, 2º e 4º das Resoluções CONSUP nº 399 e 400/2026, o novo modelo rege os nomeados a partir de 07/02/2025 (36 meses) e somente sofre suspensão nos afastamentos taxativos da Lei nº 8.112/1990 (doença em familiar, acompanhamento de cônjuge, atividade política, organismo internacional e curso de formação para outro cargo federal)."
+                    },
+                    {
+                        id: "m1_q2",
+                        question: "Sobre as competências da chefia imediata estabelecidas no Art. 7º das Resoluções CONSUP/Ifes nº 399 e 400/2026, assinale a alternativa CORRETA:",
+                        options: [
+                            "Cabe à chefia imediata definir unilateralmente os pares avaliadores, sem consultar o servidor em estágio probatório ou a equipe de trabalho.",
+                            "A chefia imediata deve pactuar a participação do servidor no Programa de Desenvolvimento Inicial (PDI), acompanhar sua carga horária mínima e providenciar recursos, ferramentas e acessibilidade.",
+                            "O acompanhamento do estágio probatório pela chefia restringe-se ao preenchimento do formulário eletrônico ao final do 12º, 24º e 32º meses.",
+                            "Apenas no caso dos servidores TAEs cabe à chefia registrar a nota da avaliação pelos discentes no sistema digital."
+                        ],
+                        correctIndex: 1,
+                        explanation: "Conforme o Art. 7º, incisos VIII, X, XI, XII e XIII, compete à chefia pactuar conjuntamente os pares, pactuar e acompanhar a carga horária mínima do PDI, garantir recursos/acessibilidade e, exclusivamente para Docentes (Res. 399/2026), registrar a nota da avaliação discente."
+                    },
+                    {
+                        id: "m1_q3",
+                        question: "No que diz respeito às ações contínuas de acompanhamento previstas no Art. 23 das Resoluções nº 399 e 400/2026 e às diretrizes de recepção, qual conduta é obrigatória para a chefia imediata?",
+                        options: [
+                            "Aguardar o servidor solicitar formalmente por processo eletrônico caso necessite de adaptações de acessibilidade ou acesso aos sistemas institucionais.",
+                            "Realizar feedback apenas ao final do 32º mês para não interferir na autonomia do servidor durante os dois primeiros ciclos.",
+                            "Receber e orientar o servidor, alinhar expectativas, identificar imediatamente necessidades de acessibilidade (PcD), fornecer retorno contínuo, monitorar a aplicação prática das capacitações e informar a gestão de pessoas sobre sua eficácia.",
+                            "Dispensar o servidor das ações de capacitação indicadas no PDP até que ele conclua os 36 meses de estágio probatório."
+                        ],
+                        correctIndex: 2,
+                        explanation: "O Art. 23 estabelece as 8 ações obrigatórias da chefia em todos os ciclos: receber/orientar, monitorar regularmente, dar retorno contínuo, indicar necessidades no PDP, incentivar participação, monitorar aplicação prática, apoiar disseminação e subsidiar a avaliação de eficácia pela gestão de pessoas."
+                    }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // MÓDULO 2
+            // ---------------------------------------------------------------------
+            {
+                id: 2,
+                shortTitle: "Módulo 2",
+                fullTitle: "Módulo 2 — Programa de Desenvolvimento Inicial (PDI) e PDP",
+                subtitle: "Regras de capacitação obrigatória na Enap, carga horária, marcos por ciclo e Termo de Compromisso.",
+                slides: [
+                    {
+                        title: "Conceito e Carga Horária do PDI (Art. 20)",
+                        interactiveKeys: ["m2_s1_c1", "m2_s1_c2", "m2_s1_c3"],
+                        render: (state) => {
+                            const cards = [
+                                {
+                                    key: "m2_s1_c1",
+                                    num: "Art. 20",
+                                    title: "O que é o PDI (Enap)",
+                                    content: `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Programa de formação inicial <strong>obrigatório</strong> ofertado pela Escola Nacional de Administração Pública (Enap), estruturado em <strong>6 eixos temáticos</strong> da Administração Pública Federal e previsto no PDP da unidade.</p>`
+                                },
+                                {
+                                    key: "m2_s1_c2",
+                                    num: "Carga Horária",
+                                    title: "Exigência por Nível do Cargo",
+                                    content: `
+                                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                                            <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><strong>Nível Superior (Docentes e TAEs):</strong> mínimo de <strong>280 horas</strong>.</li>
+                                            <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><strong>Nível Intermediário (TAEs):</strong> mínimo de <strong>271 horas</strong>.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m2_s1_c3",
+                                    num: "Art. 20, § 3º",
+                                    title: "Realização em Serviço",
+                                    content: `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">As ações do PDI devem ser realizadas <strong>durante a jornada de trabalho</strong>, mediante pactuação prévia entre o servidor e a chefia imediata, compatibilizando os horários de estudo com as entregas da unidade ou atividades de ensino.</p>`
+                                }
+                            ];
+                            return renderCardGridSlide(
+                                "Módulo 2 • Capacitação Inicial",
+                                "Programa de Desenvolvimento Inicial (PDI) — Regras Gerais",
+                                "Clique nos 3 cartões para explorar a estrutura e carga horária do PDI:",
+                                cards,
+                                state
+                            );
+                        }
+                    },
+                    {
+                        title: "Marcos por Ciclo e Termo de Compromisso (Arts. 21 e 22)",
+                        interactiveKeys: ["m2_s2_c1", "m2_s2_c2", "m2_s2_c3"],
+                        render: (state) => {
+                            const cards = [
+                                {
+                                    key: "m2_s2_c1",
+                                    num: "Art. 21, § 1º",
+                                    title: "Metas Obrigatórias por Ciclo",
+                                    content: `
+                                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                                            <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><strong>Até o 1º Ciclo (12º mês):</strong> conclusão de no mínimo <strong>50%</strong> da carga horária total.</li>
+                                            <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><strong>Até o 2º Ciclo (24º mês):</strong> conclusão da carga horária remanescente (<strong>100%</strong>).</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m2_s2_c2",
+                                    num: "Art. 21, §§ 2º–8º",
+                                    title: "Descumprimento e Termo de Compromisso",
+                                    content: `
+                                        <ul class="space-y-2 text-xs text-slate-700">
+                                            <li>• O descumprimento injustificado impacta negativamente os fatores <strong>Responsabilidade</strong> e <strong>Disciplina</strong>.</li>
+                                            <li>• Caso não conclua no prazo, o servidor tem <strong>10 dias</strong> para apresentar <strong>Termo de Compromisso</strong> (Anexo III) à CAD-EBTT ou CAD-TAE.</li>
+                                            <li>• Deverá concluir a carga pendente no prazo improrrogável de <strong>90 dias</strong> após a reabertura das turmas pela Enap.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m2_s2_c3",
+                                    num: "Art. 22 e PDP",
+                                    title: "Condição para Estabilidade e PDP",
+                                    content: `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">A conclusão integral do PDI é <strong>condição obrigatória para a homologação do estágio probatório</strong> (mesmo que o servidor tenha média &ge; 80 pontos). Cabe ainda à chefia indicar ações complementares no <strong>PDP</strong> e informar a carga cumprida no <strong>Integra Enap</strong> ao preparar o ciclo no AvaliaGov EP.</p>`
+                                }
+                            ];
+                            return renderCardGridSlide(
+                                "Módulo 2 • Prazos e Homologação",
+                                "Marcos de Cumprimento, Termo de Compromisso e Estabilidade",
+                                "Clique nos 3 cartões para liberar a Avaliação do Módulo 2:",
+                                cards,
+                                state,
+                                true
+                            );
+                        }
+                    }
+                ],
+                quiz: [
+                    {
+                        id: "m2_q1",
+                        question: "Qual é a carga horária mínima exigida no Programa de Desenvolvimento Inicial (PDI/Enap) e como deve ocorrer sua realização segundo o Art. 20 das Resoluções CONSUP nº 399 e 400/2026?",
+                        options: [
+                            "120 horas para todos os cargos, realizadas exclusivamente fora do horário de expediente.",
+                            "280 horas para cargos de nível superior e 271 horas para cargos de nível intermediário, realizadas durante a jornada de trabalho mediante pactuação com a chefia imediata.",
+                            "360 horas para docentes e 180 horas para TAEs, realizadas apenas no terceiro ano do estágio probatório.",
+                            "O PDI é facultativo para servidores que já possuam pós-graduação ou experiência prévia no serviço público."
+                        ],
+                        correctIndex: 1,
+                        explanation: "Conforme o Art. 20, §§ 1º a 3º, o PDI é obrigatório para todos os ingressantes, exigindo 280h (nível superior) e 271h (nível intermediário), devendo ser cursado durante a jornada de trabalho mediante pactuação com a chefia imediata."
+                    },
+                    {
+                        id: "m2_q2",
+                        question: "De acordo com o Art. 21 das Resoluções nº 399 e 400/2026, quais são os marcos percentuais obrigatórios de conclusão do PDI ao longo dos ciclos avaliativos?",
+                        options: [
+                            "Mínimo de 50% até o final do 1º ciclo (12º mês) e a carga horária remanescente (100%) até o final do 2º ciclo (24º mês).",
+                            "Mínimo de 30% no 12º mês, 60% no 24º mês e 100% apenas no 36º mês.",
+                            "100% da carga horária deve ser concluída nos primeiros 90 dias após a posse.",
+                            "Não há metas intermediárias por ciclo, bastando entregar o certificado antes da aposentadoria."
+                        ],
+                        correctIndex: 0,
+                        explanation: "O Art. 21, § 1º determina a conclusão de no mínimo 50% da carga horária até o final do 1º ciclo (12º mês) e a totalidade remanescente até o final do 2º ciclo (24º mês)."
+                    },
+                    {
+                        id: "m2_q3",
+                        question: "O que ocorre se o servidor não concluir o PDI no prazo regulamentar ou se obtiver média igual ou superior a 80 pontos sem o certificado do PDI?",
+                        options: [
+                            "O estágio probatório é homologado automaticamente caso a média das avaliações seja superior a 90 pontos.",
+                            "O descumprimento impacta os fatores Responsabilidade e Disciplina, exige Termo de Compromisso em 10 dias à CAD (com prazo de 90 dias após reabertura pela Enap) e impede a homologação do estágio probatório sem a conclusão do PDI.",
+                            "A chefia imediata pode dispensar o servidor do PDI mediante justificativa simples no SouGov.",
+                            "O servidor perde imediatamente o cargo sem direito a apresentação de Termo de Compromisso."
+                        ],
+                        correctIndex: 1,
+                        explanation: "Nos termos dos arts. 21 e 22, o atraso injustificado repercute nos fatores Responsabilidade e Disciplina, requer assinatura de Termo de Compromisso em até 10 dias (com 90 dias após reabertura das turmas na Enap) e impede a homologação do estágio probatório até a conclusão integral do programa."
+                    }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // MÓDULO 3 (COM PONTUAÇÃO DETALHADA DOS ANEXOS I DAS RES. 399 E 400)
+            // ---------------------------------------------------------------------
+            {
+                id: 3,
+                shortTitle: "Módulo 3",
+                fullTitle: "Módulo 3 — Avaliadores e Pontuação por Fator (Docentes vs. TAEs)",
+                subtitle: "Composição dos avaliadores, distribuição exata de pontos dos Anexos I (Res. 399 e 400/2026) e nota mínima.",
+                slides: [
+                    {
+                        title: "Avaliadores e Regras de Pares (Art. 11)",
+                        interactiveKeys: ["m3_s1_c1", "m3_s1_c2", "m3_s1_c3"],
+                        render: (state) => {
+                            const cards = [
+                                {
+                                    key: "m3_s1_c1",
+                                    num: "Composição",
+                                    title: "Pesos e Ciclos Avaliativos",
+                                    content: `
+                                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                                            <li><strong>1. Chefia imediata (A):</strong> peso de <strong>60%</strong>.</li>
+                                            <li><strong>2. Pares da equipe (B — 3 a 5 servidores):</strong> peso de <strong>25%</strong>.</li>
+                                            <li><strong>3. Autoavaliação do servidor (C):</strong> peso de <strong>15%</strong>.</li>
+                                            <li class="text-xs text-slate-500 pt-1">Ciclos ocorrem após o <strong>12º, 24º e 32º meses</strong> de efetivo exercício.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m3_s1_c2",
+                                    num: "Requisitos",
+                                    title: "Critérios para Escolha dos Pares",
+                                    content: `
+                                        <ul class="space-y-2 text-xs text-slate-700">
+                                            <li>• Devem ser <strong>servidores estáveis</strong> com <strong>mais de 6 meses</strong> de atuação na mesma equipe/unidade.</li>
+                                            <li>• Devem ser <strong>pactuados conjuntamente</strong> entre chefia, servidor e equipe.</li>
+                                            <li>• <strong>Docentes (Res. 399):</strong> mínimo de <strong>2 pares da coordenadoria/área</strong> e <strong>1 do colegiado do curso</strong> onde ministra mais aulas. Sem acordo, a chefia indica os da área e o Diretor de Ensino indica os do colegiado.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m3_s1_c3",
+                                    num: "Dispensa",
+                                    title: "Quando Dispensar a Avaliação de Pares",
+                                    content: `<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Quando não houver pelo menos <strong>3 servidores aptos</strong> na unidade/equipe (estáveis e com &gt; 6 meses), a chefia deve clicar em <strong>Dispensar</strong> e justificar. Os pesos passam a ser <strong>72,5% Chefia (A)</strong> e <strong>27,5% Autoavaliação (C)</strong>.</p>`
+                                }
+                            ];
+                            return renderCardGridSlide(
+                                "Módulo 3 • Capítulo IV",
+                                "Dos Avaliadores e Regras de Pactuação de Pares (Art. 11)",
+                                "Clique nos 3 cartões para revisar as regras de avaliadores:",
+                                cards,
+                                state
+                            );
+                        }
+                    },
+                    {
+                        title: "Pontuação por Fator: TAEs vs. Docentes (Anexos I)",
+                        interactiveKeys: ["m3_s2_tae", "m3_s2_doc", "m3_s2_conc"],
+                        render: (state) => {
+                            const cards = [
+                                {
+                                    key: "m3_s2_tae",
+                                    num: "Anexo I • Res. 400",
+                                    title: "Carreira TAE — 5 Fatores (Total: 100 pts)",
+                                    content: `
+                                        <ul class="space-y-1.5 text-xs text-slate-700">
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1.5 rounded border border-slate-100"><span><strong>1. Produtividade</strong> (5 itens × 8 pts)</span><span class="font-bold text-ifes-green">40 pts</span></li>
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1.5 rounded border border-slate-100"><span><strong>2. Capacidade de iniciativa</strong> (3 itens × 5 pts)</span><span class="font-bold text-ifes-green">15 pts</span></li>
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1.5 rounded border border-slate-100"><span><strong>3. Responsabilidade</strong> (3 itens × 5 pts)</span><span class="font-bold text-ifes-green">15 pts</span></li>
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1.5 rounded border border-slate-100"><span><strong>4. Disciplina</strong> (3 itens × 5 pts)</span><span class="font-bold text-ifes-green">15 pts</span></li>
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1.5 rounded border border-slate-100"><span><strong>5. Assiduidade</strong> (7 + 6 + 2 pts)</span><span class="font-bold text-ifes-green">15 pts</span></li>
+                                            <li class="text-[11px] text-slate-500 pt-1"><em>Nota:</em> Produtividade varia conforme atendimento ao público; Assiduidade varia entre controle de frequência e PGD.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m3_s2_doc",
+                                    num: "Anexo I • Res. 399",
+                                    title: "Carreira Docente — 95 pts + 5 pts Discentes",
+                                    content: `
+                                        <ul class="space-y-1 text-xs text-slate-700">
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1 rounded border border-slate-100"><span><strong>1. Produtividade</strong> (4 itens × 5 pts)</span><span class="font-bold text-ifes-green">20 pts</span></li>
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1 rounded border border-slate-100"><span><strong>2. Capacidade de iniciativa</strong> (5 itens × 3 pts)</span><span class="font-bold text-ifes-green">15 pts</span></li>
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1 rounded border border-slate-100"><span><strong>3. Responsabilidade</strong> (4 + 4 + 4 + 3 pts)</span><span class="font-bold text-ifes-green">15 pts</span></li>
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1 rounded border border-slate-100"><span><strong>4. Disciplina</strong> (3 itens × 2 pts)</span><span class="font-bold text-ifes-green">6 pts</span></li>
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1 rounded border border-slate-100"><span><strong>5. Assiduidade</strong> (3 itens × 2 pts)</span><span class="font-bold text-ifes-green">6 pts</span></li>
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1 rounded border border-slate-100"><span><strong>6. Desemp. Didático-Pedagógico</strong> (3+3+2+2)</span><span class="font-bold text-ifes-green">10 pts</span></li>
+                                            <li class="flex justify-between bg-slate-50 px-2.5 py-1 rounded border border-slate-100"><span><strong>7. Adicionais Lei 12.772/12</strong> (6+6+6+5)</span><span class="font-bold text-ifes-green">23 pts</span></li>
+                                            <li class="flex justify-between bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200 text-emerald-900"><span><strong>8. Avaliação Discente</strong> (lançada pela chefia)</span><span class="font-bold">+5 pts</span></li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m3_s2_conc",
+                                    num: "Conceitos e Mínimo",
+                                    title: "Escala de Conceitos e Aprovação",
+                                    content: `
+                                        <ul class="space-y-1.5 text-xs text-slate-700">
+                                            <li>• <strong>Excepcional:</strong> 96 a 100 pontos</li>
+                                            <li>• <strong>Alto Desempenho:</strong> 91 a 95 pontos</li>
+                                            <li>• <strong>Adequado:</strong> 80 a 90 pontos</li>
+                                            <li class="text-amber-800">• <strong>Inadequado:</strong> 51 a 79 pontos (exige Plano de Ação)</li>
+                                            <li class="text-red-800">• <strong>Insuficiente:</strong> Até 50 pontos (exige Plano de Ação)</li>
+                                            <li class="bg-ifes-light p-2 rounded-lg border border-ifes-green/20 text-ifes-green font-semibold mt-1">
+                                                Aprovação exige média final &ge; 80 pontos nos 3 ciclos + conclusão do PDI.
+                                            </li>
+                                        </ul>
+                                    `
+                                }
+                            ];
+                            return renderCardGridSlide(
+                                "Módulo 3 • Pontuação Oficial dos Anexos I",
+                                "Distribuição de Pontos por Fator (Res. 399 e 400/2026) e Conceitos",
+                                "Clique nos 3 cartões para liberar a Avaliação do Módulo 3:",
+                                cards,
+                                state,
+                                true
+                            );
+                        }
+                    }
+                ],
+                quiz: [
+                    {
+                        id: "m3_q1",
+                        question: "De acordo com o Anexo I da Resolução CONSUP/Ifes nº 400/2026 (Carreira TAE), como estão distribuídos os 100 pontos máximos entre os cinco fatores avaliativos?",
+                        options: [
+                            "20 pontos para cada um dos cinco fatores (Produtividade, Iniciativa, Responsabilidade, Disciplina e Assiduidade).",
+                            "40 pontos para Produtividade (5 itens de 8 pontos) e 15 pontos para cada um dos outros quatro fatores (Capacidade de Iniciativa, Responsabilidade, Disciplina e Assiduidade).",
+                            "50 pontos para Assiduidade e 50 pontos divididos entre os demais fatores.",
+                            "95 pontos distribuídos nos fatores e 5 pontos lançados pela avaliação dos discentes."
+                        ],
+                        correctIndex: 1,
+                        explanation: "Conforme o Anexo I da Res. 400/2026 (TAEs), o fator Produtividade vale 40 pontos (5 descritores × 8 pts) e os fatores Capacidade de Iniciativa, Responsabilidade, Disciplina e Assiduidade valem 15 pontos cada, totalizando 100 pontos."
+                    },
+                    {
+                        id: "m3_q2",
+                        question: "Segundo o Anexo I da Resolução CONSUP/Ifes nº 399/2026 (Carreira Docente), qual é a soma máxima dos fatores avaliados no formulário (Produtividade 20, Iniciativa 15, Responsabilidade 15, Disciplina 6, Assiduidade 6, Didático-Pedagógico 10 e Fatores Adicionais da Lei 12.772/2012 23) e como se alcançam os 100 pontos?",
+                        options: [
+                            "O formulário soma 95 pontos, e os até 5 pontos restantes referem-se à avaliação pelos discentes, que não consta no formulário impresso e é lançada diretamente no sistema pela chefia imediata.",
+                            "O formulário soma 80 pontos, e os 20 pontos restantes são atribuídos pelo Diretor-Geral do campus.",
+                            "O formulário soma 100 pontos, não havendo avaliação pelos discentes no estágio probatório docente.",
+                            "Os fatores adicionais da Lei nº 12.772/2012 valem 40 pontos e a produtividade vale 5 pontos."
+                        ],
+                        correctIndex: 0,
+                        explanation: "Na Res. 399/2026 (Docentes), os fatores do Anexo I totalizam 95 pontos (20+15+15+6+6+10+23), somando-se até 5 pontos da avaliação pelos discentes lançados diretamente no sistema informatizado pela chefia imediata."
+                    },
+                    {
+                        id: "m3_q3",
+                        question: "Qual é a nota mínima exigida para aprovação no estágio probatório no Ifes e quais são os pesos aplicados quando a avaliação de pares é justificadamente dispensada?",
+                        options: [
+                            "Média final mínima de 70 pontos; sem pares, a chefia passa a ter peso de 100%.",
+                            "Média final mínima de 80 pontos nos 3 ciclos; sem pares, os pesos passam a ser 72,5% para a chefia imediata (A) e 27,5% para a autoavaliação (C).",
+                            "Média final mínima de 60 pontos; sem pares, o ciclo é anulado.",
+                            "Média final mínima de 85 pontos; sem pares, o Diretor de Ensino assume os 25% dos pares."
+                        ],
+                        correctIndex: 1,
+                        explanation: "A aprovação exige média final igual ou superior a 80 pontos (conceito Adequado ou superior) + conclusão do PDI. Sem avaliação por pares, aplica-se a fórmula Σ{(A*72,5%) + (C*27,5%)}."
+                    }
+                ]
+            },
+
+            // ---------------------------------------------------------------------
+            // MÓDULO 4 (COM REGRA DE CONTINGÊNCIA: ANEXOS + SIPAC + SIGEPE)
+            // ---------------------------------------------------------------------
+            {
+                id: 4,
+                shortTitle: "Módulo 4",
+                fullTitle: "Módulo 4 — Fluxo no SouGov, Contingência (SIPAC/Sigepe), Prazos e Recursos",
+                subtitle: "Operação no AvaliaGov EP, procedimento excepcional via Anexos no SIPAC, Plano de Ação e prazos recursais.",
+                slides: [
+                    {
+                        title: "Operação no SouGov e Contingência via SIPAC / Sigepe",
+                        interactiveKeys: ["m4_s1_c1", "m4_s1_c2", "m4_s1_c3"],
+                        render: (state) => {
+                            const cards = [
+                                {
+                                    key: "m4_s1_c1",
+                                    num: "Fluxo Padrão",
+                                    title: "SouGov / AvaliaGov EP (Irreversível)",
+                                    content: `
+                                        <ul class="space-y-1.5 text-xs text-slate-700">
+                                            <li>• Acesse o SouGov &gt; <strong>Área do Líder</strong> &gt; <strong>AvaliaGov Estágio Probatório</strong>.</li>
+                                            <li>• Defina os <strong>Pares</strong> e especifique as <strong>Atividades</strong> (incluindo carga do PDI no Integra Enap). Após clicar em <strong>"Concluir"</strong> na preparação, o sistema bloqueia edições.</li>
+                                            <li>• Preencha notas inteiras e a <strong>justificativa fundamentada</strong> (30 a 3.000 caracteres) por fator.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m4_s1_c2",
+                                    num: "Prazo Fatal",
+                                    title: "30 Dias Corridos (Risco de Nota Zero)",
+                                    content: `
+                                        <ul class="space-y-1.5 text-xs text-slate-700">
+                                            <li>• A chefia tem <strong>30 dias corridos</strong> após o fechamento de cada ciclo (12º, 24º e 32º meses) para preparar e concluir sua avaliação.</li>
+                                            <li class="bg-red-50 p-2 rounded-lg border border-red-200 text-red-900"><strong>Omissão da Chefia:</strong> Se não concluir dentro dos 30 dias corridos, o sistema processa automaticamente <strong>nota zero</strong> para o servidor naquele ciclo.</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m4_s1_c3",
+                                    num: "Contingência",
+                                    title: "Impossibilidade de Uso do SouGov (SIPAC + Sigepe)",
+                                    content: `
+                                        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-2.5 text-xs text-slate-800 space-y-1.5 leading-relaxed">
+                                            <p><strong>Quando usar os Anexos das Resoluções:</strong> Exclusivamente em caso de <strong>impossibilidade de realização da avaliação por meio do SouGov</strong>.</p>
+                                            <p><strong>Procedimento obrigatório:</strong> Preenchem-se os formulários dos Anexos das Resoluções nº 399 ou 400/2026 (com pontuações e justificativas), inclui-se a documentação no processo eletrônico do <strong>SIPAC</strong> e a <strong>unidade de Gestão de Pessoas (CGGP/CGP)</strong> lança a nota diretamente no módulo <strong>AvaliaGov EP do Sigepe</strong>.</p>
+                                        </div>
+                                    `
+                                }
+                            ];
+                            return renderCardGridSlide(
+                                "Módulo 4 • Execução da Avaliação",
+                                "Operação no SouGov e Procedimento de Contingência (SIPAC / Sigepe)",
+                                "Clique nos 3 cartões para revisar o fluxo padrão e a contingência via SIPAC:",
+                                cards,
+                                state
+                            );
+                        }
+                    },
+                    {
+                        title: "Plano de Ação, Prazos Recursais e Homologação (Arts. 28 a 44)",
+                        interactiveKeys: ["m4_s2_c1", "m4_s2_c2", "m4_s2_c3"],
+                        render: (state) => {
+                            const cards = [
+                                {
+                                    key: "m4_s2_c1",
+                                    num: "Art. 29 / Anexo VI",
+                                    title: "Plano de Ação e Movimentação",
+                                    content: `
+                                        <ul class="space-y-1.5 text-xs text-slate-700">
+                                            <li>• <strong>Plano de Ação (30 dias):</strong> Obrigatório sempre que o resultado do ciclo ficar em conceito <em>Inadequado</em> (51–79 pts) ou <em>Insuficiente</em> (&le; 50 pts) — registrado no AvaliaGov EP ou via Anexo VI no SIPAC.</li>
+                                            <li>• <strong>Servidor Removido (Art. 28):</strong> Avalia a chefia da unidade onde o servidor permaneceu por <strong>mais tempo</strong> no ciclo (empate: unidade atual).</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m4_s2_c2",
+                                    num: "Anexos IV e V",
+                                    title: "Prazos de Ciência, Reconsideração e Recurso",
+                                    content: `
+                                        <ul class="space-y-1.5 text-xs text-slate-700">
+                                            <li>• <strong>Ciência do servidor:</strong> <strong>7 dias corridos</strong> (automática após o prazo).</li>
+                                            <li>• <strong>Pedido de Reconsideração (Anexo IV):</strong> <strong>5 dias úteis</strong> após a ciência, à chefia/pares.</li>
+                                            <li>• <strong>Análise da Reconsideração:</strong> <strong>30 dias corridos</strong> pela chefia/pares.</li>
+                                            <li>• <strong>Recurso à CAD-EBTT ou CAD-TAE (Anexo V):</strong> <strong>30 dias corridos</strong> contra indeferimento ou omissão (parecer conclusivo em até 30 dias).</li>
+                                        </ul>
+                                    `
+                                },
+                                {
+                                    key: "m4_s2_c3",
+                                    num: "Anexo II e DOU",
+                                    title: "Consolidação e Homologação",
+                                    content: `
+                                        <p class="text-xs text-slate-700 leading-relaxed mb-2">Após o 3º ciclo (32º mês), a CAD consolida os resultados (Anexo II) e a portaria de homologação é publicada no DOU em até <strong>20 dias</strong> após o período do estágio probatório.</p>
+                                        <a href="${CSDP_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-ifes-green underline hover:text-ifes-medium">
+                                            <i class="fa-solid fa-folder-open"></i> Acessar Anexos editáveis, Manuais e SOS Chefia na CSDP-REI
+                                        </a>
+                                    `
+                                }
+                            ];
+                            return renderCardGridSlide(
+                                "Módulo 4 • Rito Administrativo e Recursos",
+                                "Plano de Ação, Prazos Recursais e Homologação Final",
+                                "Clique nos 3 cartões para liberar a Avaliação Final (Módulo 4):",
+                                cards,
+                                state,
+                                true
+                            );
+                        }
+                    }
+                ],
+                quiz: [
+                    {
+                        id: "m4_q1",
+                        question: "Em caso de impossibilidade técnica ou operacional de realização da avaliação diretamente pelo SouGov, qual procedimento deve ser adotado pela chefia e pela gestão de pessoas?",
+                        options: [
+                            "A avaliação fica dispensada naquele ciclo e repete-se automaticamente a nota do ciclo anterior.",
+                            "Utilizam-se os formulários dos Anexos das Resoluções nº 399 ou 400/2026, inclui-se a documentação no SIPAC e a unidade de Gestão de Pessoas lança a nota diretamente no módulo AvaliaGov EP do Sigepe.",
+                            "A chefia envia as notas por e-mail informal à Reitoria para publicação imediata no DOU.",
+                            "O servidor aguarda o final dos 36 meses para preencher apenas a autoavaliação em papel."
+                        ],
+                        correctIndex: 1,
+                        explanation: "Em caso de impossibilidade de uso do SouGov, utilizam-se os Anexos oficiais das Resoluções CONSUP nº 399/2026 (Docentes) ou nº 400/2026 (TAEs), anexam-se os documentos no SIPAC e a unidade de Gestão de Pessoas (CGGP/CGP) registra a nota diretamente no módulo AvaliaGov EP do Sigepe."
+                    },
+                    {
+                        id: "m4_q2",
+                        question: "Qual é o prazo que a chefia imediata possui para concluir a avaliação após o encerramento de cada ciclo (12º, 24º e 32º meses) e quais são os prazos recursais subsequentes?",
+                        options: [
+                            "30 dias corridos para concluir a avaliação (sob pena de nota zero por omissão); 7 dias corridos para ciência do servidor; 5 dias úteis para pedido de reconsideração; 30 dias corridos para análise e 30 dias corridos para recurso à CAD.",
+                            "60 dias úteis para avaliar; 15 dias para ciência; 30 dias para pedido de reconsideração; sem recurso à CAD.",
+                            "10 dias corridos para avaliar; 48 horas para ciência; 10 dias úteis para recurso direto ao Ministro da Educação.",
+                            "30 dias úteis para avaliar; 30 dias úteis para ciência; 60 dias para pedido de reconsideração."
+                        ],
+                        correctIndex: 0,
+                        explanation: "Conforme o fluxograma e os arts. 26, 30 e 36 a 40 das Resoluções 399 e 400/2026: até 30 dias corridos para conclusão da avaliação (risco de nota zero), 7 dias corridos para ciência, 5 dias úteis para pedido de reconsideração, 30 dias corridos para análise e 30 dias corridos para recurso à CAD."
+                    },
+                    {
+                        id: "m4_q3",
+                        question: "Quando o resultado final de um ciclo avaliativo resulta em conceito 'Inadequado' (51 a 79 pontos) ou 'Insuficiente' (até 50 pontos), qual providência obrigatória deve ser adotada no prazo de 30 dias?",
+                        options: [
+                            "Solicitar a exoneração imediata do servidor antes do próximo ciclo.",
+                            "Elaborar conjuntamente com o servidor um Plano de Ação (no AvaliaGov EP ou via Anexo VI no SIPAC) no prazo de até 30 dias.",
+                            "Alterar manualmente a nota para 80 pontos para evitar o registro do Plano de Ação.",
+                            "Suspender o estágio probatório por 12 meses até nova avaliação."
+                        ],
+                        correctIndex: 1,
+                        explanation: "Nos termos do Art. 29 e do fluxograma das Resoluções 399 e 400/2026, sempre que o conceito do ciclo for Inadequado (51–79) ou Insuficiente (<= 50), é obrigatório elaborar o Plano de Ação conjunto em até 30 dias."
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // RENDERIZADOR AUXILIAR DE SLIDES EM CARTÕES INTERATIVOS
+        // =========================================================================
+        function renderCardGridSlide(kicker, title, instruction, cards, state, isLastSlide = false) {
+            const colsClass = cards.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3";
+            return `
+                <div class="flex-grow flex flex-col justify-between p-6 sm:p-8 bg-ifes-cream animate-slide-in">
+                    <div>
+                        <div class="border-b-2 border-ifes-green/20 pb-3 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-ifes-medium">${kicker}</span>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-ifes-green">${title}</h2>
+                            </div>
+                            <span class="text-xs font-semibold bg-white border border-slate-200 px-3 py-1 rounded-full text-slate-600 self-start sm:self-auto">
+                                <i class="fa-solid fa-hand-pointer text-ifes-gold mr-1"></i> ${instruction}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 ${colsClass} gap-4">
+                            ${cards.map(c => {
+                                const isClicked = state.clickedSet.has(c.key);
+                                const isActive = state.activeItem === c.key;
+                                return `
+                                    <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();clickInteractiveItem('${c.key}')}" onclick="clickInteractiveItem('${c.key}')"
+                                        class="card-interactive cursor-pointer rounded-2xl p-4 sm:p-5 border-2 flex flex-col justify-between
+                                        ${isActive ? 'bg-white border-ifes-green shadow-lg ring-2 ring-ifes-gold/40' : isClicked ? 'bg-white border-emerald-400/70' : 'bg-white border-slate-200 hover:border-ifes-medium'}">
+                                        <div class="space-y-3">
+                                            <div class="flex items-center justify-between">
+                                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${isClicked ? 'bg-ifes-green text-white' : 'bg-ifes-light text-ifes-green'}">
+                                                    ${c.num}
+                                                </span>
+                                                <span class="text-xs font-bold flex items-center gap-1 ${isClicked ? 'text-emerald-600' : 'text-slate-400'}">
+                                                    ${isClicked ? '<i class="fa-solid fa-circle-check"></i> Lido' : '<i class="fa-regular fa-circle"></i> Clique'}
+                                                </span>
+                                            </div>
+                                            <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-2">${c.title}</h3>
+                                            <div>${c.content}</div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    ${isLastSlide ? `
+                        <div class="mt-5 bg-white border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <div class="text-xs text-slate-600 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info text-ifes-green text-sm"></i>
+                                <span>Materiais completos, Anexos das Resoluções e o <strong>SOS Chefia</strong> estão reunidos na página da <strong>CSDP-REI</strong>.</span>
+                            </div>
+                            <a href="${CSDP_URL}" target="_blank" rel="noopener noreferrer"
+                               class="px-3.5 py-1.5 rounded-lg bg-ifes-light hover:bg-emerald-100 text-ifes-green text-xs font-bold transition-colors shrink-0">
+                                Acessar Página da CSDP-REI <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                            </a>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // ESTADO GLOBAL DA TRILHA FORMATIVA
+        // =========================================================================
+        const appState = {
+            currentModuleIdx: 0,
+            currentSlideIdx: 0,
+            viewMode: "slides", // "slides" | "quiz"
+            chromeHidden: false,
+            modules: modulesData.map(() => ({
+                clickedSet: new Set(),
+                activeItem: null,
+                answers: {},
+                quizSubmitted: false,
+                completed: false
+            }))
+        };
+
+        function getModuleRequiredKeys(modIdx) {
+            return modulesData[modIdx].slides.flatMap(s => s.interactiveKeys);
+        }
+
+        function isModuleFullyExplored(modIdx) {
+            const required = getModuleRequiredKeys(modIdx);
+            const clicked = appState.modules[modIdx].clickedSet;
+            return required.every(k => clicked.has(k));
+        }
+
+        function clickInteractiveItem(key) {
+            const modState = appState.modules[appState.currentModuleIdx];
+            const wasFullyExplored = isModuleFullyExplored(appState.currentModuleIdx);
+
+            modState.clickedSet.add(key);
+            modState.activeItem = (modState.activeItem === key) ? null : key;
+
+            const nowFullyExplored = isModuleFullyExplored(appState.currentModuleIdx);
+            if (!wasFullyExplored && nowFullyExplored) {
+                showToast("Todos os itens deste módulo foram explorados! A avaliação foi liberada.", "success");
+            }
+            renderAll();
+        }
+
+        function selectModule(modIdx) {
+            if (modIdx > 0 && !appState.modules[modIdx - 1].completed) {
+                showToast(`Conclua e acerte 100% da Avaliação do Módulo ${modIdx} para desbloquear o Módulo ${modIdx + 1}.`, "warning");
+                return;
+            }
+            appState.currentModuleIdx = modIdx;
+            appState.currentSlideIdx = 0;
+            appState.viewMode = "slides";
+            renderAll();
+        }
+
+        function prevSlide() {
+            if (appState.viewMode === "quiz") {
+                appState.viewMode = "slides";
+                appState.currentSlideIdx = modulesData[appState.currentModuleIdx].slides.length - 1;
+                renderAll();
+                return;
+            }
+            if (appState.currentSlideIdx > 0) {
+                appState.currentSlideIdx--;
+                renderAll();
+            }
+        }
+
+        function nextSlide() {
+            const mod = modulesData[appState.currentModuleIdx];
+            if (appState.currentSlideIdx < mod.slides.length - 1) {
+                appState.currentSlideIdx++;
+                renderAll();
+            } else {
+                openModuleQuiz();
+            }
+        }
+
+        function openModuleQuiz() {
+            if (!isModuleFullyExplored(appState.currentModuleIdx)) {
+                const required = getModuleRequiredKeys(appState.currentModuleIdx);
+                const clicked = appState.modules[appState.currentModuleIdx].clickedSet;
+                const remaining = required.length - clicked.size;
+                showToast(`Explore todos os itens do módulo antes de fazer o teste (faltam ${remaining} clique(s)).`, "warning");
+                return;
+            }
+            appState.viewMode = "quiz";
+            renderAll();
+        }
+
+        // =========================================================================
+        // RENDERIZAÇÃO PRINCIPAL
+        // =========================================================================
+        function renderAll() {
+            renderModuleNav();
+            renderBottomBar();
+
+            if (appState.viewMode === "slides") {
+                renderSlideStage();
+            } else {
+                renderQuizStage();
+            }
+        }
+
+        function renderModuleNav() {
+            const nav = document.getElementById("module-nav");
+            nav.innerHTML = modulesData.map((m, idx) => {
+                const isUnlocked = idx === 0 || appState.modules[idx - 1].completed;
+                const isCurrent = idx === appState.currentModuleIdx;
+                const isCompleted = appState.modules[idx].completed;
+
+                let btnClass = "px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all ";
+                let iconHtml = "";
+
+                if (isCurrent) {
+                    btnClass += "bg-white text-ifes-green shadow-sm";
+                    iconHtml = isCompleted ? `<i class="fa-solid fa-circle-check text-emerald-600"></i>` : `<i class="fa-solid fa-book-open text-ifes-medium"></i>`;
+                } else if (isCompleted) {
+                    btnClass += "bg-ifes-green/80 text-white hover:bg-ifes-green";
+                    iconHtml = `<i class="fa-solid fa-circle-check text-ifes-gold"></i>`;
+                } else if (isUnlocked) {
+                    btnClass += "bg-slate-800 text-slate-200 hover:bg-slate-700";
+                    iconHtml = `<i class="fa-solid fa-unlock text-emerald-400"></i>`;
+                } else {
+                    btnClass += "bg-slate-900 text-slate-500 border border-slate-800 cursor-not-allowed";
+                    iconHtml = `<i class="fa-solid fa-lock"></i>`;
+                }
+
+                return `<button onclick="selectModule(${idx})" class="${btnClass}">${iconHtml}<span>${m.shortTitle}</span></button>`;
+            }).join("");
+        }
+
+        function renderBottomBar() {
+            const modIdx = appState.currentModuleIdx;
+            const mod = modulesData[modIdx];
+            const modState = appState.modules[modIdx];
+
+            const required = getModuleRequiredKeys(modIdx);
+            const total = required.length;
+            const count = modState.clickedSet.size;
+            const pct = Math.round((count / total) * 100);
+            const explored = count === total;
+
+            document.getElementById("exploration-counter").textContent = `${count} / ${total} itens (${pct}%)`;
+            document.getElementById("exploration-bar").style.width = `${pct}%`;
+
+            const controls = document.getElementById("slide-controls");
+            if (appState.viewMode === "slides") {
+                const isLastSlide = appState.currentSlideIdx === mod.slides.length - 1;
+                controls.innerHTML = `
+                    <button onclick="prevSlide()" ${appState.currentSlideIdx === 0 ? "disabled" : ""}
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold ${appState.currentSlideIdx === 0 ? "bg-slate-900 text-slate-600 cursor-not-allowed" : "bg-slate-800 hover:bg-slate-700 text-white"}">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> Anterior
+                    </button>
+                    <span class="text-xs font-mono text-slate-400 px-1.5">Slide ${appState.currentSlideIdx + 1} / ${mod.slides.length}</span>
+                    ${!isLastSlide ? `
+                        <button onclick="nextSlide()" class="px-3.5 py-1.5 rounded-lg bg-ifes-medium hover:bg-ifes-green text-white text-xs font-semibold">
+                            Próximo Slide <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    ` : `
+                        <button onclick="openModuleQuiz()"
+                            class="px-4 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 transition-all
+                            ${explored ? "bg-ifes-gold text-ifes-green hover:brightness-95 shadow" : "bg-slate-800 text-slate-400 border border-slate-700"}">
+                            <i class="fa-solid ${explored ? "fa-clipboard-check" : "fa-lock"}"></i>
+                            <span>${explored ? `Fazer Avaliação do ${mod.shortTitle}` : `Explore todos os itens para testar`}</span>
+                        </button>
+                    `}
+                `;
+            } else {
+                controls.innerHTML = `
+                    <button onclick="prevSlide()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Voltar ao Conteúdo do ${mod.shortTitle}
+                    </button>
+                `;
+            }
+        }
+
+        function renderSlideStage() {
+            const modIdx = appState.currentModuleIdx;
+            const mod = modulesData[modIdx];
+            const modState = appState.modules[modIdx];
+            const slide = mod.slides[appState.currentSlideIdx];
+
+            const stage = document.getElementById("main-stage");
+            stage.innerHTML = slide.render(modState);
+        }
+
+        function renderQuizStage() {
+            const modIdx = appState.currentModuleIdx;
+            const mod = modulesData[modIdx];
+            const modState = appState.modules[modIdx];
+            const isLastModule = modIdx === modulesData.length - 1;
+
+            const stage = document.getElementById("main-stage");
+            stage.innerHTML = `
+                <div class="p-6 sm:p-8 space-y-6 animate-slide-in overflow-y-auto">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+                        <div class="space-y-1">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ifes-green bg-ifes-light px-2.5 py-1 rounded-full">
+                                <i class="fa-solid ${modState.completed ? "fa-circle-check" : "fa-lock"}"></i>
+                                <span>${modState.completed ? `${mod.shortTitle} Concluído` : "Verificação Obrigatória (100% de acerto)"}</span>
+                            </span>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Avaliação — ${mod.fullTitle}</h2>
+                            <p class="text-xs sm:text-sm text-slate-600">
+                                ${isLastModule
+                                    ? "Acerte as 3 questões abaixo para concluir integralmente a trilha formativa."
+                                    : `Acerte as 3 questões abaixo para desbloquear o <strong>Módulo ${modIdx + 2}</strong>.`}
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-center shrink-0">
+                            <div class="text-[11px] text-slate-500 font-medium">Mínimo exigido</div>
+                            <div class="text-xl font-extrabold text-ifes-green">3 / 3 <span class="text-xs font-normal text-slate-500">(100%)</span></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${mod.quiz.map((q, qIdx) => {
+                            const selectedIdx = modState.answers[q.id];
+                            return `
+                                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <span class="bg-ifes-green text-white text-xs font-bold w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5">${qIdx + 1}</span>
+                                        <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${q.question}</h3>
+                                    </div>
+                                    <div class="space-y-2 pl-0 sm:pl-9">
+                                        ${q.options.map((opt, oIdx) => {
+                                            const isSel = selectedIdx === oIdx;
+                                            let cls = isSel ? "border-ifes-green bg-ifes-light/40" : "border-slate-200 hover:border-slate-300 hover:bg-slate-50";
+                                            let badge = "";
+                                            if (modState.quizSubmitted) {
+                                                if (oIdx === q.correctIndex) {
+                                                    cls = "border-emerald-600 bg-emerald-50";
+                                                    badge = `<span class="ml-auto text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded shrink-0"><i class="fa-solid fa-check mr-1"></i>Correta</span>`;
+                                                } else if (isSel && oIdx !== q.correctIndex) {
+                                                    cls = "border-red-500 bg-red-50";
+                                                    badge = `<span class="ml-auto text-xs font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded shrink-0"><i class="fa-solid fa-xmark mr-1"></i>Incorreta</span>`;
+                                                }
+                                            }
+                                            return `
+                                                <label onclick="selectQuizOption('${q.id}', ${oIdx})" class="flex items-start gap-3 p-3 rounded-xl border ${cls} cursor-pointer transition-all">
+                                                    <input type="radio" name="${q.id}" ${isSel ? "checked" : ""} ${modState.quizSubmitted ? "disabled" : ""} class="mt-1 accent-ifes-green h-4 w-4 shrink-0">
+                                                    <span class="text-xs sm:text-sm text-slate-800 leading-snug">${opt}</span>
+                                                    ${badge}
+                                                </label>
+                                            `;
+                                        }).join("")}
+
+                                        ${modState.quizSubmitted ? `
+                                            <div class="mt-2 p-3 rounded-xl text-xs leading-relaxed ${selectedIdx === q.correctIndex ? "bg-emerald-50 border border-emerald-200 text-emerald-900" : "bg-red-50 border border-red-200 text-red-900"}">
+                                                <strong>${selectedIdx === q.correctIndex ? "Fundamentação:" : "Atenção à norma:"}</strong> ${q.explanation}
+                                            </div>
+                                        ` : ""}
+                                    </div>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-xs sm:text-sm font-medium text-slate-700">
+                            ${!modState.quizSubmitted
+                                ? "Responda às 3 questões acima e clique em <strong>Validar Respostas</strong>."
+                                : modState.completed
+                                    ? `<span class="text-emerald-700 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Excelente! Você acertou 3 de 3 questões (100%).</span>`
+                                    : `<span class="text-red-700 font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i>Você não atingiu 100% de acerto. Revise os comentários e tente novamente.</span>`
+                            }
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
+                            ${modState.quizSubmitted && !modState.completed ? `
+                                <button onclick="resetCurrentQuiz()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-100">
+                                    <i class="fa-solid fa-rotate-right mr-1"></i> Tentar Novamente
+                                </button>
+                            ` : ""}
+
+                            ${!modState.quizSubmitted ? `
+                                <button onclick="submitCurrentQuiz()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-ifes-green hover:bg-ifes-medium text-white text-xs sm:text-sm font-bold shadow-sm">
+                                    Validar Respostas
+                                </button>
+                            ` : ""}
+
+                            ${modState.completed && !isLastModule ? `
+                                <button onclick="selectModule(${modIdx + 1})" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-ifes-green hover:bg-ifes-medium text-white text-xs sm:text-sm font-extrabold shadow-md flex items-center justify-center gap-2">
+                                    <span>Avançar para o Módulo ${modIdx + 2}</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            ` : ""}
+                        </div>
+                    </div>
+
+                    ${modState.completed && isLastModule ? `
+                        <div class="bg-emerald-50 border-2 border-ifes-green rounded-2xl p-6 shadow-md space-y-3">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-ifes-green text-white p-3 rounded-xl text-xl shrink-0">
+                                    <i class="fa-solid fa-award text-ifes-gold"></i>
+                                </div>
+                                <div class="space-y-2">
+                                    <h3 class="text-lg font-extrabold text-ifes-green">Trilha Formativa Concluída com Êxito!</h3>
+                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                        Você concluiu todos os 4 módulos e acertou 100% das avaliações sobre as diretrizes do Estágio Probatório no Ifes (Resoluções CONSUP nº 399 e 400/2026 e Manual AvaliaGov EP).
+                                    </p>
+                                    <div class="pt-1">
+                                        <a href="${CSDP_URL}" target="_blank" rel="noopener noreferrer"
+                                           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ifes-green hover:bg-ifes-medium text-white text-xs sm:text-sm font-bold shadow-sm">
+                                            <i class="fa-solid fa-life-ring text-ifes-gold"></i>
+                                            <span>Acessar Materiais, Manuais e SOS Chefia na Página da CSDP-REI</span>
+                                            <i class="fa-solid fa-up-right-from-square"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ` : ""}
+                </div>
+            `;
+        }
+
+        function selectQuizOption(qId, optIdx) {
+            const modState = appState.modules[appState.currentModuleIdx];
+            if (modState.quizSubmitted) return;
+            modState.answers[qId] = optIdx;
+            renderQuizStage();
+        }
+
+        function submitCurrentQuiz() {
+            const modIdx = appState.currentModuleIdx;
+            const mod = modulesData[modIdx];
+            const modState = appState.modules[modIdx];
+
+            if (Object.keys(modState.answers).length < mod.quiz.length) {
+                showToast("Por favor, responda às 3 questões antes de validar.", "warning");
+                return;
+            }
+
+            modState.quizSubmitted = true;
+            let score = 0;
+            mod.quiz.forEach(q => {
+                if (modState.answers[q.id] === q.correctIndex) score++;
+            });
+
+            if (score === mod.quiz.length) {
+                modState.completed = true;
+                showToast(`Parabéns! ${mod.shortTitle} concluído com 100% de acerto.`, "success");
+            } else {
+                showToast(`Você acertou ${score}/3. É necessário acertar todas as 3 questões.`, "error");
+            }
+            renderAll();
+        }
+
+        function resetCurrentQuiz() {
+            const modState = appState.modules[appState.currentModuleIdx];
+            modState.answers = {};
+            modState.quizSubmitted = false;
+            renderQuizStage();
+        }
+
+        function toggleChrome() {
+            appState.chromeHidden = !appState.chromeHidden;
+            document.getElementById("top-bar").classList.toggle("hidden", appState.chromeHidden);
+            document.getElementById("bottom-bar").classList.toggle("hidden", appState.chromeHidden);
+            document.getElementById("restore-chrome-btn").classList.toggle("hidden", !appState.chromeHidden);
+        }
+
+        let toastTimer;
+        function showToast(msg, type = "info") {
+            const box = document.getElementById("toast-box");
+            const icon = document.getElementById("toast-icon");
+            const text = document.getElementById("toast-text");
+
+            text.textContent = msg;
+            if (type === "success") icon.className = "fa-solid fa-circle-check text-emerald-400";
+            else if (type === "error") icon.className = "fa-solid fa-circle-xmark text-red-400";
+            else icon.className = "fa-solid fa-triangle-exclamation text-amber-400";
+
+            box.classList.remove("translate-y-24", "opacity-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add("translate-y-24", "opacity-0");
+            }, 3600);
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key.toLowerCase() === "h") toggleChrome();
+        });
+
+        renderAll();
+    </script>
+</body>
+</html>
