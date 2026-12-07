@@ -1518,7 +1518,8 @@
                                         <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${q.question}</h3>
                                     </div>
                                     <div class="space-y-2 pl-0 sm:pl-9">
-                                        ${q.options.map((opt, oIdx) => {
+                                        ${quizOrder(q).map((oIdx) => {
+                                            const opt = q.options[oIdx];
                                             const isSel = selectedIdx === oIdx;
                                             let cls = isSel ? "border-ifes-green bg-ifes-light/40" : "border-slate-200 hover:border-slate-300 hover:bg-slate-50";
                                             let badge = "";
@@ -1613,6 +1614,22 @@
             `;
         }
 
+        // Ordem de exibição das alternativas, sorteada a cada abertura da página e a cada
+        // nova tentativa. Respostas e gabarito seguem usando o índice ORIGINAL da alternativa,
+        // então o hash de validação e o progresso guardado não mudam.
+        const quizOrders = {};
+        function quizOrder(q) {
+            if (!quizOrders[q.id]) {
+                const o = q.options.map((_, i) => i);
+                for (let i = o.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [o[i], o[j]] = [o[j], o[i]];
+                }
+                quizOrders[q.id] = o;
+            }
+            return quizOrders[q.id];
+        }
+
         function selectQuizOption(qId, optIdx) {
             const modState = appState.modules[appState.currentModuleIdx];
             if (modState.quizSubmitted) return;
@@ -1667,6 +1684,7 @@
 
         function resetCurrentQuiz() {
             const modState = appState.modules[appState.currentModuleIdx];
+            modulesData[appState.currentModuleIdx].quiz.forEach(q => delete quizOrders[q.id]);
             modState.answers = {};
             modState.evalResults = {};
             modState.quizSubmitted = false;
