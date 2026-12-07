@@ -33,13 +33,13 @@ export function lerLista(texto: string): Chefia[] {
 export function mesclarLista(atual: Chefia[], nova: Chefia[]): Chefia[] {
   const saida = new Map<string, Chefia>();
   for (const n of nova) {
-    let gravado = atual.find((c) => c.email === n.email) ?? atual.find((c) => c.outrosEmails?.includes(n.email));
-    if (!gravado && n.nome && !emailDeFora(n)) {
-      const iguais = atual.filter((c) => semAcento(c.nome) === semAcento(n.nome));
-      if (iguais.length === 1 && emailDeFora(iguais[0])) gravado = { ...iguais[0], outrosEmails: [...(iguais[0].outrosEmails ?? []), n.email] };
+    const pessoas = [...saida.values(), ...atual.filter((c) => !saida.has(c.email))]; // já com as linhas anteriores
+    let a = pessoas.find((c) => c.email === n.email) ?? pessoas.find((c) => c.outrosEmails?.includes(n.email));
+    if (!a && n.nome && !emailDeFora(n)) {
+      const iguais = pessoas.filter((c) => semAcento(c.nome) === semAcento(n.nome));
+      if (iguais.length === 1 && emailDeFora(iguais[0])) a = { ...iguais[0], outrosEmails: [...(iguais[0].outrosEmails ?? []), n.email] };
     }
-    const email = gravado?.email ?? n.email;
-    const a = saida.get(email) ?? gravado;
+    const email = a?.email ?? n.email;
     saida.set(email, { ...a, email, nome: n.nome || a?.nome || '', setor: n.setor || a?.setor || '', funcao: a?.funcao || MANUAL });
   }
   return [...saida.values()];

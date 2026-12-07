@@ -35,5 +35,6 @@ assert.equal(m[2].setor, 'CGP');
 const dani = { email: 'dani@gmail.com', nome: 'DANIELA SÁ', setor: 'CGP', funcao: 'FG-0001' };
 const corrigida = mesclarLista([dani], lerLista('Daniela Sa;daniela.sa@ifes.edu.br'));
 assert.deepEqual(corrigida, [{ ...dani, nome: 'Daniela Sa', outrosEmails: ['daniela.sa@ifes.edu.br'] }]);
-assert.deepEqual([dani, ...corrigida].map(emailDeFora), [true, false]);
+assert.deepEqual(mesclarLista([dani], lerLista('Daniela Sa;dani@gmail.com\nDaniela Sa;daniela.sa@ifes.edu.br')), corrigida);
+assert.deepEqual([dani,...corrigida].map(emailDeFora), [true, false]);
 console.log('ok');
