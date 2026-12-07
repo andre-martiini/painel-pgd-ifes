@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS Chefia — Estágio Probatório | Ifes (CSDP-REI)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ifes: {
+                            green: '#164a2c',
+                            medium: '#1e6b36',
+                            light: '#e8f5ec',
+                            gold: '#c8a93b',
+                            cream: '#f7f8f5'
+                        },
+                        gov: {
+                            blue: '#1351b4',
+                            dark: '#071d41',
+                            light: '#edf5ff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+        .animate-fade-up { animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .mic-recording { animation: pulseRing 1.4s infinite; background-color: #dc2626 !important; color: #fff !important; }
+        .screen-mockup {
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+        }
+        .hotspot-box {
+            border: 2.5px solid #dc2626;
+            border-radius: 0.5rem;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-ifes-cream text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- ======================================================================= -->
+    <!-- CABEÇALHO INSTITUCIONAL                                                 -->
+    <!-- ======================================================================= -->
+    <header class="bg-ifes-green text-white border-b-4 border-ifes-gold shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-white text-ifes-green flex items-center justify-center font-black text-lg shadow shrink-0">
+                    SOS
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider bg-ifes-medium px-2 py-0.5 rounded text-emerald-100">Ifes • CSDP-REI</span>
+                        <span class="text-[11px] text-ifes-gold font-semibold">Manual do Líder AvaliaGov EP</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight mt-0.5">
+                        SOS Chefia — Estágio Probatório
+                    </h1>
+                </div>
+            </div>
+            <a href="https://prodi.ifes.edu.br/component/content/article/2-uncategorised/16790" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white border border-white/20 transition-colors self-start sm:self-auto">
+                <i class="fa-solid fa-folder-open text-ifes-gold"></i>
+                <span>Portal CSDP-REI (Resoluções e Anexos)</span>
+                <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- ======================================================================= -->
+    <!-- ÁREA DE BUSCA POR TEXTO E COMANDO DE VOZ                                -->
+    <!-- ======================================================================= -->
+    <section class="bg-gradient-to-b from-ifes-green/95 to-ifes-medium text-white pt-6 pb-8 px-4 shadow-inner">
+        <div class="max-w-4xl mx-auto text-center space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold">
+                Qual dúvida ou etapa do Estágio Probatório você precisa resolver agora?
+            </h2>
+            <p class="text-xs sm:text-sm text-emerald-100 max-w-2xl mx-auto">
+                Digite sua dúvida ou clique no microfone para falar. Você receberá uma <strong>pílula objetiva</strong> com o passo a passo e as <strong>telas do SouGov / AvaliaGov EP</strong>.
+            </p>
+
+            <!-- Barra de Pesquisa + Botão de Voz -->
+            <div class="relative max-w-3xl mx-auto">
+                <div class="flex items-center bg-white rounded-2xl shadow-xl border-2 border-ifes-gold p-1.5 sm:p-2 gap-2">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 pl-3 text-base"></i>
+                    <input id="search-input" type="text"
+                        placeholder="Ex.: Como indicar pares? Como dispensar pares? Qual o prazo? Como analisar reconsideração? Plano de ação..."
+                        class="w-full text-slate-900 placeholder-slate-400 text-xs sm:text-sm font-medium focus:outline-none py-2 px-1"
+                        onkeydown="if(event.key==='Enter') handleSearch()">
+                    
+                    <button id="clear-btn" onclick="clearSearch()" title="Limpar busca" class="hidden text-slate-400 hover:text-slate-600 px-2">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    <!-- Botão de Comando por Voz -->
+                    <button id="voice-btn" onclick="toggleVoiceRecognition()" title="Dar comando por voz"
+                        class="px-3.5 py-2.5 rounded-xl bg-ifes-light hover:bg-emerald-200 text-ifes-green font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-all shrink-0">
+                        <i id="voice-icon" class="fa-solid fa-microphone"></i>
+                        <span id="voice-label" class="hidden sm:inline">Falar</span>
+                    </button>
+
+                    <!-- Botão Buscar -->
+                    <button onclick="handleSearch()"
+                        class="px-4 sm:px-5 py-2.5 rounded-xl bg-ifes-green hover:bg-slate-900 text-white font-bold text-xs sm:text-sm transition-colors shrink-0">
+                        Buscar Pílula
+                    </button>
+                </div>
+                <p id="voice-status" class="hidden text-xs text-ifes-gold font-semibold mt-2 animate-pulse">
+                    <i class="fa-solid fa-wave-square mr-1"></i> Ouvindo... Fale sua dúvida (ex.: "como especificar atividades" ou "prazo de reconsideração").
+                </p>
+            </div>
+
+            <!-- Atalhos Rápidos (Pílulas Mais Buscadas) -->
+            <div class="pt-1 flex flex-wrap items-center justify-center gap-1.5 text-xs">
+                <span class="text-emerald-200 font-semibold mr-1">Acesso rápido:</span>
+                <button onclick="openPill('resumo_1min')" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">1 Minuto e Fluxo</button>
+                <button onclick="openPill('acesso_sougov')" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">Acesso SouGov / Vínculo</button>
+                <button onclick="openPill('preparar_pares')" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">Indicar ou Dispensar Pares</button>
+                <button onclick="openPill('preparar_atividades')" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">Atividades e PDI (Enap)</button>
+                <button onclick="openPill('realizar_avaliacao')" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">Dar Notas e Justificar</button>
+                <button onclick="openPill('reconsideracao')" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">Analisar Reconsideração</button>
+                <button onclick="openPill('plano_acao')" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">Plano de Ação</button>
+                <button onclick="openPill('prazos_completos')" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">Todos os Prazos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- CONTEÚDO PRINCIPAL: CATÁLOGO DE PÍLULAS OU PÍLULA SELECIONADA           -->
+    <!-- ======================================================================= -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+        <div id="content-area">
+            <!-- Renderizado dinamicamente via JS -->
+        </div>
+    </main>
+
+    <!-- ======================================================================= -->
+    <!-- RODAPÉ                                                                  -->
+    <!-- ======================================================================= -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-4 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>
+                <strong>SOS Chefia — Estágio Probatório (Ifes)</strong> • Baseado no <em>Manual do Líder AvaliaGov EP (MGI, Junho/2026)</em> e Resoluções CONSUP/Ifes nº 399 e 400/2026.
+            </div>
+            <a href="https://prodi.ifes.edu.br/component/content/article/2-uncategorised/16790" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">
+                Página Oficial CSDP-REI <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // BASE DE CONHECIMENTO COMPLETA DO MANUAL DO LÍDER AVALIAGOV EP + IFES
+        // =========================================================================
+        const knowledgePills = [
+            {
+                id: "resumo_1min",
+                category: "Visão Geral e Contingência",
+                icon: "fa-stopwatch",
+                title: "O que você precisa saber em 1 minuto + Infográfico do Processo",
+                summary: "Resumo executivo dos marcos (12, 24 e 32 meses), prazo fatal de 30 dias corridos, regra de nota zero por omissão e contingência via SIPAC.",
+                keywords: ["resumo", "1 minuto", "visao geral", "infografico", "fluxo", "nota zero", "contingencia", "sipac", "sigepe", "quando", "ciclo", "12", "24", "32", "comecar"],
+                similarIds: ["acesso_sougov", "preparar_pares", "prazos_completos"],
+                renderBody: () => `
+                    <div class="space-y-5">
+                        <!-- Tabela 1 Minuto (Seção 1.1 do Manual) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                                <span class="text-[11px] font-bold uppercase text-ifes-medium">O quê e Por quê?</span>
+                                <p class="text-xs sm:text-sm text-slate-800 mt-1">Atuar como <strong>chefia avaliadora</strong> no estágio probatório (nomeados a partir de 07/02/2025) para avaliar, acompanhar e apoiar o desenvolvimento do servidor.</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                                <span class="text-[11px] font-bold uppercase text-ifes-medium">Quando e Prazo Fatal</span>
+                                <p class="text-xs sm:text-sm text-slate-800 mt-1">A cada ciclo (<strong>12, 24 e 32 meses</strong>). Você tem <strong>30 dias corridos</strong> para indicar pares, informar atividades e concluir a avaliação.</p>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded-xl p-3.5">
+                                <span class="text-[11px] font-bold uppercase text-red-700"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Omissão em 30 dias</span>
+                                <p class="text-xs sm:text-sm text-red-900 mt-1">Se você não preparar a avaliação ou não avaliar em 30 dias corridos, <strong>a avaliação é processada com nota zero para o servidor</strong>.</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                                <span class="text-[11px] font-bold uppercase text-ifes-medium">Pares e Horas de PDI</span>
+                                <p class="text-xs sm:text-sm text-slate-800 mt-1"><strong>3 a 5 servidores estáveis</strong> (com &ge; 6 meses na equipe). Consulte a carga horária do PDI no site da ENAP (<code>integra.enap.gov.br/consulta</code>).</p>
+                            </div>
+                        </div>
+
+                        <!-- Infográfico do Processo (Seção 1.2 do Manual) -->
+                        <div class="bg-white border-2 border-ifes-green/20 rounded-2xl p-4">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-ifes-green mb-3">
+                                <i class="fa-solid fa-diagram-project text-ifes-gold mr-1"></i> Visão Geral do Processo (Seção 1.2 — Manual do Líder)
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-center text-xs">
+                                <div class="bg-gov-light border border-gov-blue/30 rounded-xl p-3 flex flex-col justify-center">
+                                    <i class="fa-solid fa-envelope-open-text text-gov-blue text-lg mb-1"></i>
+                                    <strong class="text-gov-dark">1. Notificação</strong>
+                                    <span class="text-[11px] text-slate-600 mt-0.5">E-mail institucional e ícone no SouGov</span>
+                                </div>
+                                <div class="bg-gov-light border border-gov-blue/30 rounded-xl p-3 flex flex-col justify-center">
+                                    <i class="fa-solid fa-users-gear text-gov-blue text-lg mb-1"></i>
+                                    <strong class="text-gov-dark">2. Preparar (Passo 1)</strong>
+                                    <span class="text-[11px] text-slate-600 mt-0.5">Indicar Pares + Especificar Atividades</span>
+                                </div>
+                                <div class="bg-gov-light border border-gov-blue/30 rounded-xl p-3 flex flex-col justify-center">
+                                    <i class="fa-solid fa-bell text-gov-blue text-lg mb-1"></i>
+                                    <strong class="text-gov-dark">3. Liberação</strong>
+                                    <span class="text-[11px] text-slate-600 mt-0.5">Notificação automática a Pares e Servidor</span>
+                                </div>
+                                <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 flex flex-col justify-center">
+                                    <i class="fa-solid fa-clock text-amber-700 text-lg mb-1"></i>
+                                    <strong class="text-amber-900">4. Avaliar (30 dias)</strong>
+                                    <span class="text-[11px] text-amber-800 mt-0.5">Chefia, Pares e Servidor avaliam no prazo</span>
+                                </div>
+                                <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3 flex flex-col justify-center">
+                                    <i class="fa-solid fa-scale-balanced text-ifes-green text-lg mb-1"></i>
+                                    <strong class="text-ifes-green">5. Ciência / Revisão</strong>
+                                    <span class="text-[11px] text-slate-700 mt-0.5">Se houver Reconsideração: Chefia analisa em 30 dias</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Regra Institucional Ifes: Contingência SIPAC / Sigepe -->
+                        <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-4 text-xs sm:text-sm text-slate-800">
+                            <div class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-file-signature mr-1"></i> Regra de Contingência no Ifes (Impossibilidade de uso do SouGov):</div>
+                            <p>Caso haja impossibilidade técnica ou operacional de realizar a avaliação pelo SouGov, utilizam-se os <strong>Anexos das Resoluções CONSUP/Ifes nº 399/2026 (Docentes) ou nº 400/2026 (TAEs)</strong>, anexam-se os formulários assinados ao processo no <strong>SIPAC</strong> e a unidade de Gestão de Pessoas (CGGP/CGP) lança a nota diretamente no módulo <strong>AvaliaGov EP do Sigepe</strong>.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "acesso_sougov",
+                category: "Seções 3 e 4 • Acesso ao Sistema",
+                icon: "fa-right-to-bracket",
+                title: "Notificações, Conferência de Vínculo, Área do Líder e AvaliaGov EP",
+                summary: "Como acessar o SouGov, conferir/trocar o vínculo de liderança, abrir a Área do Líder e entrar no módulo AvaliaGov Estágio Probatório.",
+                keywords: ["acesso", "entrar", "sougov", "vinculo", "trocar vinculo", "area do lider", "lider", "avaliagov", "notificacao", "email", "uorg", "equipe", "minhas equipes"],
+                similarIds: ["preparar_pares", "preparar_atividades", "resumo_1min"],
+                renderBody: () => `
+                    <div class="space-y-5">
+                        <div class="bg-ifes-light/60 border border-ifes-green/20 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800">
+                            <strong>Ao receber a notificação (e-mail ou ícone no SouGov):</strong> Não deixe para depois — o prazo de <strong>30 dias corridos</strong> inclui tanto a preparação quanto a avaliação. Acesse <a href="https://SouGov.sigepe.gov.br/SouGov/" target="_blank" class="text-gov-blue underline font-semibold">SouGov.sigepe.gov.br/SouGov/</a>.
+                        </div>
+
+                        <!-- Passo 4.1: Conferir Vínculo + Captura Visual -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <span class="bg-gov-blue text-white text-[11px] font-bold px-2.5 py-0.5 rounded">Passo 4.1</span>
+                                <h4 class="font-extrabold text-slate-900 text-base">Confirmar seu Vínculo de Liderança</h4>
+                                <p class="text-slate-700">No canto superior direito da tela do SouGov, confira se você está logado na unidade onde exerce a função de chefia (especialmente se tiver mais de um vínculo):</p>
+                                <ul class="space-y-1.5 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                    <li><i class="fa-solid fa-square-check text-ifes-green mr-1"></i> <strong>Vínculo correto:</strong> Siga para o próximo passo.</li>
+                                    <li><i class="fa-solid fa-rotate text-red-600 mr-1"></i> <strong>Vínculo incorreto:</strong> Clique em <strong>Trocar</strong> e selecione a unidade correta.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Mockup Tela 4.1 (Baseado na pág. 9 do Manual) -->
+                            <div class="screen-mockup text-xs">
+                                <div class="bg-gov-blue text-white px-3 py-2 flex items-center justify-between">
+                                    <div class="flex items-center gap-2 font-bold"><span>sougov.br</span><span class="bg-white/20 px-2 py-0.5 rounded text-[10px]">Servidor(a)</span></div>
+                                    <div class="flex items-center gap-3 text-[11px] opacity-90"><span>Início</span><span>Solicitações</span><span>Meu Perfil</span></div>
+                                </div>
+                                <div class="p-3 bg-slate-50 flex items-center justify-between gap-2">
+                                    <div class="font-bold text-slate-700">Olá, Servidor(a)!</div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="hotspot-box bg-amber-50 px-2 py-1 text-center">
+                                            <i class="fa-solid fa-users text-gov-blue block"></i>
+                                            <span class="text-[10px] font-extrabold text-gov-dark">Líder</span>
+                                        </div>
+                                        <div class="hotspot-box bg-white p-2 text-[11px] shadow-sm">
+                                            <div class="flex items-center justify-between text-slate-500 text-[10px]">
+                                                <span>Vínculo (Órgão - Uorg - Matrícula)</span>
+                                                <span class="text-gov-blue font-bold ml-2"><i class="fa-solid fa-rotate"></i> Trocar</span>
+                                            </div>
+                                            <div class="bg-gov-blue text-white font-bold px-2 py-0.5 rounded mt-1">IFES - UORG LIDERANÇA - MATRÍCULA</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="px-3 py-1.5 bg-slate-100 text-[10px] text-slate-500 border-t border-slate-200">
+                                    Referência visual (Manual p. 9-10): Confira o vínculo no topo direito e clique no ícone <strong>Líder</strong>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Passo 4.2 e 4.3: Área do Líder -> AvaliaGOV -> AvaliaGov Estágio Probatório -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center pt-2 border-t border-slate-200">
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <span class="bg-gov-blue text-white text-[11px] font-bold px-2.5 py-0.5 rounded">Passos 4.2 e 4.3</span>
+                                <h4 class="font-extrabold text-slate-900 text-base">Acessar Área do Líder e o Módulo AvaliaGov EP</h4>
+                                <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                    <li>Selecione o ícone/opção <strong>Área do Líder</strong> (caso lidere mais de uma Uorg, clique no ícone de edição ao lado de <em>Equipe</em> e escolha a unidade em <em>Minhas Equipes</em>).</li>
+                                    <li>Em <em>Consultas Gerenciais</em>, clique no card <strong>AvaliaGOV</strong>.</li>
+                                    <li>Na tela seguinte, clique em <strong>AvaliaGov Estágio Probatório</strong> (não confundir com Avaliação de Desempenho).</li>
+                                </ol>
+                            </div>
+
+                            <!-- Mockup Tela 4.3 (Baseado na pág. 11 do Manual) -->
+                            <div class="screen-mockup text-xs">
+                                <div class="bg-gov-dark text-white px-3 py-2 flex items-center justify-between">
+                                    <span class="font-bold">&lt; AvaliaGov</span>
+                                    <span class="text-[10px] text-slate-300">Gerenciamento Equipe &gt; AvaliaGov</span>
+                                </div>
+                                <div class="p-4 bg-slate-50 grid grid-cols-2 gap-3">
+                                    <div class="hotspot-box bg-white p-3 text-center flex flex-col items-center justify-center">
+                                        <i class="fa-solid fa-user-check text-gov-blue text-xl mb-1.5"></i>
+                                        <span class="font-extrabold text-gov-dark text-[11px]">AvaliaGov Estágio Probatório</span>
+                                        <span class="text-[10px] text-red-600 font-bold mt-1"><i class="fa-solid fa-arrow-pointer"></i> Clique aqui</span>
+                                    </div>
+                                    <div class="border border-slate-200 rounded-lg bg-white/60 p-3 text-center flex flex-col items-center justify-center opacity-60">
+                                        <i class="fa-solid fa-chart-simple text-slate-400 text-xl mb-1.5"></i>
+                                        <span class="font-semibold text-slate-500 text-[11px]">AvaliaGov Avaliação de Desempenho</span>
+                                    </div>
+                                </div>
+                                <div class="px-3 py-1.5 bg-slate-100 text-[10px] text-slate-500 border-t border-slate-200">
+                                    Referência visual (Manual p. 11): Selecione o card da esquerda (<strong>AvaliaGov Estágio Probatório</strong>).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "preparar_pares",
+                category: "Seção 5.1 a 5.3 • Preparar Avaliação (Passo 1)",
+                icon: "fa-users",
+                title: "Especificar Pares Avaliadores ou Dispensar Avaliação por Pares",
+                summary: "Quem pode ser par (3 a 5 estáveis com > 6 meses), regras específicas para Docentes (Ifes), como selecionar, excluir e quando clicar em Dispensar.",
+                keywords: ["pares", "especificar pares", "indicar pares", "quem pode ser par", "dispensar", "dispensa", "menos de 3", "estavel", "6 meses", "concluir pares", "remover par", "docente", "colegiado"],
+                similarIds: ["preparar_atividades", "acesso_sougov", "realizar_avaliacao"],
+                renderBody: () => `
+                    <div class="space-y-5">
+                        <!-- Regras de Quem Pode Ser Par -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                            <h4 class="text-xs sm:text-sm font-extrabold text-ifes-green">
+                                <i class="fa-solid fa-user-shield text-ifes-gold mr-1"></i> Critérios Obrigatórios para Indicação de Pares (Seção 5.2.1 + Res. Ifes nº 399 e 400/2026)
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                                    <strong class="text-gov-dark block">1. Estabilidade</strong>
+                                    <span>Apenas <strong>servidores estáveis</strong> (não podem estar em estágio probatório).</span>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                                    <strong class="text-gov-dark block">2. Tempo na Equipe (&gt; 6 meses)</strong>
+                                    <span>Mais de <strong>6 meses</strong> na mesma unidade/equipe. <em>Atenção: o sistema não filtra esse tempo automaticamente; a chefia deve conferir!</em></span>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                                    <strong class="text-gov-dark block">3. Quantidade (3 a 5 pares)</strong>
+                                    <span>Mínimo de <strong>3</strong> e máximo de <strong>5 pares</strong> pactuados. Recomenda-se indicar 5 para garantir o mínimo de 3 respostas válidas.</span>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-ifes-green bg-ifes-light/70 p-2 rounded-lg border border-ifes-green/20">
+                                <strong>Regra específica para Docentes no Ifes (Res. 399/2026):</strong> Exige-se no mínimo <strong>2 pares da coordenadoria/área</strong> e <strong>1 do colegiado do curso</strong> onde ministra mais aulas.
+                            </p>
+                        </div>
+
+                        <!-- Passo a Passo Seleção + Mockup Tela -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <span class="bg-gov-blue text-white text-[11px] font-bold px-2.5 py-0.5 rounded">Passo 5.2</span>
+                                <h4 class="font-extrabold text-slate-900 text-base">Como Selecionar e Concluir os Pares</h4>
+                                <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
+                                    <li>Na tela inicial do AvaliaGov EP, localize o servidor e clique em <strong>Especificar pares</strong>.</li>
+                                    <li>Marque a caixa ao lado de cada servidor apto (ou use <em>Buscar servidor</em>) e clique no botão azul <strong>Confirmar</strong>.</li>
+                                    <li>Os nomes subirão para a lista <em>Pares selecionados</em> (para remover alguém antes de finalizar, clique no ícone da <strong>lixeira</strong> e confirme).</li>
+                                    <li>Estando tudo certo, clique em <strong>Concluir</strong>. <span class="text-red-700 font-bold">Atenção: após clicar em Concluir, a lista não poderá mais ser alterada!</span></li>
+                                </ol>
+                            </div>
+
+                            <!-- Mockup Tela 5.2 (Baseado nas págs. 13-15 do Manual) -->
+                            <div class="screen-mockup text-xs">
+                                <div class="bg-slate-100 px-3 py-2 border-b border-slate-200 flex justify-between items-center">
+                                    <span class="font-bold text-gov-dark">ESPECIFICAR OS PARES</span>
+                                    <span class="text-[10px] text-slate-500">Prazo: 30 dias</span>
+                                </div>
+                                <div class="p-3 space-y-3">
+                                    <div>
+                                        <div class="text-[11px] font-bold text-gov-blue border-b border-gov-blue/30 pb-1">Pares selecionados</div>
+                                        <div class="flex items-center justify-between py-1.5 border-b border-slate-100 text-[11px]">
+                                            <span><i class="fa-solid fa-trash-can text-gov-blue mr-2"></i> SERVIDOR ESTÁVEL 1</span>
+                                            <span class="text-emerald-600 font-semibold">Apto (&gt; 6m)</span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-1.5 border-b border-slate-100 text-[11px]">
+                                            <span><i class="fa-solid fa-trash-can text-gov-blue mr-2"></i> SERVIDOR ESTÁVEL 2</span>
+                                            <span class="text-emerald-600 font-semibold">Apto (&gt; 6m)</span>
+                                        </div>
+                                        <div class="flex items-center justify-between py-1.5 text-[11px]">
+                                            <span><i class="fa-solid fa-trash-can text-gov-blue mr-2"></i> SERVIDOR ESTÁVEL 3</span>
+                                            <span class="text-emerald-600 font-semibold">Apto (&gt; 6m)</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-around pt-1">
+                                        <div class="text-center">
+                                            <div class="w-8 h-8 rounded-full bg-gov-blue text-white flex items-center justify-center mx-auto"><i class="fa-solid fa-ban"></i></div>
+                                            <span class="text-[10px] font-bold text-gov-blue">Dispensar</span>
+                                        </div>
+                                        <div class="hotspot-box px-3 py-1 text-center bg-blue-50">
+                                            <div class="w-8 h-8 rounded-full bg-gov-blue text-white flex items-center justify-center mx-auto"><i class="fa-solid fa-check"></i></div>
+                                            <span class="text-[10px] font-extrabold text-gov-dark">Concluir</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="px-3 py-1.5 bg-slate-100 text-[10px] text-slate-500 border-t border-slate-200">
+                                    Referência visual (Manual p. 14-15): Após confirmar os 3 a 5 pares, clique em <strong>Concluir</strong>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Passo 5.3: Dispensa da Avaliação por Pares -->
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+                            <div class="space-y-1.5 text-xs sm:text-sm">
+                                <span class="bg-amber-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded">Passo 5.3 • Quando Dispensar</span>
+                                <h4 class="font-extrabold text-amber-950">Dispensa da Avaliação por Pares (&lt; 3 servidores aptos)</h4>
+                                <p class="text-xs text-slate-800">Se não houver pelo menos <strong>3 servidores estáveis com mais de 6 meses</strong> na mesma equipe, clique no botão circular <strong>Dispensar</strong>, escreva o motivo na caixa de <em>Justificativa</em> e clique em <strong>Dispensar</strong> novamente para confirmar. O status mudará para <em>Quantidade de pares: Dispensada</em> (pesos passam a 72,5% Chefia e 27,5% Autoavaliação).</p>
+                            </div>
+                            <div class="screen-mockup text-xs p-3 bg-white">
+                                <div class="font-bold text-gov-dark text-[11px] mb-1">Justificativa da Dispensa *</div>
+                                <div class="border border-slate-300 rounded p-2 text-[11px] text-slate-600 bg-slate-50 mb-2">
+                                    "Unidade possui apenas 2 servidores estáveis com mais de 6 meses de atuação conjunta com o avaliado no ciclo."
+                                </div>
+                                <div class="flex justify-end gap-2">
+                                    <span class="px-2.5 py-1 rounded border border-slate-300 text-slate-600 text-[10px]">Desistir</span>
+                                    <span class="hotspot-box px-3 py-1 bg-gov-blue text-white font-bold text-[10px]">Dispensar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "preparar_atividades",
+                category: "Seção 5.4 • Preparar Avaliação (Passo 1)",
+                icon: "fa-list-check",
+                title: "Especificar Atividades, Atendimento ao Público, PGD e Carga Horária do PDI",
+                summary: "Como preencher atendimento ao público, regime de frequência/PGD, consultar e lançar as horas do PDI (Enap) e concluir a preparação.",
+                keywords: ["atividades", "especificar atividades", "atendimento ao publico", "pgd", "frequencia", "pdi", "horas", "enap", "integra", "280", "271", "140", "concluir preparacao", "docente atividades"],
+                similarIds: ["preparar_pares", "realizar_avaliacao", "prazos_completos"],
+                renderBody: () => `
+                    <div class="space-y-5">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                            <div class="space-y-2.5 text-xs sm:text-sm">
+                                <span class="bg-gov-blue text-white text-[11px] font-bold px-2.5 py-0.5 rounded">Passo 5.4</span>
+                                <h4 class="font-extrabold text-slate-900 text-base">Preenchimento de Atividades e Carga Horária do PDI</h4>
+                                <p class="text-slate-700">Na tela inicial do AvaliaGov EP, clique em <strong>Especificar atividades</strong> e informe:</p>
+                                <ul class="space-y-2 text-xs text-slate-700">
+                                    <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                                        <strong>1. Atendimento ao público (apenas TAEs):</strong> Indique <em>Sim</em> ou <em>Não</em>. (Para Docentes, o sistema omite este campo).
+                                    </li>
+                                    <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                                        <strong>2. Participação no PGD (apenas TAEs):</strong> Selecione <em>Programa de Gestão e Desempenho - PGD</em> (ou dispensado de controle de frequência) ou <em>Regime de controle de frequência</em>. (Omitido para Docentes).
+                                    </li>
+                                    <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                                        <strong>3. Carga horária do PDI (Enap):</strong> Solicite ao servidor ou consulte em <a href="https://integra.enap.gov.br/consulta" target="_blank" class="text-gov-blue underline font-semibold">integra.enap.gov.br/consulta</a>.
+                                        <div class="mt-1 text-[11px] text-ifes-green font-semibold">
+                                            • Nível Superior: 280h totais (mínimo 140h / 50% no 1º ciclo)<br>
+                                            • Nível Intermediário: 271h totais (aprox. 136h / 50% no 1º ciclo)
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Mockup Tela 5.4 (Baseado nas págs. 19-20 do Manual) -->
+                            <div class="screen-mockup text-xs">
+                                <div class="bg-slate-100 px-3 py-2 border-b border-slate-200 font-bold text-gov-dark text-center">
+                                    ATIVIDADES ESPECIFICADAS
+                                </div>
+                                <div class="p-3.5 space-y-3">
+                                    <div>
+                                        <div class="font-bold text-gov-blue text-[11px]">Atua diretamente com atendimento ao público? *</div>
+                                        <div class="flex gap-4 mt-1 text-[11px]"><label><input type="radio" disabled> Sim</label><label><input type="radio" checked disabled> Não</label></div>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-gov-blue text-[11px]">Qual o tipo de assiduidade do servidor? *</div>
+                                        <div class="space-y-1 mt-1 text-[11px]">
+                                            <div><input type="radio" disabled> Regime de controle de frequência</div>
+                                            <div><input type="radio" checked disabled> Programa de Gestão de Desempenho - PGD</div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-gov-blue text-[11px]">Quantidade de horas realizadas em atividades do PDI? *</div>
+                                        <div class="border-b-2 border-slate-400 py-1 font-bold text-slate-800">140</div>
+                                    </div>
+                                    <div class="flex justify-between items-center pt-2">
+                                        <span class="px-4 py-1.5 rounded-full bg-gov-blue text-white font-bold text-[11px]">1º Salvar &rarr; Confirmar</span>
+                                        <span class="hotspot-box px-4 py-1.5 bg-gov-blue text-white font-extrabold text-[11px]">2º Concluir</span>
+                                    </div>
+                                </div>
+                                <div class="px-3 py-1.5 bg-slate-100 text-[10px] text-slate-500 border-t border-slate-200">
+                                    Referência visual (Manual p. 19-20): Clique em <strong>Salvar</strong>, confirme a carga horária e depois clique em <strong>Concluir</strong>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-xs text-red-900">
+                            <strong><i class="fa-solid fa-lock mr-1"></i> Atenção Crítica:</strong> É indispensável clicar em <strong>Concluir</strong> para liberar a avaliação para você, para o servidor e para os pares. Após clicar em <em>Confirmar / Concluir</em>, <strong>não é possível retificar</strong> os dados no ciclo atual.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "realizar_avaliacao",
+                category: "Seção 6 • Realizar Avaliação (Passo 2)",
+                icon: "fa-clipboard-check",
+                title: "Preencher Notas, Justificativa Obrigatória, Nota Discente e Status",
+                summary: "Como atribuir notas por descritor, preencher a justificativa (30 a 3.000 caracteres), lançar nota discente (Docentes) e conferir o status Realizada.",
+                keywords: ["realizar avaliacao", "avaliar", "notas", "descritor", "justificativa", "caracteres", "30", "3000", "status", "nao iniciada", "iniciada", "realizada", "discente", "5 pontos", "salvar"],
+                similarIds: ["preparar_atividades", "reconsideracao", "plano_acao"],
+                renderBody: () => `
+                    <div class="space-y-5">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                            <div class="space-y-2.5 text-xs sm:text-sm">
+                                <span class="bg-gov-blue text-white text-[11px] font-bold px-2.5 py-0.5 rounded">Passo 6.1 a 6.4</span>
+                                <h4 class="font-extrabold text-slate-900 text-base">Como Avaliar Cada Fator e Finalizar</h4>
+                                <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 text-xs">
+                                    <li>Na tela inicial, clique no botão <strong>Realizar avaliação</strong>.</li>
+                                    <li><strong>Pontuação:</strong> Máximo de <strong>100 pontos</strong> para TAEs. Para <strong>Docentes</strong>, os fatores somam até <strong>95 pontos</strong> e os até <strong>5 pontos</strong> restantes correspondem à <em>avaliação discente</em> (informada pela chefia).</li>
+                                    <li>Em cada descritor, abra a lista suspensa <strong>Pontuação</strong> e selecione a nota inteira (não pule nenhum item).</li>
+                                    <li><strong>Justificativa Obrigatória:</strong> Ao final de cada fator, redija a fundamentação da nota (entre <strong>30 e 3.000 caracteres</strong>).</li>
+                                    <li>Percorra toda a página, confira a <em>Nota Parcial</em> e clique em <strong>Salvar</strong>.</li>
+                                </ol>
+                            </div>
+
+                            <!-- Mockup Tela 6.2-6.4 (Baseado nas págs. 23-24 do Manual) -->
+                            <div class="screen-mockup text-xs">
+                                <div class="bg-slate-200 px-3 py-1.5 font-bold text-slate-800 text-[11px]">
+                                    Produtividade - sem atendimento ao público - 40
+                                </div>
+                                <div class="p-3 space-y-2.5">
+                                    <div>
+                                        <p class="text-[11px] text-slate-700 mb-1">Cumpre as atividades demandadas ou pactuadas no prazo estabelecido...</p>
+                                        <div class="hotspot-box inline-flex items-center justify-between w-24 px-2 py-1 bg-white font-bold text-slate-800">
+                                            <span>8</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="text-[11px] font-bold text-gov-blue">Justificativa *</div>
+                                        <div class="border border-slate-300 rounded p-2 text-[10px] text-slate-500 bg-slate-50">
+                                            A justificativa deve conter entre 30 e 3000 caracteres. Fundamentar com entregas e fatos observados no ciclo.
+                                        </div>
+                                        <div class="text-right text-[10px] font-bold text-slate-700 mt-1">Pontuação obtida: 40</div>
+                                    </div>
+                                    <div class="flex justify-center pt-1">
+                                        <span class="hotspot-box px-6 py-1 bg-gov-blue text-white font-bold text-[11px]">Salvar</span>
+                                    </div>
+                                </div>
+                                <div class="px-3 py-1.5 bg-slate-100 text-[10px] text-slate-500 border-t border-slate-200">
+                                    Referência visual (Manual p. 23-24): Preencha todos os descritores, justifique cada fator e clique em <strong>Salvar</strong>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tabela de Status (Seções 6.5 e 6.6 do Manual) -->
+                        <div class="bg-white border border-slate-200 rounded-xl p-4">
+                            <h4 class="text-xs font-extrabold uppercase text-ifes-green mb-2">
+                                <i class="fa-solid fa-traffic-light text-ifes-gold mr-1"></i> Conferência Obrigatória de Status (Seções 6.5 e 6.6)
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                                <div class="bg-red-50 border border-red-200 rounded-lg p-2.5">
+                                    <span class="font-bold text-red-700 block">Não iniciada</span>
+                                    <span class="text-slate-700">Você ainda não salvou nenhum item. Se ficar assim ao fim dos 30 dias, não será processada (nota zero).</span>
+                                </div>
+                                <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+                                    <span class="font-bold text-amber-800 block">Iniciada (Rascunho)</span>
+                                    <span class="text-slate-700">Você clicou em Salvar, mas faltam descritores ou justificativas. <strong>Atenção: rascunho não é processado!</strong></span>
+                                </div>
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">
+                                    <span class="font-bold text-emerald-800 block">Realizada (Concluída)</span>
+                                    <span class="text-slate-700">Todos os fatores preenchidos e salvos. Você pode editar até o 30º dia; após isso o sistema processa automaticamente.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "reconsideracao",
+                category: "Seção 7 • Pedido de Reconsideração",
+                icon: "fa-scale-balanced",
+                title: "Analisar Pedido de Reconsideração do Servidor",
+                summary: "Prazos (7 dias ciência, 5 dias úteis pedido, 30 dias análise), passo a passo da análise por item, decisões (Deferido, Indeferido, Parcial) e finalização.",
+                keywords: ["reconsideracao", "revisao", "contestar", "recurso", "deferido", "indeferido", "deferido parcialmente", "5 dias uteis", "analisar item", "finalizar reconsideracao", "cad"],
+                similarIds: ["realizar_avaliacao", "plano_acao", "prazos_completos"],
+                renderBody: () => `
+                    <div class="space-y-5">
+                        <!-- Prazos da Reconsideração -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                                <span class="text-slate-500 block">1. Ciência do Servidor</span>
+                                <strong class="text-sm text-gov-dark">7 dias corridos</strong>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                                <span class="text-slate-500 block">2. Pedido do Servidor</span>
+                                <strong class="text-sm text-gov-dark">5 dias úteis (após ciência)</strong>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-300 rounded-xl p-3">
+                                <span class="text-amber-800 block">3. Análise da Chefia / Pares</span>
+                                <strong class="text-sm text-amber-950">30 dias corridos</strong>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <span class="bg-gov-blue text-white text-[11px] font-bold px-2.5 py-0.5 rounded">Passo 7.2</span>
+                                <h4 class="font-extrabold text-slate-900 text-base">Passo a Passo para Analisar e Finalizar</h4>
+                                <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 text-xs">
+                                    <li>Acesse o AvaliaGov EP, localize o servidor e clique em <strong>Analisar Item Reconsideração</strong>.</li>
+                                    <li>Veja a <em>Pontuação Recebida</em>, a <em>Pontuação Proposta</em>, os argumentos e eventuais anexos enviados pelo servidor (você não inclui anexos nesta tela).</li>
+                                    <li>Em <strong>Deferimento</strong>, escolha:
+                                        <ul class="list-disc pl-4 mt-1 space-y-0.5">
+                                            <li><strong>Deferido:</strong> aceita integralmente a nota pleiteada;</li>
+                                            <li><strong>Indeferido:</strong> mantém a nota original;</li>
+                                            <li><strong>Deferido Parcialmente:</strong> concede nota intermediária (só aparece quando há número inteiro intermediário possível).</li>
+                                        </ul>
+                                    </li>
+                                    <li>Preencha a <strong>Justificativa</strong> (30 a 3.000 caracteres) e clique em <strong>Salvar</strong> para cada item.</li>
+                                    <li>Ao concluir todos os itens, clique em <strong>Finalizar</strong> e depois em <strong>Confirmar</strong> (ação irreversível).</li>
+                                </ol>
+                            </div>
+
+                            <!-- Mockup Tela 7.2.3-7.2.4 (Baseado nas págs. 31-32 do Manual) -->
+                            <div class="screen-mockup text-xs">
+                                <div class="bg-gov-dark text-white px-3 py-1.5 font-bold text-[11px]">&lt; Analisar Reconsideração</div>
+                                <div class="p-3 space-y-2.5">
+                                    <div class="flex justify-between text-[11px] bg-slate-50 p-2 rounded border border-slate-200">
+                                        <span>Pontuação Recebida: <strong>1</strong></span>
+                                        <span>Pontuação Proposta: <strong>3</strong></span>
+                                    </div>
+                                    <div>
+                                        <div class="text-[11px] font-bold text-gov-blue">Deferimento *</div>
+                                        <div class="hotspot-box px-2 py-1 bg-white font-semibold text-slate-800 flex justify-between items-center">
+                                            <span>Deferido Parcialmente</span><i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="text-[11px] font-bold text-gov-blue">Pontuação Concedida *</div>
+                                        <div class="border border-slate-300 rounded px-2 py-1 bg-white font-bold">2</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-[11px] font-bold text-gov-blue">Justificativa *</div>
+                                        <div class="border border-slate-300 rounded p-1.5 text-[10px] text-slate-500 bg-slate-50">Fundamentação técnica da decisão (30 a 3000 caracteres)...</div>
+                                    </div>
+                                    <div class="flex justify-between items-center pt-1">
+                                        <span class="px-3 py-1 rounded-full bg-gov-blue text-white font-bold text-[10px]">1º Salvar item</span>
+                                        <span class="hotspot-box px-3 py-1 bg-gov-blue text-white font-extrabold text-[10px]">2º Finalizar &rarr; Confirmar</span>
+                                    </div>
+                                </div>
+                                <div class="px-3 py-1.5 bg-slate-100 text-[10px] text-slate-500 border-t border-slate-200">
+                                    Referência visual (Manual p. 31-32): Se não confirmar até o fim do prazo, a análise não será processada.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-100 border border-slate-300 rounded-xl p-3 text-xs text-slate-700">
+                            <strong>E agora? (Seção 7.2.5):</strong> Se você <em>indeferir</em>, <em>deferir parcialmente</em> ou <em>não analisar</em> algum item no prazo, abre-se ao servidor o prazo de <strong>30 dias corridos</strong> para interpor <strong>recurso à Comissão de Avaliação de Desempenho (CAD-EBTT ou CAD-TAE)</strong>.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "plano_acao",
+                category: "Seção 8 • Plano de Ação",
+                icon: "fa-bullseye",
+                title: "Criar e Editar Plano de Ação (Conceito Inadequado ou Insuficiente)",
+                summary: "Tabela de conceitos (0 a 100), quando o Plano de Ação é obrigatório (nota < 80), prazo de 30 dias para criar e como editar no ciclo seguinte.",
+                keywords: ["plano de acao", "inadequado", "insuficiente", "conceito", "excepcional", "alto desempenho", "adequado", "abaixo de 80", "editar plano", "criar plano", "melhoria"],
+                similarIds: ["realizar_avaliacao", "reconsideracao", "prazos_completos"],
+                renderBody: () => `
+                    <div class="space-y-5">
+                        <!-- Tabela de Conceitos (Seção 8.1) -->
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-ifes-green text-white">
+                                    <tr>
+                                        <th class="px-3 py-2">Conceito</th>
+                                        <th class="px-3 py-2">Descrição</th>
+                                        <th class="px-3 py-2">Nota</th>
+                                        <th class="px-3 py-2">Exige Plano de Ação?</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr><td class="px-3 py-1.5 font-bold text-ifes-green">Excepcional</td><td class="px-3 py-1.5">Desempenho muito acima das expectativas</td><td class="px-3 py-1.5 font-bold">96 a 100</td><td class="px-3 py-1.5 text-slate-500">Não</td></tr>
+                                    <tr><td class="px-3 py-1.5 font-bold text-ifes-medium">Alto Desempenho</td><td class="px-3 py-1.5">Desempenho acima do esperado</td><td class="px-3 py-1.5 font-bold">91 a 95</td><td class="px-3 py-1.5 text-slate-500">Não</td></tr>
+                                    <tr><td class="px-3 py-1.5 font-bold text-slate-800">Adequado</td><td class="px-3 py-1.5">Desempenho conforme o esperado (mínimo aprovação)</td><td class="px-3 py-1.5 font-bold">80 a 90</td><td class="px-3 py-1.5 text-slate-500">Não</td></tr>
+                                    <tr class="bg-amber-50"><td class="px-3 py-1.5 font-bold text-amber-800">Inadequado</td><td class="px-3 py-1.5">Desempenho abaixo do esperado</td><td class="px-3 py-1.5 font-bold text-amber-800">51 a 79</td><td class="px-3 py-1.5 font-extrabold text-red-700">SIM (Obrigatório)</td></tr>
+                                    <tr class="bg-red-50"><td class="px-3 py-1.5 font-bold text-red-800">Insuficiente</td><td class="px-3 py-1.5">Desempenho muito abaixo do esperado</td><td class="px-3 py-1.5 font-bold text-red-800">Até 50</td><td class="px-3 py-1.5 font-extrabold text-red-700">SIM (Obrigatório)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Criar e Editar Plano de Ação + Mockup -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <span class="bg-gov-blue text-white text-[11px] font-bold px-2.5 py-0.5 rounded">Passos 8.2 e 8.3</span>
+                                <h4 class="font-extrabold text-slate-900 text-base">Como Criar (em 30 dias) e Editar o Plano de Ação</h4>
+                                <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 text-xs">
+                                    <li>Quando o novo ciclo avaliativo abrir, ficará disponível por <strong>30 dias corridos</strong> o botão circular <strong>Criar Plano de Ação</strong> no card do servidor.</li>
+                                    <li>Clique nele, registre conjuntamente com o servidor as ações pactuadas de melhoria e clique em <strong>Salvar</strong>.</li>
+                                    <li>Durante todo o período pré-avaliativo do ciclo seguinte, você poderá atualizar o acompanhamento clicando em <strong>Editar Plano de Ação</strong> &rarr; alterar texto &rarr; <strong>Salvar</strong>.</li>
+                                </ol>
+                            </div>
+
+                            <!-- Mockup Tela 8.2-8.3 (Baseado nas págs. 34-35 do Manual) -->
+                            <div class="screen-mockup text-xs">
+                                <div class="bg-gov-dark text-white px-3 py-1.5 font-bold text-[11px]">&lt; Avaliação de Estágio Probatório</div>
+                                <div class="p-3.5 space-y-3">
+                                    <div class="flex justify-between items-center border-b border-slate-200 pb-2">
+                                        <div>
+                                            <div class="font-bold text-gov-blue">SERVIDOR AVALIADO</div>
+                                            <div class="text-[10px] text-slate-500">Ciclo 2 • Prazo inclusão: 30 dias corridos</div>
+                                        </div>
+                                        <span class="bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded text-[10px]">Conceito Anterior &lt; 80</span>
+                                    </div>
+                                    <div class="flex justify-around items-center py-2">
+                                        <div class="text-center opacity-75">
+                                            <div class="w-9 h-9 rounded-full bg-gov-blue text-white flex items-center justify-center mx-auto"><i class="fa-solid fa-file-lines"></i></div>
+                                            <span class="text-[10px] font-semibold text-gov-blue">Exibir Resultados</span>
+                                        </div>
+                                        <div class="hotspot-box px-3 py-1.5 text-center bg-blue-50">
+                                            <div class="w-9 h-9 rounded-full bg-gov-blue text-white flex items-center justify-center mx-auto"><i class="fa-solid fa-list-ul"></i></div>
+                                            <span class="text-[10px] font-extrabold text-gov-dark">Criar / Editar Plano de Ação</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="px-3 py-1.5 bg-slate-100 text-[10px] text-slate-500 border-t border-slate-200">
+                                    Referência visual (Manual p. 34-35): Disponível por 30 dias na abertura do ciclo subsequente.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "prazos_completos",
+                category: "Apêndice • Cronograma Legal",
+                icon: "fa-calendar-days",
+                title: "Apêndice — Todos os Prazos Completos do Ciclo Avaliativo",
+                summary: "Tabela consolidada de todas as etapas, atores responsáveis e prazos (dias corridos vs. dias úteis) do início ao fim do ciclo.",
+                keywords: ["prazos", "apendice", "calendario", "dias corridos", "dias uteis", "tabela prazos", "quanto tempo", "cronograma"],
+                similarIds: ["resumo_1min", "reconsideracao", "plano_acao"],
+                renderBody: () => `
+                    <div class="space-y-4">
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-ifes-green text-white">
+                                    <tr>
+                                        <th class="px-3.5 py-2.5">Etapa do Ciclo</th>
+                                        <th class="px-3.5 py-2.5">Ator Responsável</th>
+                                        <th class="px-3.5 py-2.5">Prazo</th>
+                                        <th class="px-3.5 py-2.5">Contagem</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white text-xs">
+                                    <tr class="bg-amber-50/70"><td class="px-3.5 py-2 font-bold">Período de avaliação (preparar + avaliar)</td><td class="px-3.5 py-2">Chefia, pares (você!) e servidor</td><td class="px-3.5 py-2 font-extrabold text-red-700">30 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
+                                    <tr><td class="px-3.5 py-2 font-semibold">Processamento da nota</td><td class="px-3.5 py-2">Sistema (AvaliaGov EP)</td><td class="px-3.5 py-2 font-bold text-ifes-green">Imediato</td><td class="px-3.5 py-2">—</td></tr>
+                                    <tr><td class="px-3.5 py-2 font-semibold">Ciência do resultado</td><td class="px-3.5 py-2">Servidor avaliado</td><td class="px-3.5 py-2 font-bold">7 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
+                                    <tr class="bg-blue-50/50"><td class="px-3.5 py-2 font-bold">Pedido de reconsideração</td><td class="px-3.5 py-2">Servidor avaliado</td><td class="px-3.5 py-2 font-extrabold text-gov-blue">5 dias</td><td class="px-3.5 py-2 font-bold">Dias úteis</td></tr>
+                                    <tr><td class="px-3.5 py-2 font-semibold">Análise de reconsideração</td><td class="px-3.5 py-2">Chefia e pares (você!)</td><td class="px-3.5 py-2 font-bold">30 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
+                                    <tr><td class="px-3.5 py-2 font-semibold">Processamento após reconsideração</td><td class="px-3.5 py-2">Sistema</td><td class="px-3.5 py-2 font-bold text-ifes-green">Imediato</td><td class="px-3.5 py-2">—</td></tr>
+                                    <tr><td class="px-3.5 py-2 font-semibold">Ciência da reconsideração</td><td class="px-3.5 py-2">Servidor avaliado</td><td class="px-3.5 py-2 font-bold">7 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
+                                    <tr><td class="px-3.5 py-2 font-semibold">Pedido de recurso</td><td class="px-3.5 py-2">Servidor avaliado</td><td class="px-3.5 py-2 font-bold">30 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
+                                    <tr><td class="px-3.5 py-2 font-semibold">Análise do recurso</td><td class="px-3.5 py-2">CAD (CAD-EBTT ou CAD-TAE)</td><td class="px-3.5 py-2 font-bold">30 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
+                                    <tr><td class="px-3.5 py-2 font-semibold">Processamento após recurso</td><td class="px-3.5 py-2">Sistema</td><td class="px-3.5 py-2 font-bold text-ifes-green">Imediato</td><td class="px-3.5 py-2">—</td></tr>
+                                    <tr class="bg-red-50/60"><td class="px-3.5 py-2 font-bold">Inclusão do Plano de Ação (se nota &lt; 80)</td><td class="px-3.5 py-2">Chefia imediata</td><td class="px-3.5 py-2 font-extrabold text-red-700">30 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // =========================================================================
+        // MOTOR DE BUSCA POR SIMILARIDADE TEXTUAL E COMANDO DE VOZ
+        // =========================================================================
+        let activePillId = null;
+        let recognition = null;
+        let isRecording = false;
+
+        function normalizeText(str) {
+            return (str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9\s]/g, " ")
+                .trim();
+        }
+
+        function scorePillMatch(pill, queryTokens) {
+            if (!queryTokens.length) return 0;
+            const titleNorm = normalizeText(pill.title);
+            const summaryNorm = normalizeText(pill.summary);
+            const catNorm = normalizeText(pill.category);
+            const kwNorm = pill.keywords.map(normalizeText).join(" ");
+
+            let score = 0;
+            queryTokens.forEach(token => {
+                if (token.length < 2) return;
+                if (kwNorm.includes(token)) score += 5;
+                if (titleNorm.includes(token)) score += 4;
+                if (catNorm.includes(token)) score += 2;
+                if (summaryNorm.includes(token)) score += 2;
+            });
+            return score;
+        }
+
+        function handleSearch() {
+            const input = document.getElementById("search-input");
+            const query = input.value.trim();
+            document.getElementById("clear-btn").classList.toggle("hidden", !query);
+
+            if (!query) {
+                activePillId = null;
+                renderCatalog();
+                return;
+            }
+
+            const tokens = normalizeText(query).split(/\s+/).filter(t => t.length >= 2);
+            const ranked = knowledgePills
+                .map(p => ({ pill: p, score: scorePillMatch(p, tokens) }))
+                .filter(item => item.score > 0)
+                .sort((a, b) => b.score - a.score);
+
+            if (ranked.length > 0) {
+                openPill(ranked[0].pill.id, ranked.slice(1, 4).map(r => r.pill.id), query);
+            } else {
+                renderNotFound(query);
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById("search-input").value = "";
+            document.getElementById("clear-btn").classList.add("hidden");
+            activePillId = null;
+            renderCatalog();
+        }
+
+        function openPill(pillId, customSimilarIds = null, searchQuery = null) {
+            activePillId = pillId;
+            const pill = knowledgePills.find(p => p.id === pillId);
+            if (!pill) return;
+
+            // Define pílulas similares (prioriza resultados próximos da busca + vizinhos temáticos)
+            const simIds = (customSimilarIds && customSimilarIds.length > 0)
+                ? customSimilarIds
+                : pill.similarIds;
+            const similarPills = simIds
+                .map(id => knowledgePills.find(p => p.id === id))
+                .filter(Boolean);
+
+            const area = document.getElementById("content-area");
+            area.innerHTML = `
+                <div class="space-y-6 animate-fade-up">
+                    <!-- Barra superior de retorno -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <button onclick="clearSearch()" class="inline-flex items-center gap-2 text-xs font-bold text-ifes-green hover:text-ifes-medium bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-sm">
+                            <i class="fa-solid fa-grid-2"></i> Ver todas as pílulas do SOS Chefia
+                        </button>
+                        ${searchQuery ? `<span class="text-xs text-slate-500">Resultado para: <strong class="text-slate-800">"${searchQuery}"</strong></span>` : ""}
+                    </div>
+
+                    <!-- Card Principal da Pílula -->
+                    <article class="bg-white border-2 border-ifes-green/30 rounded-2xl shadow-lg overflow-hidden">
+                        <div class="bg-ifes-light/70 border-b border-ifes-green/15 px-5 sm:px-7 py-4 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-ifes-green text-white flex items-center justify-center text-lg shrink-0 shadow">
+                                <i class="fa-solid ${pill.icon} text-ifes-gold"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-ifes-medium">${pill.category}</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">${pill.title}</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">${pill.summary}</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 sm:p-7">
+                            ${pill.renderBody()}
+                        </div>
+                    </article>
+
+                    <!-- Prompt de Similaridade ("Gostaria de consultar outro assunto?") -->
+                    <section class="bg-white border-2 border-ifes-gold/60 rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
+                        <div class="flex items-start sm:items-center justify-between gap-3 flex-col sm:flex-row">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-ifes-gold/20 text-ifes-green flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-lightbulb"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm sm:text-base font-extrabold text-ifes-green">
+                                        Gostaria de consultar outro assunto relacionado a este passo?
+                                    </h4>
+                                    <p class="text-xs text-slate-600">Selecione uma das pílulas abaixo por similaridade temática ou continuidade do fluxo:</p>
+                                </div>
+                            </div>
+                            <button onclick="document.getElementById('search-input').focus()" class="text-xs font-bold text-ifes-medium hover:underline shrink-0">
+                                <i class="fa-solid fa-microphone mr-1"></i> Fazer nova pergunta
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            ${similarPills.map(sim => `
+                                <button onclick="openPill('${sim.id}')"
+                                    class="text-left bg-ifes-cream hover:bg-ifes-light/60 border border-slate-200 hover:border-ifes-green rounded-xl p-3.5 transition-all flex flex-col justify-between group">
+                                    <div>
+                                        <div class="flex items-center justify-between text-[11px] font-bold text-ifes-medium mb-1">
+                                            <span>${sim.category}</span>
+                                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                                        </div>
+                                        <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">${sim.title}</div>
+                                    </div>
+                                    <p class="text-[11px] text-slate-600 mt-2 line-clamp-2">${sim.summary}</p>
+                                </button>
+                            `).join("")}
+                        </div>
+                    </section>
+                </div>
+            `;
+            window.scrollTo({ top: 180, behavior: "smooth" });
+        }
+
+        function renderCatalog() {
+            const area = document.getElementById("content-area");
+            area.innerHTML = `
+                <div class="space-y-5 animate-fade-up">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-ifes-green">Pílulas do Tutorial da Chefia (Manual do Líder AvaliaGov EP)</h3>
+                            <p class="text-xs text-slate-600">Clique em qualquer cartão abaixo ou use a busca por texto/voz acima para abrir as instruções e telas do sistema.</p>
+                        </div>
+                        <span class="text-xs font-bold bg-ifes-light text-ifes-green px-3 py-1 rounded-full self-start sm:self-auto">
+                            ${knowledgePills.length} pílulas disponíveis
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${knowledgePills.map(p => `
+                            <button onclick="openPill('${p.id}')"
+                                class="text-left bg-white hover:bg-ifes-light/30 border-2 border-slate-200 hover:border-ifes-green rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                                <div class="space-y-2.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-ifes-medium bg-ifes-light px-2.5 py-0.5 rounded-md">${p.category}</span>
+                                        <div class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-ifes-green group-hover:text-white text-ifes-green flex items-center justify-center transition-colors">
+                                            <i class="fa-solid ${p.icon}"></i>
+                                        </div>
+                                    </div>
+                                    <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${p.title}</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">${p.summary}</p>
+                                </div>
+                                <div class="pt-4 mt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-ifes-green">
+                                    <span>Abrir pílula e telas</span>
+                                    <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
+                                </div>
+                            </button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderNotFound(query) {
+            const area = document.getElementById("content-area");
+            area.innerHTML = `
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-4 animate-fade-up max-w-2xl mx-auto">
+                    <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Não encontramos uma pílula exata para "${query}"</h3>
+                    <p class="text-xs sm:text-sm text-slate-600">Tente palavras como <strong>pares</strong>, <strong>dispensar</strong>, <strong>atividades</strong>, <strong>PDI</strong>, <strong>justificativa</strong>, <strong>reconsideração</strong>, <strong>plano de ação</strong> ou <strong>prazos</strong>.</p>
+                    <button onclick="clearSearch()" class="px-4 py-2 rounded-xl bg-ifes-green text-white text-xs font-bold">
+                        Ver todas as pílulas disponíveis
+                    </button>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // RECONHECIMENTO DE VOZ (WEB SPEECH API - PT-BR)
+        // =========================================================================
+        function toggleVoiceRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Seu navegador não suporta comando de voz nativo. Utilize o campo de texto para digitar sua dúvida (recomendamos Google Chrome ou Microsoft Edge para voz).");
+                return;
+            }
+
+            if (isRecording && recognition) {
+                recognition.stop();
+                return;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.lang = "pt-BR";
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            const btn = document.getElementById("voice-btn");
+            const label = document.getElementById("voice-label");
+            const status = document.getElementById("voice-status");
+
+            recognition.onstart = () => {
+                isRecording = true;
+                btn.classList.add("mic-recording");
+                label.textContent = "Ouvindo...";
+                status.classList.remove("hidden");
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById("search-input").value = transcript;
+                handleSearch();
+            };
+
+            recognition.onerror = () => {
+                status.textContent = "Não foi possível captar o áudio. Verifique a permissão do microfone ou digite sua dúvida.";
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                btn.classList.remove("mic-recording");
+                label.textContent = "Falar";
+                setTimeout(() => status.classList.add("hidden"), 2500);
+            };
+
+            recognition.start();
+        }
+
+        // Inicializa exibindo o catálogo de pílulas
+        renderCatalog();
+    </script>
+</body>
+</html>
