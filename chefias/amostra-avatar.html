@@ -25,7 +25,7 @@
   button:hover { background:var(--medio); }
   button:focus-visible { outline:3px solid var(--ouro); outline-offset:2px; }
   #estado { font-size:12px; color:#64748b; margin-left:10px; }
-  #sem-voz { display:none; font-size:12px; color:#b91c1c; margin-top:10px; }
+  .linha { margin:0 0 12px; font-size:14px; } select { font:inherit; padding:6px 8px; border-radius:8px; border:1px solid #cbd5e1; }
   @media (max-width:520px){ .circulo{ width:120px; height:120px; margin:0 auto; } }
 </style>
 </head>
@@ -44,8 +44,9 @@
     <div class="texto">
       <h1>Boas-vindas à capacitação</h1>
       <p id="legenda" aria-live="polite"></p>
+      <p class="linha"><label for="voz">Voz:</label>
+        <select id="voz"><option value="1">Voz 1 (Kore, firme)</option><option value="2">Voz 2 (Leda, jovem)</option><option value="3">Voz 3 (Despina, suave)</option></select></p>
       <button id="btn" type="button">Ouvir</button><span id="estado"></span>
-      <div id="sem-voz">Este navegador não tem voz em português do Brasil. Leia a legenda acima ou abra a página em outro navegador.</div>
     </div>
   </div>
 </main>
@@ -57,40 +58,60 @@
   var leg = document.getElementById('legenda');
   var btn = document.getElementById('btn');
   var estado = document.getElementById('estado');
+  var sel = document.getElementById('voz');
+  var audio = new Audio();
+  audio.preload = 'auto';
   var poses = {}; ['aberto','fechados','meia','a','o'].forEach(function (n) { poses[n] = document.getElementById('p-' + n); });
-  var atual = 'aberto', piscando = false;
-  var synth = window.speechSynthesis;
-  var falando = false, pausado = false, abertura = 0, alvo = 0, voz = null;
+  var atual = 'aberto', piscando = false, trocaO = false;
+  var ctx = null, analisador = null, dados = null, ligado = false;
+  var tocando = false;
 
   function mostrar(ate) {
-    var dita = FALA.slice(0, ate), resto = FALA.slice(ate);
     leg.innerHTML = '';
-    var s = document.createElement('span'); s.className = 'dita'; s.textContent = dita;
-    leg.appendChild(s); leg.appendChild(document.createTextNode(resto));
+    var s = document.createElement('span'); s.className = 'dita'; s.textContent = FALA.slice(0, ate);
+    leg.appendChild(s); leg.appendChild(document.createTextNode(FALA.slice(ate)));
   }
   mostrar(0);
 
-  // Poses: boca fechada, meia, "a" e "o"; olhos fechados no piscar (só com a boca fechada).
   function pose(n) { if (n === atual) return; poses[atual].hidden = true; poses[n].hidden = false; atual = n; }
   function desenha(a) {
     if (a < 0.12) pose(piscando ? 'fechados' : 'aberto');
-    else if (a < 0.45) pose('meia');
+    else if (a < 0.4) pose('meia');
     else pose(trocaO ? 'o' : 'a');
   }
-  var trocaO = false;
+
+  // Volume real do áudio (Web Audio). Se o navegador não deixar, cai no ritmo aleatório.
+  function ligaAnalisador() {
+    if (ligado) return; ligado = true;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();
+      var fonte = ctx.createMediaElementSource(audio);
+      analisador = ctx.createAnalyser(); analisador.fftSize = 512;
+      fonte.connect(analisador); analisador.connect(ctx.destination);
+      dados = new Uint8Array(analisador.fftSize);
+    } catch (e) { analisador = null; }
+  }
+  var suave = 0;
+  function nivel() {
+    if (!tocando) return 0;
+    if (analisador) {
+      analisador.getByteTimeDomainData(dados);
+      var soma = 0;
+      for (var i = 0; i < dados.length; i++) { var v = (dados[i] - 128) / 128; soma += v * v; }
+      return Math.min(1, Math.sqrt(soma / dados.length) * 5);
+    }
+    return Math.random() < 0.25 ? 0.05 : 0.35 + Math.random() * 0.65;
+  }
   function quadro() {
-    abertura += (alvo - abertura) * 0.35;
-    desenha(abertura);
+    suave += (nivel() - suave) * 0.5;
+    desenha(suave);
+    if (tocando && audio.duration) mostrar(Math.round(FALA.length * audio.currentTime / audio.duration));
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);
-  setInterval(function () {
-    // sem sinal de áudio no navegador: abre e fecha em ritmo de fala enquanto toca
-    alvo = (falando && !pausado) ? (Math.random() < 0.25 ? 0.05 : 0.35 + Math.random() * 0.65) : 0;
-    trocaO = Math.random() < 0.3;
-  }, 120);
+  setInterval(function () { trocaO = Math.random() < 0.3; }, 120);
 
-  // Piscar
   function pisca() {
     piscando = true;
     setTimeout(function () { piscando = false; }, 140);
@@ -98,32 +119,27 @@
   }
   setTimeout(pisca, 1800);
 
-  function escolheVoz() {
-    var v = synth.getVoices().filter(function (x) { return /^pt[-_]BR/i.test(x.lang); });
-    voz = v.find(function (x) { return /natural|online|francisca|google/i.test(x.name); }) || v[0] || null;
-    document.getElementById('sem-voz').style.display = voz ? 'none' : 'block';
-  }
+  function fim() { tocando = false; btn.textContent = 'Ouvir de novo'; estado.textContent = ''; mostrar(FALA.length); }
+  audio.addEventListener('ended', fim);
+  audio.addEventListener('error', function () { tocando = false; btn.textContent = 'Ouvir'; estado.textContent = 'não consegui carregar o áudio'; });
 
-  function fim() { falando = false; pausado = false; alvo = 0; btn.textContent = 'Ouvir de novo'; estado.textContent = ''; mostrar(FALA.length); }
-
-  btn.addEventListener('click', function () {
-    if (!synth) { document.getElementById('sem-voz').style.display = 'block'; return; }
-    if (falando && !pausado) { synth.pause(); pausado = true; btn.textContent = 'Continuar'; estado.textContent = 'em pausa'; return; }
-    if (falando && pausado) { synth.resume(); pausado = false; btn.textContent = 'Pausar'; estado.textContent = 'falando'; return; }
-    escolheVoz();
-    synth.cancel();
-    var u = new SpeechSynthesisUtterance(FALA);
-    u.lang = 'pt-BR'; if (voz) u.voice = voz; u.rate = 1.0; u.pitch = 1.05;
-    u.onboundary = function (e) { if (e.name === 'word' || e.charIndex >= 0) mostrar(e.charIndex); };
-    u.onend = fim; u.onerror = fim;
-    falando = true; pausado = false; btn.textContent = 'Pausar'; estado.textContent = 'falando';
-    mostrar(0);
-    synth.speak(u);
+  sel.addEventListener('change', function () {
+    audio.pause(); audio.currentTime = 0; tocando = false;
+    btn.textContent = 'Ouvir'; estado.textContent = ''; mostrar(0);
   });
 
-  if (synth) { synth.onvoiceschanged = escolheVoz; escolheVoz(); }
-  else { document.getElementById('sem-voz').style.display = 'block'; }
-  window.addEventListener('pagehide', function () { if (synth) synth.cancel(); });
+  btn.addEventListener('click', function () {
+    ligaAnalisador();
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (tocando && !audio.paused) { audio.pause(); btn.textContent = 'Continuar'; estado.textContent = 'em pausa'; return; }
+    if (tocando && audio.paused) { audio.play(); btn.textContent = 'Pausar'; estado.textContent = 'falando'; return; }
+    audio.src = 'voz/voz' + sel.value + '.mp3';
+    audio.currentTime = 0;
+    audio.play().then(function () {
+      tocando = true; btn.textContent = 'Pausar'; estado.textContent = 'falando'; mostrar(0);
+    }).catch(function () { estado.textContent = 'toque de novo para ouvir'; });
+  });
+  window.__voz = { audio: audio };
 })();
 </script>
 </body>
