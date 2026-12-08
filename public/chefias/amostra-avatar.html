@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Amostra do avatar | Capacitação de Chefias (Ifes)</title>
+<style>
+  :root { --verde:#164a2c; --medio:#1e6b36; --claro:#e8f5ec; --ouro:#c8a93b; --creme:#f7f8f5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, Arial, sans-serif; background:#0f172a; color:#1e293b; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px; }
+  main { width:100%; max-width:760px; background:var(--creme); border-radius:16px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.4); }
+  .faixa { background:#020617; color:#cbd5e1; font-size:12px; padding:10px 18px; display:flex; gap:10px; align-items:center; }
+  .faixa b { background:var(--medio); color:#fff; padding:2px 8px; border-radius:6px; }
+  .aviso { background:#fef3c7; color:#78350f; font-size:12px; padding:8px 18px; border-bottom:1px solid #fde68a; }
+  .corpo { display:flex; flex-wrap:wrap; gap:20px; align-items:center; padding:24px; }
+  .circulo { flex:0 0 auto; width:160px; height:160px; border-radius:50%; background:var(--verde); border:4px solid var(--ouro); box-shadow:0 6px 16px rgba(0,0,0,.25); overflow:hidden; }
+  .circulo svg { width:100%; height:100%; display:block; }
+  .texto { flex:1 1 260px; min-width:0; }
+  h1 { font-size:18px; color:var(--verde); margin:0 0 8px; }
+  #legenda { font-size:15px; line-height:1.55; color:#334155; border-left:4px solid var(--ouro); padding-left:12px; margin:0 0 14px; min-height:6em; }
+  #legenda .dita { color:var(--verde); font-weight:700; }
+  button { font:inherit; font-size:14px; font-weight:600; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--verde); color:#fff; }
+  button:hover { background:var(--medio); }
+  button:focus-visible { outline:3px solid var(--ouro); outline-offset:2px; }
+  #estado { font-size:12px; color:#64748b; margin-left:10px; }
+  #sem-voz { display:none; font-size:12px; color:#b91c1c; margin-top:10px; }
+  @media (max-width:520px){ .circulo{ width:120px; height:120px; margin:0 auto; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="faixa"><b>IFES</b><span>Amostra do avatar da capacitação de chefias (não é a versão oficial)</span></div>
+  <div class="aviso">Esta é só uma prévia para avaliação. A capacitação no ar não foi alterada.</div>
+  <div class="corpo">
+    <div class="circulo" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- cabelo (atrás) -->
+        <path d="M48 104 C40 52 78 30 100 30 C122 30 160 52 152 104 C150 128 146 138 140 146 L60 146 C54 138 50 128 48 104 Z" fill="#3b2a20"/>
+        <!-- blazer -->
+        <path d="M30 200 C34 168 62 152 100 152 C138 152 166 168 170 200 Z" fill="#c8a93b"/>
+        <path d="M100 152 L84 200 L116 200 Z" fill="#f7f8f5"/>
+        <!-- pescoço -->
+        <rect x="88" y="132" width="24" height="26" rx="8" fill="#e0a982"/>
+        <!-- rosto -->
+        <ellipse cx="100" cy="96" rx="40" ry="46" fill="#f0bd98"/>
+        <!-- franja -->
+        <path d="M58 90 C60 56 84 46 100 46 C118 46 142 58 142 90 C128 76 112 68 96 66 C80 68 68 78 58 90 Z" fill="#3b2a20"/>
+        <!-- sobrancelhas -->
+        <path d="M74 84 Q82 79 90 83" stroke="#3b2a20" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M110 83 Q118 79 126 84" stroke="#3b2a20" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- olhos (piscam) -->
+        <g id="olhos">
+          <ellipse id="olho-e" cx="82" cy="98" rx="6" ry="7" fill="#1e293b"/>
+          <ellipse id="olho-d" cx="118" cy="98" rx="6" ry="7" fill="#1e293b"/>
+          <circle cx="84" cy="95.5" r="2" fill="#fff"/><circle cx="120" cy="95.5" r="2" fill="#fff"/>
+        </g>
+        <!-- nariz -->
+        <path d="M100 100 Q96 112 101 114" stroke="#d09a74" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- bochechas -->
+        <circle cx="72" cy="114" r="7" fill="#ee9b8a" opacity=".35"/><circle cx="128" cy="114" r="7" fill="#ee9b8a" opacity=".35"/>
+        <!-- boca -->
+        <path id="boca-fundo" d="M88 125 Q100 125 112 125 Q100 125 88 125 Z" fill="#7f1d1d"/>
+        <path id="boca" d="M88 125 Q100 135 112 125" stroke="#9f3a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="texto">
+      <h1>Boas-vindas à capacitação</h1>
+      <p id="legenda" aria-live="polite"></p>
+      <button id="btn" type="button">Ouvir</button><span id="estado"></span>
+      <div id="sem-voz">Este navegador não tem voz em português do Brasil. Leia a legenda acima ou abra a página em outro navegador.</div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  // Fala em rascunho, para aprovação do André. Base: conteúdo da própria capacitação.
+  var FALA = "Olá! Eu sou a assistente desta capacitação. Aqui você vai conhecer, em quatro módulos, o papel da chefia no estágio probatório: acolher, acompanhar e avaliar quem está chegando. Em cada módulo, clique nos itens para ler o conteúdo e, no fim, responda ao teste. Para avançar, é preciso acertar todas as questões, mas você pode tentar de novo quantas vezes quiser. Seu progresso fica guardado neste navegador. Para registrar a conclusão, entre com a sua conta do Ifes. Bom estudo!";
+
+  var leg = document.getElementById('legenda');
+  var btn = document.getElementById('btn');
+  var estado = document.getElementById('estado');
+  var boca = document.getElementById('boca');
+  var fundo = document.getElementById('boca-fundo');
+  var olhos = [document.getElementById('olho-e'), document.getElementById('olho-d')];
+  var synth = window.speechSynthesis;
+  var falando = false, pausado = false, abertura = 0, alvo = 0, voz = null;
+
+  function mostrar(ate) {
+    var dita = FALA.slice(0, ate), resto = FALA.slice(ate);
+    leg.innerHTML = '';
+    var s = document.createElement('span'); s.className = 'dita'; s.textContent = dita;
+    leg.appendChild(s); leg.appendChild(document.createTextNode(resto));
+  }
+  mostrar(0);
+
+  // Boca: abertura 0..1 suavizada em direção ao alvo, que oscila enquanto há áudio.
+  function desenhaBoca(a) {
+    var y = 125 + a * 16, curva = 135 - a * 6;
+    boca.setAttribute('d', 'M88 125 Q100 ' + (curva + a * 14) + ' 112 125');
+    fundo.setAttribute('d', 'M88 125 Q100 ' + (125 + a * 4) + ' 112 125 Q100 ' + y + ' 88 125 Z');
+    fundo.setAttribute('opacity', a > 0.08 ? 1 : 0);
+  }
+  desenhaBoca(0);
+  function quadro() {
+    abertura += (alvo - abertura) * 0.35;
+    desenhaBoca(abertura);
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+  setInterval(function () {
+    // sem sinal de áudio no navegador: abre e fecha em ritmo de fala enquanto toca
+    alvo = (falando && !pausado) ? (Math.random() < 0.25 ? 0.15 : 0.35 + Math.random() * 0.65) : 0;
+  }, 120);
+
+  // Piscar
+  function pisca() {
+    olhos.forEach(function (o) { o.setAttribute('ry', 0.8); });
+    setTimeout(function () { olhos.forEach(function (o) { o.setAttribute('ry', 7); }); }, 140);
+    setTimeout(pisca, 2200 + Math.random() * 2800);
+  }
+  setTimeout(pisca, 1800);
+
+  function escolheVoz() {
+    var v = synth.getVoices().filter(function (x) { return /^pt[-_]BR/i.test(x.lang); });
+    voz = v.find(function (x) { return /natural|online|francisca|google/i.test(x.name); }) || v[0] || null;
+    document.getElementById('sem-voz').style.display = voz ? 'none' : 'block';
+  }
+
+  function fim() { falando = false; pausado = false; alvo = 0; btn.textContent = 'Ouvir de novo'; estado.textContent = ''; mostrar(FALA.length); }
+
+  btn.addEventListener('click', function () {
+    if (!synth) { document.getElementById('sem-voz').style.display = 'block'; return; }
+    if (falando && !pausado) { synth.pause(); pausado = true; btn.textContent = 'Continuar'; estado.textContent = 'em pausa'; return; }
+    if (falando && pausado) { synth.resume(); pausado = false; btn.textContent = 'Pausar'; estado.textContent = 'falando'; return; }
+    escolheVoz();
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(FALA);
+    u.lang = 'pt-BR'; if (voz) u.voice = voz; u.rate = 1.0; u.pitch = 1.05;
+    u.onboundary = function (e) { if (e.name === 'word' || e.charIndex >= 0) mostrar(e.charIndex); };
+    u.onend = fim; u.onerror = fim;
+    falando = true; pausado = false; btn.textContent = 'Pausar'; estado.textContent = 'falando';
+    mostrar(0);
+    synth.speak(u);
+  });
+
+  if (synth) { synth.onvoiceschanged = escolheVoz; escolheVoz(); }
+  else { document.getElementById('sem-voz').style.display = 'block'; }
+  window.addEventListener('pagehide', function () { if (synth) synth.cancel(); });
+})();
+</script>
+</body>
+</html>
