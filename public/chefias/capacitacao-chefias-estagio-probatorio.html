@@ -1234,6 +1234,8 @@
         }
         function avQuadro() {
             // O slide e redesenhado a cada clique: reaplica pose e rotulo sempre no DOM atual.
+            // Saiu da capa (sem avatar na tela): para a fala, senao ficaria sem botao de pausa.
+            if (avState.tocando && !document.querySelector(".av-img")) { avAudio.pause(); avAudio.currentTime = 0; avState.tocando = false; avState.fim = false; }
             avState.nivel += (avNivel() - avState.nivel) * 0.5;
             const a = avState.nivel;
             const pose = a < 0.12 ? (avState.pisca ? "fechados" : "aberto") : a < 0.4 ? "meia" : (avState.trocaO ? "o" : "a");
