@@ -448,8 +448,11 @@
                                                 Diretrizes e procedimentos administrativos para chefias imediatas de Docentes e Técnicos Administrativos em Educação (TAEs).
                                             </p>
                                         </div>
-                                        <div class="shrink-0 w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-ifes-green border-4 border-ifes-gold shadow-lg flex items-center justify-center">
-                                            <div class="w-26 h-26 sm:w-32 sm:h-32 rounded-full border border-ifes-gold/40"></div>
+                                        <div class="shrink-0 flex flex-col items-center gap-2">
+                                            <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-ifes-green border-4 border-ifes-gold shadow-lg overflow-hidden" aria-hidden="true">
+                                                ${['aberto','fechados','meia','a','o'].map(n => `<img class="av-img w-full h-full object-cover ${n === 'aberto' ? '' : 'hidden'}" data-pose="${n}" src="avatar/p-${n}.webp" alt="" width="320" height="320">`).join('')}
+                                            </div>
+                                            <button id="av-btn" type="button" onclick="avToggle()" class="text-xs font-semibold bg-ifes-green text-white px-3 py-1 rounded-full hover:bg-ifes-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-ifes-gold"><i class="fa-solid fa-volume-high mr-1"></i><span id="av-btn-txt">Ouvir</span></button>
                                         </div>
                                     </div>
 
@@ -1192,6 +1195,65 @@
                 </div>
             `;
         }
+
+        // =========================================================================
+        // AVATAR DA CAPA DO MODULO 1 (voz pre-gravada; so toca com clique)
+        // =========================================================================
+        const avAudio = new Audio();
+        avAudio.preload = "none";
+        let avState = { tocando: false, fim: false, atual: "aberto", pisca: false, trocaO: false, nivel: 0, ctx: null, an: null, dados: null };
+        function avToggle() {
+            if (!avState.ctx && !avState.tentou) {
+                avState.tentou = true;
+                try {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    avState.ctx = new AC();
+                    const fonte = avState.ctx.createMediaElementSource(avAudio);
+                    avState.an = avState.ctx.createAnalyser(); avState.an.fftSize = 512;
+                    fonte.connect(avState.an); avState.an.connect(avState.ctx.destination);
+                    avState.dados = new Uint8Array(avState.an.fftSize);
+                } catch (e) { avState.an = null; }
+            }
+            if (avState.ctx && avState.ctx.state === "suspended") avState.ctx.resume();
+            if (avState.tocando && !avAudio.paused) { avAudio.pause(); return; }
+            if (avState.tocando && avAudio.paused) { avAudio.play(); return; }
+            avAudio.src = "voz/fala-curta.mp3";
+            avAudio.currentTime = 0;
+            avAudio.play().then(() => { avState.tocando = true; avState.fim = false; }).catch(() => {});
+        }
+        avAudio.addEventListener("ended", () => { avState.tocando = false; avState.fim = true; });
+        function avNivel() {
+            if (!avState.tocando || avAudio.paused) return 0;
+            if (avState.an) {
+                avState.an.getByteTimeDomainData(avState.dados);
+                let soma = 0;
+                for (let i = 0; i < avState.dados.length; i++) { const v = (avState.dados[i] - 128) / 128; soma += v * v; }
+                return Math.min(1, Math.sqrt(soma / avState.dados.length) * 5);
+            }
+            return Math.random() < 0.25 ? 0.05 : 0.35 + Math.random() * 0.65;
+        }
+        function avQuadro() {
+            // O slide e redesenhado a cada clique: reaplica pose e rotulo sempre no DOM atual.
+            // Saiu da capa (sem avatar na tela): para a fala, senao ficaria sem botao de pausa.
+            if (avState.tocando && !document.querySelector(".av-img")) { avAudio.pause(); avAudio.currentTime = 0; avState.tocando = false; avState.fim = false; }
+            avState.nivel += (avNivel() - avState.nivel) * 0.5;
+            const a = avState.nivel;
+            const pose = a < 0.12 ? (avState.pisca ? "fechados" : "aberto") : a < 0.4 ? "meia" : (avState.trocaO ? "o" : "a");
+            avState.atual = pose;
+            document.querySelectorAll(".av-img").forEach(img => img.classList.toggle("hidden", img.dataset.pose !== pose));
+            const t = document.getElementById("av-btn-txt");
+            if (t) {
+                const r = avState.tocando ? (avAudio.paused ? "Continuar" : "Pausar") : (avState.fim ? "Ouvir de novo" : "Ouvir");
+                if (t.textContent !== r) t.textContent = r;
+            }
+            requestAnimationFrame(avQuadro);
+        }
+        requestAnimationFrame(avQuadro);
+        setInterval(() => { avState.trocaO = Math.random() < 0.3; }, 120);
+        (function avPisca() {
+            avState.pisca = true; setTimeout(() => { avState.pisca = false; }, 140);
+            setTimeout(avPisca, 2200 + Math.random() * 2800);
+        })();
 
         // =========================================================================
         // 6. ESTADO GLOBAL E CONTROLE DE PROGRESSO
