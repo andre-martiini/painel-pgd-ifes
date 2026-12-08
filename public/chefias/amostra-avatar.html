@@ -44,21 +44,18 @@
     <div class="texto">
       <h1>Boas-vindas à capacitação</h1>
       <p id="legenda" aria-live="polite"></p>
-      <p class="linha"><label for="voz">Voz:</label>
-        <select id="voz"><option value="1">Voz 1 (Kore, firme)</option><option value="2">Voz 2 (Leda, jovem)</option><option value="3">Voz 3 (Despina, suave)</option></select></p>
       <button id="btn" type="button">Ouvir</button><span id="estado"></span>
     </div>
   </div>
 </main>
 <script>
 (function () {
-  // Fala em rascunho, para aprovação do André. Base: conteúdo da própria capacitação.
-  var FALA = "Olá! Eu sou a assistente desta capacitação. Aqui você vai conhecer, em quatro módulos, o papel da chefia no estágio probatório: acolher, acompanhar e avaliar quem está chegando. Em cada módulo, clique nos itens para ler o conteúdo e, no fim, responda ao teste. Para avançar, é preciso acertar todas as questões, mas você pode tentar de novo quantas vezes quiser. Seu progresso fica guardado neste navegador. Para registrar a conclusão, entre com a sua conta do Ifes. Bom estudo!";
+  // Fala curta (texto sugerido pelo Gilson, enxugado), voz Kore. Aguarda aprovação.
+  var FALA = "Olá, seja bem-vindo à Trilha Formativa de Chefias sobre o Estágio Probatório no Ifes! São quatro módulos interativos, em cerca de 30 minutos. Em cada um, explore todos os botões e cartões. Depois, responda a uma avaliação rápida de três questões. Acertando todas, você libera o próximo módulo e, ao final, a certificação. Se precisar, pode revisar o conteúdo e tentar de novo. Comece clicando nos botões abaixo. Bons estudos!";
 
   var leg = document.getElementById('legenda');
   var btn = document.getElementById('btn');
   var estado = document.getElementById('estado');
-  var sel = document.getElementById('voz');
   var audio = new Audio();
   audio.preload = 'auto';
   var poses = {}; ['aberto','fechados','meia','a','o'].forEach(function (n) { poses[n] = document.getElementById('p-' + n); });
@@ -123,17 +120,12 @@
   audio.addEventListener('ended', fim);
   audio.addEventListener('error', function () { tocando = false; btn.textContent = 'Ouvir'; estado.textContent = 'não consegui carregar o áudio'; });
 
-  sel.addEventListener('change', function () {
-    audio.pause(); audio.currentTime = 0; tocando = false;
-    btn.textContent = 'Ouvir'; estado.textContent = ''; mostrar(0);
-  });
-
   btn.addEventListener('click', function () {
     ligaAnalisador();
     if (ctx && ctx.state === 'suspended') ctx.resume();
     if (tocando && !audio.paused) { audio.pause(); btn.textContent = 'Continuar'; estado.textContent = 'em pausa'; return; }
     if (tocando && audio.paused) { audio.play(); btn.textContent = 'Pausar'; estado.textContent = 'falando'; return; }
-    audio.src = 'voz/voz' + sel.value + '.mp3';
+    audio.src = 'voz/fala-curta.mp3';
     audio.currentTime = 0;
     audio.play().then(function () {
       tocando = true; btn.textContent = 'Pausar'; estado.textContent = 'falando'; mostrar(0);
