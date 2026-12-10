@@ -74,7 +74,7 @@ export function cruzar(lista: Chefia[], andamentos: Record<string, Andamento>): 
 
 export function rascunho(c: Chefia) {
   const assunto = 'Lembrete: capacitação de chefias — Estágio Probatório';
-  const corpo = `${c.nome ? `Prezado(a) ${c.nome},` : 'Prezado(a),'}\n\nIdentificamos que a sua capacitação de chefias sobre o Estágio Probatório (Resoluções CONSUP/Ifes nº 399 e 400/2026) ainda não foi concluída. Ela leva poucos minutos e pode ser feita neste endereço, entrando com a sua conta Google do Ifes:\n\n${URL_CAPACITACAO}\n\nQualquer dúvida, fale com a CSDP.\n\nAtenciosamente,`;
+  const corpo = `${c.nome ? `Prezado(a) ${c.nome},` : 'Prezado(a),'}\n\nIdentificamos que a sua capacitação de chefias sobre o Estágio Probatório (Resoluções CONSUP/Ifes nº 399 e 400/2026) ainda não foi concluída. Ela tem carga horária de 1 hora e pode ser feita neste endereço, entrando com a sua conta Google do Ifes:\n\n${URL_CAPACITACAO}\n\nQualquer dúvida, fale com a CSDP.\n\nAtenciosamente,`;
   return { assunto, corpo, mailto: `mailto:${c.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}` };
 }
 
