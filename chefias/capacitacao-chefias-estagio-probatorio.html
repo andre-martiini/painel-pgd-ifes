@@ -456,7 +456,15 @@
                                         </div>
                                     </div>
 
-                                    <div class="mt-5 pt-4 border-t border-slate-200 space-y-3">
+                                    <div class="mt-5 flex flex-col items-center gap-2 text-center">
+                                        <button type="button" onclick="avIniciar()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-ifes-green text-white border-2 border-ifes-gold rounded-xl px-6 sm:px-10 py-3.5 sm:py-4 text-sm sm:text-lg font-extrabold uppercase tracking-wide shadow-lg hover:bg-ifes-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ifes-gold">
+                                            <i class="fa-solid fa-play text-ifes-gold" aria-hidden="true"></i>
+                                            <span>Iniciar Trilha e Ouvir Orientações</span>
+                                        </button>
+                                        <p class="text-xs text-slate-600">Carga horária estimada: 1 hora · 4 módulos · Certificação com aproveitamento</p>
+                                    </div>
+
+                                    <div id="m1-jornada" class="mt-5 pt-4 border-t border-slate-200 space-y-3">
                                         <div class="flex items-center justify-between">
                                             <span class="text-xs font-bold uppercase tracking-wider text-ifes-green">
                                                 <i class="fa-solid fa-hand-pointer text-ifes-gold mr-1"></i>
@@ -1221,7 +1229,12 @@
             avAudio.currentTime = 0;
             avAudio.play().then(() => { avState.tocando = true; avState.fim = false; }).catch(() => {});
         }
-        avAudio.addEventListener("ended", () => { avState.tocando = false; avState.fim = true; });
+        // Botao grande da capa: toca (sem pausar o que ja toca) e leva aos 4 cartoes.
+        function avIniciar() {
+            if (!avState.tocando || avAudio.paused) avToggle();
+            document.getElementById("m1-jornada").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        avAudio.addEventListener("ended",() => { avState.tocando = false; avState.fim = true; });
         function avNivel() {
             if (!avState.tocando || avAudio.paused) return 0;
             if (avState.an) {
