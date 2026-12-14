@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoramento de Indicadores Estratégicos | CSDP/DRGP — Reitoria do Ifes</title>
+  <meta name="description" content="Painel institucional de monitoramento e transparência dos indicadores estratégicos de desenvolvimento de pessoas da CSDP/DRGP — Reitoria do Instituto Federal do Espírito Santo (Ifes)." />
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fonte Institucional Moderna (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ifes: {
+              dark: '#144518',
+              primary: '#1b5e20',
+              medium: '#2e7d32',
+              light: '#4caf50',
+              soft: '#e8f5e9',
+              tint: '#f1f8f2',
+              bg: '#f4f6f5',
+              red: '#c62828',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos de transição suave e impressão */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .progress-bar-fill {
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Estados interativos do diagrama de alinhamento */
+    .cascade-card {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cascade-card.is-highlighted {
+      border-color: #1b5e20 !important;
+      background-color: #f1f8f2 !important;
+      box-shadow: 0 10px 20px -5px rgba(27, 94, 32, 0.16), 0 0 0 2px rgba(27, 94, 32, 0.35);
+      transform: translateY(-2px);
+    }
+    .cascade-card.is-dimmed {
+      opacity: 0.45;
+    }
+
+    /* Customização de scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Regras para impressão institucional limpa */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      header {
+        background: #1b5e20 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="bg-ifes-bg text-slate-800 font-sans antialiased selection:bg-ifes-soft selection:text-ifes-dark">
+
+  <!-- Barra Superior Institucional (Padrão Portal Público) -->
+  <div class="bg-ifes-dark text-white/90 text-xs py-1.5 px-4 border-b border-white/10 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-ifes-light animate-pulse" aria-hidden="true"></span>
+        <span>Portal de Transparência e Governança • Plano de Desenvolvimento de Pessoas (PDP) &amp; PGD</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#alinhamento-estrategico" class="hover:text-white underline-offset-2 hover:underline">Alinhamento Estratégico</a>
+        <a href="#indicadores" class="hover:text-white underline-offset-2 hover:underline">Indicadores</a>
+        <a href="#comparativo" class="hover:text-white underline-offset-2 hover:underline">Série Histórica 2025–2026</a>
+        <a href="#fichas-tecnicas" class="hover:text-white underline-offset-2 hover:underline">Fichas Técnicas</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Oficial Ifes / Reitoria / CSDP -->
+  <header class="bg-gradient-to-r from-ifes-primary via-ifes-medium to-ifes-primary text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        
+        <!-- Identidade Visual Ifes (Brasão estilizado SVG + Título Institucional) -->
+        <div class="flex items-center gap-4">
+          <div class="bg-white p-2.5 rounded-xl shadow-sm shrink-0 flex items-center justify-center" aria-label="Logotipo institucional estilizado do Ifes">
+            <!-- Símbolo modular característico dos Institutos Federais -->
+            <svg width="42" height="52" viewBox="0 0 42 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <circle cx="6.5" cy="6.5" r="5.5" fill="#C62828" />
+              <rect x="15" y="1" width="11" height="11" rx="2.2" fill="#2E7D32" />
+              <rect x="29" y="1" width="11" height="11" rx="2.2" fill="#2E7D32" />
+              <rect x="1" y="14.5" width="11" height="11" rx="2.2" fill="#2E7D32" />
+              <rect x="15" y="14.5" width="11" height="11" rx="2.2" fill="#2E7D32" />
+              <rect x="1" y="28" width="11" height="11" rx="2.2" fill="#2E7D32" />
+              <rect x="15" y="28" width="11" height="11" rx="2.2" fill="#2E7D32" />
+              <rect x="29" y="28" width="11" height="11" rx="2.2" fill="#2E7D32" />
+              <rect x="1" y="41.5" width="11" height="10" rx="2.2" fill="#2E7D32" />
+              <rect x="15" y="41.5" width="11" height="10" rx="2.2" fill="#2E7D32" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-medium uppercase tracking-wider text-emerald-100">
+              Instituto Federal do Espírito Santo
+            </p>
+            <h1 class="text-lg sm:text-2xl font-bold tracking-tight leading-tight">
+              Monitoramento de Indicadores Estratégicos — CSDP / Reitoria
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-100/95 mt-0.5">
+              Coordenadoria de Seleção e Desenvolvimento de Pessoas (CSDP/DRGP)
+            </p>
+          </div>
+        </div>
+
+        <!-- Ações Rápidas do Cabeçalho -->
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-1.5 bg-white text-ifes-primary hover:bg-emerald-50 active:scale-[0.99] font-semibold text-xs px-3.5 py-2 rounded-lg shadow-sm transition cursor-pointer"
+            title="Imprimir ou salvar página em PDF">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Imprimir / Salvar PDF
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Seção Hero: Contexto Estratégico (PDI 2024–2029) -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="relative overflow-hidden bg-gradient-to-r from-white via-[#fafdfb] to-[#f4f9f5] border border-emerald-200/80 border-l-[5px] border-l-ifes-primary rounded-2xl px-6 py-7 sm:px-8 sm:py-7 shadow-sm print-shadow-none">
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] items-center gap-6 lg:gap-10">
+          
+          <!-- Coluna Principal (Esquerda): Badges, Título e Descrição -->
+          <div class="space-y-3.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-ifes-primary text-white">
+                PDI Ifes 2024–2029
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-ifes-dark border border-emerald-200">
+                Perspectiva: Recursos
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-ifes-primary border border-emerald-200">
+                Eixo Temático: Desenvolvimento de Pessoas
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-900 leading-snug">
+              Objetivo Estratégico: <span class="text-ifes-primary">“Promover capacitação e qualificação estratégicas continuadas de servidores”</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Este painel apresenta a arquitetura de alinhamento estratégico da CSDP-REI — desde o Mapa Estratégico e a Cadeia de Valor do Ifes até os indicadores de desempenho e as entregas no âmbito do Programa de Gestão e Desempenho (PGD).
+            </p>
+          </div>
+
+          <!-- Coluna Complementar (Direita): Ilustração Vetorial Institucional (Conexões Estratégicas e Evolução) -->
+          <div class="hidden lg:flex items-center justify-end shrink-0 select-none" aria-hidden="true">
+            <svg width="240" height="148" viewBox="0 0 240 148" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-2xs">
+              <defs>
+                <linearGradient id="heroBarGrad1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4CAF50" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#2E7D32" stop-opacity="0.12" />
+                </linearGradient>
+                <linearGradient id="heroBarGrad2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2E7D32" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#1B5E20" stop-opacity="0.18" />
+                </linearGradient>
+                <linearGradient id="heroBarGrad3" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1B5E20" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#1B5E20" stop-opacity="0.28" />
+                </linearGradient>
+              </defs>
+
+              <!-- Malha de fundo sutil -->
+              <circle cx="192" cy="74" r="64" fill="#E8F5E9" fill-opacity="0.65" />
+              <circle cx="192" cy="74" r="46" stroke="#A5D6A7" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Barras de evolução de desempenho -->
+              <rect x="34" y="88" width="22" height="42" rx="6" fill="url(#heroBarGrad1)" stroke="#81C784" stroke-width="1" />
+              <rect x="68" y="66" width="22" height="64" rx="6" fill="url(#heroBarGrad2)" stroke="#66BB6A" stroke-width="1" />
+              <rect x="102" y="42" width="22" height="88" rx="6" fill="url(#heroBarGrad3)" stroke="#2E7D32" stroke-width="1" />
+
+              <!-- Linha de tendência e nós de cascateamento estratégico -->
+              <path d="M45 78L79 56L113 32L166 44L204 22" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M113 32L162 82L206 72" stroke="#2E7D32" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" />
+              <path d="M162 82L198 114" stroke="#4CAF50" stroke-width="1.6" stroke-linecap="round" />
+
+              <!-- Nós circulares -->
+              <circle cx="45" cy="78" r="4.5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2" />
+              <circle cx="79" cy="56" r="4.5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2" />
+              <circle cx="113" cy="32" r="5.5" fill="#1B5E20" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="166" cy="44" r="5" fill="#FFFFFF" stroke="#1B5E20" stroke-width="2" />
+              <circle cx="204" cy="22" r="6" fill="#2E7D32" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="162" cy="82" r="4.5" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2" />
+              <circle cx="206" cy="72" r="4.5" fill="#FFFFFF" stroke="#4CAF50" stroke-width="2" />
+              <circle cx="198" cy="114" r="4" fill="#FFFFFF" stroke="#4CAF50" stroke-width="2" />
+
+              <!-- Módulos geométricos institucionais (identidade modular Ifes) -->
+              <rect x="142" y="102" width="12" height="12" rx="3" fill="#2E7D32" fill-opacity="0.25" />
+              <rect x="158" y="102" width="12" height="12" rx="3" fill="#1B5E20" fill-opacity="0.4" />
+              <rect x="142" y="118" width="12" height="12" rx="3" fill="#1B5E20" fill-opacity="0.4" />
+              <rect x="158" y="118" width="12" height="12" rx="3" fill="#4CAF50" fill-opacity="0.35" />
+            </svg>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo Principal -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- SEÇÃO 1: Esquema Gráfico Interativo de Alinhamento Estratégico e Cascateamento -->
+    <section id="alinhamento-estrategico" aria-labelledby="titulo-alinhamento" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-7 space-y-6 print-shadow-none print-break-inside-avoid">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ifes-medium">Arquitetura Estratégica • PGD &amp; PDI 2024–2029</span>
+          <h2 id="titulo-alinhamento" class="text-xl sm:text-2xl font-bold text-slate-900">
+            Alinhamento Estratégico e Cascateamento
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Visualize a conexão vertical entre o Mapa Estratégico, a Cadeia de Valor do Ifes, os Indicadores de Desempenho e as 6 entregas da CSDP.
+          </p>
+        </div>
+
+        <!-- Barra de Filtro/Destaque Interativo -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <span id="cascade-filter-status" class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+            Passe o mouse ou clique em um Indicador ou Entrega para destacar vínculos
+          </span>
+          <button
+            id="btn-clear-cascade"
+            type="button"
+            onclick="clearCascadeHighlight()"
+            class="hidden text-xs font-semibold text-ifes-primary hover:text-ifes-dark bg-ifes-soft px-3 py-1.5 rounded-lg border border-emerald-200 transition cursor-pointer">
+            Limpar destaque ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Diagrama em 4 Níveis Conectados -->
+      <div class="space-y-1">
+
+        <!-- NÍVEL 1: MAPA ESTRATÉGICO IFES (2024-2029) -->
+        <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-4">
+            <!-- Identificador do Nível 1 -->
+            <div class="lg:w-64 shrink-0 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-ifes-primary text-white flex items-center justify-center shrink-0 shadow-xs">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+              </div>
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-ifes-medium">Nível 1 • Diretriz Maior</span>
+                <h3 class="text-sm font-extrabold text-slate-900">Mapa Estratégico Ifes</h3>
+                <span class="text-xs text-slate-500">Ciclo 2024–2029</span>
+              </div>
+            </div>
+
+            <!-- Conteúdo do Nível 1 -->
+            <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+              <div class="md:col-span-4 bg-white border border-emerald-200 rounded-xl p-3.5 flex flex-col justify-center">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Perspectiva &amp; Eixo (PGD)</span>
+                <p class="text-sm font-bold text-ifes-dark mt-0.5">Perspectiva: Recursos</p>
+                <p class="text-xs font-medium text-slate-600 mt-0.5">Eixo Temático: <strong class="text-ifes-primary">Desenvolvimento de Pessoas</strong></p>
+              </div>
+              <div class="md:col-span-8 bg-gradient-to-r from-ifes-primary to-ifes-medium text-white rounded-xl p-4 shadow-xs flex flex-col justify-center">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-100">Objetivo Estratégico Institucional</span>
+                <p class="text-sm sm:text-base font-bold leading-snug mt-0.5">
+                  “Promover capacitação e qualificação estratégicas continuadas de servidores”
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conector Vertical SVG (Nível 1 -> Nível 2) -->
+        <div class="flex justify-center py-0.5" aria-hidden="true">
+          <svg width="44" height="28" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="22" y1="0" x2="22" y2="21" stroke="#2E7D32" stroke-width="2.5" stroke-dasharray="3 2" />
+            <path d="M15 17L22 25L29 17" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- NÍVEL 2: CADEIA DE VALOR DO IFES -->
+        <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-4">
+            <!-- Identificador do Nível 2 -->
+            <div class="lg:w-64 shrink-0 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-ifes-medium text-white flex items-center justify-center shrink-0 shadow-xs">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-ifes-medium">Nível 2 • Arquitetura de Processos</span>
+                <h3 class="text-sm font-extrabold text-slate-900">Cadeia de Valor do Ifes</h3>
+                <span class="text-xs text-slate-500">Macroprocesso: Governança e Gestão</span>
+              </div>
+            </div>
+
+            <!-- Fluxo Horizontal de Subprocessos -->
+            <div class="flex-1 space-y-2.5">
+              <div class="inline-flex items-center gap-2 bg-emerald-100/80 border border-emerald-200 text-ifes-dark text-xs font-bold px-3 py-1 rounded-lg">
+                <span>Macroprocesso: Governança e Gestão</span>
+                <span aria-hidden="true">→</span>
+                <span class="text-ifes-primary">Gestão de Pessoas (CSDP-REI)</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 items-stretch">
+                <!-- Etapa 1 -->
+                <div class="relative bg-white border border-emerald-200/90 rounded-xl p-3 flex items-center justify-between gap-2 shadow-2xs">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase text-ifes-medium">Subprocesso 01</span>
+                    <p class="text-xs sm:text-sm font-bold text-slate-800 leading-tight mt-0.5">Desenvolvimento Organizacional</p>
+                  </div>
+                  <svg class="w-4 h-4 text-ifes-medium shrink-0 hidden xl:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+
+                <!-- Etapa 2 -->
+                <div class="relative bg-white border border-emerald-200/90 rounded-xl p-3 flex items-center justify-between gap-2 shadow-2xs">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase text-ifes-medium">Subprocesso 02</span>
+                    <p class="text-xs sm:text-sm font-bold text-slate-800 leading-tight mt-0.5">Planejamento do PDP</p>
+                  </div>
+                  <svg class="w-4 h-4 text-ifes-medium shrink-0 hidden xl:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+
+                <!-- Etapa 3 -->
+                <div class="relative bg-white border border-emerald-200/90 rounded-xl p-3 flex items-center justify-between gap-2 shadow-2xs">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase text-ifes-medium">Subprocesso 03</span>
+                    <p class="text-xs sm:text-sm font-bold text-slate-800 leading-tight mt-0.5">Execução de Ações de Capacitação</p>
+                  </div>
+                  <svg class="w-4 h-4 text-ifes-medium shrink-0 hidden xl:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+
+                <!-- Etapa 4 -->
+                <div class="bg-white border border-emerald-200/90 rounded-xl p-3 flex items-center justify-between gap-2 shadow-2xs">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase text-ifes-medium">Subprocesso 04</span>
+                    <p class="text-xs sm:text-sm font-bold text-slate-800 leading-tight mt-0.5">Avaliação de Reação e Impacto</p>
+                  </div>
+                  <span class="w-2 h-2 rounded-full bg-ifes-medium shrink-0" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conector Vertical Ramificado SVG (Nível 2 -> Nível 3) -->
+        <div class="flex justify-center py-0.5" aria-hidden="true">
+          <svg class="w-full max-w-2xl h-8" viewBox="0 0 600 32" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <!-- Tronco central -->
+            <line x1="300" y1="0" x2="300" y2="14" stroke="#2E7D32" stroke-width="2.5" />
+            <!-- Barra distribuidora -->
+            <line x1="100" y1="14" x2="500" y2="14" stroke="#2E7D32" stroke-width="2" />
+            <!-- 3 descidas para os IDs -->
+            <line x1="100" y1="14" x2="100" y2="28" stroke="#2E7D32" stroke-width="2" />
+            <line x1="300" y1="14" x2="300" y2="28" stroke="#2E7D32" stroke-width="2" />
+            <line x1="500" y1="14" x2="500" y2="28" stroke="#2E7D32" stroke-width="2" />
+            <circle cx="100" cy="28" r="3" fill="#1B5E20" />
+            <circle cx="300" cy="28" r="3" fill="#1B5E20" />
+            <circle cx="500" cy="28" r="3" fill="#1B5E20" />
+          </svg>
+        </div>
+
+        <!-- NÍVEL 3: INDICADORES DE DESEMPENHO (PGD) -->
+        <div class="bg-ifes-tint/60 border border-emerald-200/90 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-ifes-primary text-white text-xs font-bold">N3</span>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900">Indicadores de Desempenho (PGD — Planejamento Institucional)</h3>
+                <p class="text-xs text-slate-600">Métricas institucionais que mensuram o alcance do objetivo estratégico</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold text-ifes-primary bg-white px-2.5 py-1 rounded-md border border-emerald-200">
+              3 Indicadores Vinculados
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <!-- Card Diagrama ID 1 -->
+            <div
+              id="diagram-id-1"
+              data-indicator="1"
+              onmouseenter="highlightByIndicator(1)"
+              onclick="toggleIndicatorLock(1)"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' ') toggleIndicatorLock(1)"
+              class="cascade-card bg-white border-2 border-emerald-200/80 rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-ifes-primary text-white">
+                    ID 1
+                  </span>
+                  <span class="text-[11px] font-semibold text-ifes-medium bg-ifes-soft px-2 py-0.5 rounded">
+                    Recurso
+                  </span>
+                </div>
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                  Quantidade total de necessidades atendidas por meio de ações de desenvolvimento
+                </h4>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-slate-600">2026: <strong class="text-ifes-primary" data-res="1">89,54%</strong> <span data-frac="1">[488/545]</span></span>
+                <span class="font-bold text-slate-800">Meta Contínua: 100%</span>
+              </div>
+            </div>
+
+            <!-- Card Diagrama ID 2 -->
+            <div
+              id="diagram-id-2"
+              data-indicator="2"
+              onmouseenter="highlightByIndicator(2)"
+              onclick="toggleIndicatorLock(2)"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' ') toggleIndicatorLock(2)"
+              class="cascade-card bg-white border-2 border-emerald-200/80 rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-ifes-primary text-white">
+                    ID 2
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                    Processo
+                  </span>
+                </div>
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                  Percentual de participantes que realizaram a avaliação de reação
+                </h4>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-slate-600">2026: <strong class="text-amber-700" data-res="2">37,04%</strong> <span data-frac="2">[696/1.879]</span></span>
+                <span class="font-bold text-slate-800">Meta Contínua: 100%</span>
+              </div>
+            </div>
+
+            <!-- Card Diagrama ID 3 -->
+            <div
+              id="diagram-id-3"
+              data-indicator="3"
+              onmouseenter="highlightByIndicator(3)"
+              onclick="toggleIndicatorLock(3)"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' ') toggleIndicatorLock(3)"
+              class="cascade-card bg-white border-2 border-emerald-200/80 rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-extrabold bg-ifes-primary text-white">
+                    ID 3
+                  </span>
+                  <span class="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                    Processo
+                  </span>
+                </div>
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                  Percentual de participantes com avaliação de impacto realizada pela chefia
+                </h4>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-slate-600">2026: <strong class="text-amber-800" data-res="3">22,99%</strong> <span data-frac="3">[432/1.879]</span></span>
+                <span class="font-bold text-slate-800">Meta Contínua: 100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conector Vertical Convergente SVG (Nível 3 -> Nível 4) -->
+        <div class="flex justify-center py-0.5" aria-hidden="true">
+          <svg class="w-full max-w-3xl h-8" viewBox="0 0 700 32" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <line x1="120" y1="0" x2="120" y2="14" stroke="#2E7D32" stroke-width="2" />
+            <line x1="350" y1="0" x2="350" y2="14" stroke="#2E7D32" stroke-width="2" />
+            <line x1="580" y1="0" x2="580" y2="14" stroke="#2E7D32" stroke-width="2" />
+            <line x1="70" y1="14" x2="630" y2="14" stroke="#2E7D32" stroke-width="2" />
+            <line x1="70" y1="14" x2="70" y2="28" stroke="#2E7D32" stroke-width="2" />
+            <line x1="210" y1="14" x2="210" y2="28" stroke="#2E7D32" stroke-width="2" />
+            <line x1="350" y1="14" x2="350" y2="28" stroke="#2E7D32" stroke-width="2" />
+            <line x1="490" y1="14" x2="490" y2="28" stroke="#2E7D32" stroke-width="2" />
+            <line x1="630" y1="14" x2="630" y2="28" stroke="#2E7D32" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- NÍVEL 4: PLANO DE ENTREGAS CSDP/REITORIA VINCULADAS (PGD) -->
+        <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-ifes-dark text-white text-xs font-bold">N4</span>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900">Plano de Entregas CSDP/Reitoria Vinculadas (PGD)</h3>
+                <p class="text-xs text-slate-600">Entregas operacionais da unidade que alimentam diretamente o objetivo estratégico e seus indicadores</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-md border border-slate-200">
+              6 Entregas Estratégicas Mapeadas
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <!-- Entrega 1 -->
+            <div
+              id="diagram-delivery-1"
+              data-links="1"
+              onmouseenter="highlightByDelivery(1)"
+              onclick="toggleDeliveryLock(1)"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' ') toggleDeliveryLock(1)"
+              class="cascade-card bg-white border-2 border-slate-200 rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-extrabold text-ifes-primary">Entrega 01</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-ifes-soft text-ifes-dark border border-emerald-200">
+                    Planejamento PDP
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
+                  Plano de Desenvolvimento de Pessoas (PDP) Elaborado
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
+                <span class="text-[10px] font-semibold text-slate-400">Vínculo:</span>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-ifes-primary text-white">ID 1</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Entrega 2 -->
+            <div
+              id="diagram-delivery-2"
+              data-links="1,2,3"
+              onmouseenter="highlightByDelivery(2)"
+              onclick="toggleDeliveryLock(2)"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' ') toggleDeliveryLock(2)"
+              class="cascade-card bg-white border-2 border-slate-200 rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-extrabold text-ifes-primary">Entrega 02</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-ifes-soft text-ifes-dark border border-emerald-200">
+                    Monitoramento &amp; Avaliação PDP
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
+                  Relatório Anual de Execução do Plano de Desenvolvimento de Pessoas (PDP) Elaborado
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
+                <span class="text-[10px] font-semibold text-slate-400">Vínculo:</span>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-ifes-primary text-white">ID 1</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-ifes-primary text-white">ID 2</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-ifes-primary text-white">ID 3</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Entrega 3 -->
+            <div
+              id="diagram-delivery-3"
+              data-links="1"
+              onmouseenter="highlightByDelivery(3)"
+              onclick="toggleDeliveryLock(3)"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' ') toggleDeliveryLock(3)"
+              class="cascade-card bg-white border-2 border-slate-200 rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-extrabold text-ifes-primary">Entrega 03</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-ifes-soft text-ifes-dark border border-emerald-200">
+                    Impulsionamento de Capacitações
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
+                  Processo sobre Formas de Impulsionamento de Capacitações Analisado
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
+                <span class="text-[10px] font-semibold text-slate-400">Vínculo:</span>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-ifes-primary text-white">ID 1</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Entrega 4 -->
+            <div
+              id="diagram-delivery-4"
+              data-links="1"
+              onmouseenter="highlightByDelivery(4)"
+              onclick="toggleDeliveryLock(4)"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' ') toggleDeliveryLock(4)"
+              class="cascade-card bg-white border-2 border-slate-200 rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-extrabold text-ifes-primary">Entrega 04</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-ifes-soft text-ifes-dark border border-emerald-200">
+                    Atendimento CGGP / Capacitações
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
+                  Consulta de Servidor de CGGP sobre Formas de Impulsionamento de Capacitações Atendida
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
+                <span class="text-[10px] font-semibold text-slate-400">Vínculo:</span>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-ifes-primary text-white">ID 1</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Entrega 5 -->
+            <div
+              id="diagram-delivery-5"
+              data-links="1,2"
+              onmouseenter="highlightByDelivery(5)"
+              onclick="toggleDeliveryLock(5)"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' ') toggleDeliveryLock(5)"
+              class="cascade-card bg-white border-2 border-slate-200 rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-extrabold text-ifes-primary">Entrega 05</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-ifes-soft text-ifes-dark border border-emerald-200">
+                    Registro &amp; Certificação SRC
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
+                  Cadastro de Ações e Atividades de Desenvolvimento de Pessoas no Sistema de Registro e Emissão de Certificados (SRC) Realizado
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
+                <span class="text-[10px] font-semibold text-slate-400">Vínculo:</span>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-ifes-primary text-white">ID 1</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-ifes-primary text-white">ID 2</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Entrega 6 -->
+            <div
+              id="diagram-delivery-6"
+              data-links="1,2,3"
+              onmouseenter="highlightByDelivery(6)"
+              onclick="toggleDeliveryLock(6)"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' ') toggleDeliveryLock(6)"
+              class="cascade-card bg-white border-2 border-slate-200 rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-extrabold text-ifes-primary">Entrega 06</span>
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-ifes-soft text-ifes-dark border border-emerald-200">
+                      Política de Capacitação
+                    </span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                      Normatização • PDP
+                    </span>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
+                  Minuta de Normativa Interna sobre Atualização da Política de Capacitação dos Servidores Elaborada
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
+                <span class="text-[10px] font-semibold text-slate-400">Vínculo:</span>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-ifes-primary text-white">ID 1</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-ifes-primary text-white">ID 2</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-ifes-primary text-white">ID 3</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: Cards de KPI Executivos -->
+    <section id="indicadores" aria-labelledby="titulo-kpis" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ifes-medium">Desempenho Consolidado</span>
+          <h2 id="titulo-kpis" class="text-xl sm:text-2xl font-bold text-slate-900">
+            Indicadores Estratégicos Monitorados
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">
+          Resultados consolidados de 2026 e série histórica de 2025 frente à meta institucional contínua de 100%.
+        </p>
+      </div>
+
+      <!-- Grid dos 3 Cards -->
+      <div id="kpi-cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Renderizado dinamicamente via JavaScript para manter sincronia com as fichas técnicas -->
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: Painel Resumido de Comparação de Performance Anual (2025 vs. 2026 vs. Meta 100%) -->
+    <section id="comparativo" aria-labelledby="titulo-comparativo" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-7 space-y-6 print-shadow-none print-break-inside-avoid">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ifes-medium">Série Histórica &amp; Evolução Anual</span>
+          <h2 id="titulo-comparativo" class="text-xl font-bold text-slate-900">
+            Comparação de Performance Anual: 2025 vs. 2026 vs. Meta Institucional (100%)
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Acompanhamento comparativo dos resultados apurados nos exercícios de 2025 e 2026 em relação à meta contínua de 100% válida para todos os anos.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-2 bg-ifes-soft text-ifes-dark border border-emerald-200 px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0">
+          <svg class="w-4 h-4 text-ifes-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Meta Contínua: 100% em todos os exercícios</span>
+        </div>
+      </div>
+
+      <!-- Legenda do Gráfico Comparativo -->
+      <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3">
+        <div class="flex flex-wrap items-center gap-5">
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-sm bg-slate-400 inline-block"></span>
+            <span class="font-semibold text-slate-700">Exercício 2025</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-sm bg-ifes-medium inline-block"></span>
+            <span class="font-semibold text-slate-700">Exercício 2026</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-sm bg-slate-200 border border-dashed border-slate-400 inline-block"></span>
+            <span class="font-semibold text-slate-700">Meta Institucional Contínua (100%)</span>
+          </div>
+        </div>
+        <span class="text-[11px] font-medium text-slate-500">
+          Variação expressa em pontos percentuais (p.p.)
+        </span>
+      </div>
+
+      <!-- Resumo Numérico em Tabela Compacta + Barras Comparativas -->
+      <div id="comparison-chart-container" class="space-y-6">
+        <!-- Renderizado via JS -->
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: Fichas Técnicas Padronizadas (Abas Detalhadas) -->
+    <section id="fichas-tecnicas" aria-labelledby="titulo-fichas" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ifes-medium">Metodologia &amp; Rastreabilidade</span>
+          <h2 id="titulo-fichas" class="text-xl sm:text-2xl font-bold text-slate-900">
+            Fichas Técnicas Padronizadas (PDI 2024–2029 / PGD — Planejamento Institucional)
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">
+          Selecione um indicador abaixo para consultar critérios de contagem, fórmulas e regras operacionais.
+        </p>
+      </div>
+
+      <!-- Navegação em Abas das Fichas -->
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden print-shadow-none">
+        <div class="grid grid-cols-1 sm:grid-cols-3 border-b border-slate-200 bg-slate-50/80 no-print" role="tablist" aria-label="Fichas técnicas dos indicadores">
+          <button
+            type="button"
+            id="tab-ficha-0"
+            role="tab"
+            aria-selected="true"
+            onclick="selectFichaTab(0)"
+            class="ficha-tab text-left p-4 border-b-2 border-ifes-primary bg-white transition cursor-pointer">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-ifes-medium">Indicador 01 • Recurso</span>
+            <span class="block text-sm font-bold text-slate-900 mt-0.5 line-clamp-1">Necessidades Atendidas (PDP)</span>
+          </button>
+          <button
+            type="button"
+            id="tab-ficha-1"
+            role="tab"
+            aria-selected="false"
+            onclick="selectFichaTab(1)"
+            class="ficha-tab text-left p-4 border-b-2 border-transparent hover:bg-white/60 transition cursor-pointer">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Indicador 02 • Processo</span>
+            <span class="block text-sm font-bold text-slate-700 mt-0.5 line-clamp-1">Avaliação de Reação</span>
+          </button>
+          <button
+            type="button"
+            id="tab-ficha-2"
+            role="tab"
+            aria-selected="false"
+            onclick="selectFichaTab(2)"
+            class="ficha-tab text-left p-4 border-b-2 border-transparent hover:bg-white/60 transition cursor-pointer">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Indicador 03 • Processo</span>
+            <span class="block text-sm font-bold text-slate-700 mt-0.5 line-clamp-1">Avaliação de Impacto (Chefia)</span>
+          </button>
+        </div>
+
+        <!-- Conteúdo da Ficha Técnica Ativa -->
+        <div id="ficha-content-container" class="p-5 sm:p-7">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: Contexto Normativo e Governança Institucional -->
+    <section id="governanca" aria-labelledby="titulo-governanca" class="space-y-4 print-break-inside-avoid">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-ifes-medium">Alinhamento Legal e Estratégico</span>
+        <h2 id="titulo-governanca" class="text-xl sm:text-2xl font-bold text-slate-900">
+          Governança, Normativos e Integração com o Petrvs
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-2 print-shadow-none">
+          <div class="w-9 h-9 rounded-lg bg-ifes-soft text-ifes-primary flex items-center justify-center font-bold text-sm">
+            01
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Decreto nº 9.991/2019 (PNDP)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Regulamenta a Política Nacional de Desenvolvimento de Pessoas na administração pública federal, instituindo o Plano de Desenvolvimento de Pessoas (PDP) como instrumento anual de diagnóstico e atendimento de necessidades de capacitação.
+          </p>
+        </article>
+
+        <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-2 print-shadow-none">
+          <div class="w-9 h-9 rounded-lg bg-ifes-soft text-ifes-primary flex items-center justify-center font-bold text-sm">
+            02
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Mapa Estratégico 2024–2029</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Na perspectiva <strong>Recursos</strong>, o objetivo <em>“Promover capacitação e qualificação estratégicas continuadas de servidores”</em> sustenta a inovação nos processos de trabalho e a excelência acadêmica e administrativa do Ifes.
+          </p>
+        </article>
+
+        <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-2 print-shadow-none">
+          <div class="w-9 h-9 rounded-lg bg-ifes-soft text-ifes-primary flex items-center justify-center font-bold text-sm">
+            03
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Plano de Entregas PGD</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            No âmbito do Programa de Gestão e Desempenho (PGD), os indicadores e o eixo temático <em>Desenvolvimento de Pessoas</em> integram o Planejamento Institucional da CSDP-REI, conectando entregas operacionais aos resultados estratégicos.
+          </p>
+        </article>
+
+        <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-2 print-shadow-none">
+          <div class="w-9 h-9 rounded-lg bg-ifes-soft text-ifes-primary flex items-center justify-center font-bold text-sm">
+            04
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Ciclo de Avaliação Contínua</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            O monitoramento combina a entrega quantitativa (necessidades atendidas) com a cobertura avaliativa em dois níveis: percepção imediata do servidor (avaliação de reação) e transferência para o trabalho (avaliação de impacto pela chefia).
+          </p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé Institucional -->
+  <footer class="bg-slate-900 text-slate-300 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row justify-between gap-6 pb-6 border-b border-slate-800">
+        <div class="space-y-1.5">
+          <p class="text-sm font-bold text-white">
+            Instituto Federal de Educação, Ciência e Tecnologia do Espírito Santo (Ifes)
+          </p>
+          <p class="text-xs text-slate-400">
+            Reitoria • Diretoria de Gestão de Pessoas (DRGP) • Coordenadoria de Seleção e Desenvolvimento de Pessoas (CSDP)
+          </p>
+          <p class="text-xs text-slate-400">
+            Avenida Rio Branco, nº 50 — Santa Lúcia, Vitória — ES • CEP 29056-264
+          </p>
+        </div>
+
+        <div class="space-y-1.5 md:text-right">
+          <p class="text-xs font-semibold text-emerald-400">
+            Transparência Ativa • Monitoramento PDP / PDI 2024–2029
+          </p>
+          <p class="text-xs text-slate-400">
+            Última atualização: <span id="atualizado-em">Dezembro de 2026</span> (Série Consolidada 2025–2026)
+          </p>
+          <p class="text-xs text-slate-500">
+            Fonte dos dados: Planilha Oficial "Execução PDP – IFES" e Relatórios Institucionais CSDP/DRGP.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>© 2026 Ifes — Reitoria. Documento técnico de divulgação institucional.</span>
+        <a href="#" class="text-slate-400 hover:text-white transition no-print">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Detalhado da Ficha Técnica (Acessível via botão nos cards) -->
+  <div
+    id="ficha-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    onclick="if(event.target === this) closeFichaModal()">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="flex items-center justify-between px-6 py-4 bg-ifes-primary text-white">
+        <div>
+          <span id="modal-badge" class="text-[11px] font-semibold uppercase tracking-wider text-emerald-200">Ficha Técnica Padronizada</span>
+          <h3 id="modal-title" class="text-base sm:text-lg font-bold leading-snug mt-0.5">Título do Indicador</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeFichaModal()"
+          class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition cursor-pointer"
+          aria-label="Fechar janela">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-5 text-sm">
+        <!-- Conteúdo injetado dinamicamente -->
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <span class="text-xs text-slate-500">Versão 2.0 • Padronizada para o PGD / Planejamento Institucional (Meta Contínua 100%)</span>
+        <button
+          type="button"
+          onclick="closeFichaModal()"
+          class="px-4 py-2 bg-ifes-primary hover:bg-ifes-dark text-white text-xs font-semibold rounded-lg transition cursor-pointer">
+          Fechar Ficha
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lógica de Dados, Renderização e Interatividade -->
+  <script>
+    /**
+     * Base estruturada dos 3 indicadores estratégicos da CSDP/DRGP (Reitoria do Ifes)
+     * Inclui resultados históricos de 2025 e 2026 e Meta Institucional contínua de 100%
+     */
+    const INDICATORS_DATA = [
+      {
+        id: 1,
+        shortTitle: "Necessidades Atendidas (PDP)",
+        title: "Quantidade total de necessidades atendidas por meio de ações de desenvolvimento",
+        typeBadge: "Recurso / Resultado Operacional",
+        typeCategory: "Recurso",
+        perspective: "Recursos",
+        thematicAxis: "Desenvolvimento de Pessoas",
+        strategicObjective: "Promover capacitação e qualificação estratégicas continuadas de servidores.",
+        responsibleUnit: "Pró-Reitoria de Desenvolvimento Institucional (Prodi), com apuração pela CSDP/DRGP (Reitoria) e informações das UGPs/unidades responsáveis.",
+        respondent: "Servidores com necessidades de desenvolvimento aprovadas no Plano de Desenvolvimento de Pessoas (PDP) vigente.",
+        dataSource: "Plano de Desenvolvimento de Pessoas (PDP) vigente e planilha/relatórios de execução das ações de desenvolvimento.",
+        // Resultados históricos 2025 e 2026
+        num2025: 468,
+        den2025: 503,
+        num2026: 488,
+        den2026: 545,
+        unitLabelNum: "necessidades atendidas",
+        unitLabelDen: "necessidades previstas no PDP",
+        metaContinua: 100,
+        polarity: "Quanto maior, melhor.",
+        periodicity: "Apuração trimestral acumulada e consolidação anual.",
+        formula: "(Soma das necessidades do PDP atendidas por ao menos uma ação de desenvolvimento realizada no período ÷ Total de necessidades aprovadas no PDP vigente) × 100",
+        numeratorDesc: "Quantidade acumulada de necessidades aprovadas no PDP vigente que foram atendidas por pelo menos uma ação de desenvolvimento efetivamente realizada até a data de corte.",
+        denominatorDesc: "Quantidade total de necessidades de desenvolvimento aprovadas no PDP vigente para o escopo apurado (unidade/Reitoria ou institucional).",
+        countingCriteria: "Cada necessidade aprovada no PDP é contada uma única vez no período, independentemente da quantidade de turmas, ações ou servidores participantes que a tenham atendido.",
+        purpose: "Mede o percentual de atendimento das necessidades de desenvolvimento aprovadas no Plano de Desenvolvimento de Pessoas (PDP) vigente que foram efetivamente contempladas por ao menos uma ação de capacitação ou qualificação realizada no período. Permite acompanhar o grau de resposta institucional às necessidades identificadas, nos termos do Decreto nº 9.991/2019.",
+        operationalRules: [
+          "Utilizar os registros oficiais da planilha 'Execução PDP – IFES' e do relatório aprovado no sistema Sipec/PDP.",
+          "Considerar no denominador o total de necessidades formalmente aprovadas no PDP vigente (incluindo eventuais revisões oficiais aprovadas no ciclo).",
+          "Considerar no numerador somente as necessidades vinculadas a ações de desenvolvimento efetivamente concluídas até a data de corte.",
+          "Caso uma mesma necessidade seja atendida por mais de uma ação ou em múltiplos trimestres, contabilizá-la apenas uma vez no resultado acumulado do ano.",
+          "Se não houver necessidades aprovadas para o escopo apurado no período, registrar 'Sem base de cálculo', e não 0%."
+        ],
+        limitations: [
+          "O indicador mede a cobertura quantitativa do atendimento às necessidades planejadas, não avaliando a qualidade pedagógica, a satisfação dos participantes ou o impacto da aprendizagem no trabalho.",
+          "A comparabilidade histórica depende da manutenção de critérios uniformes de agrupamento e cadastro de necessidades entre os ciclos anuais do PDP.",
+          "Eventuais revisões ou inclusões extraordinárias no PDP ao longo do exercício atualizam o denominador da apuração."
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "Avaliação de Reação",
+        title: "Percentual de participantes que realizaram a avaliação de reação",
+        typeBadge: "Processo (Procedimento Avaliativo)",
+        typeCategory: "Processo",
+        perspective: "Recursos",
+        thematicAxis: "Desenvolvimento de Pessoas",
+        strategicObjective: "Promover capacitação e qualificação estratégicas continuadas de servidores.",
+        responsibleUnit: "Pró-Reitoria de Desenvolvimento Institucional (Prodi), com apuração pela CSDP/DRGP (Reitoria) e informações das UGPs/unidades responsáveis.",
+        respondent: "Servidor que participou da ação de desenvolvimento.",
+        dataSource: "PDP vigente, registros de participantes das ações realizadas e respostas/relatórios do instrumento institucional de avaliação de reação.",
+        // Resultados históricos 2025 e 2026
+        num2025: 972,
+        den2025: 2101,
+        num2026: 696,
+        den2026: 1879,
+        unitLabelNum: "avaliações concluídas",
+        unitLabelDen: "registros participante-ação",
+        metaContinua: 100,
+        polarity: "Quanto maior, melhor.",
+        periodicity: "Apuração trimestral acumulada e consolidação anual.",
+        formula: "(Número de participantes-ação com avaliação de reação concluída ÷ Número total de participantes-ação das ações realizadas) × 100",
+        numeratorDesc: "Quantidade de registros participante-ação com avaliação de reação concluída e registrada até a data de corte.",
+        denominatorDesc: "Quantidade total de registros participante-ação vinculados a ações efetivamente realizadas até a data de corte, independentemente de o participante ter respondido à avaliação.",
+        countingCriteria: "A unidade de contagem é o participante-ação: cada servidor participante de uma ação é contado uma única vez para aquela ação. Se o mesmo servidor participar de ações diferentes, haverá um registro para cada relação participante-ação.",
+        purpose: "Mede o percentual de participantes das ações de desenvolvimento realizadas que concluíram a avaliação de reação. Permite acompanhar a adesão dos servidores ao processo avaliativo e obter registros sobre sua percepção acerca da experiência de aprendizagem, da organização e da pertinência da ação.",
+        operationalRules: [
+          "Utilizar os registros oficiais da planilha 'Execução PDP – IFES'.",
+          "Considerar no denominador todos os participantes vinculados às ações efetivamente realizadas até a data de corte.",
+          "Considerar no numerador somente os participantes com avaliação de reação concluída e registrada até a data de corte.",
+          "Participante que não respondeu permanece no denominador e não integra o numerador.",
+          "Se houver várias turmas/edições, aplicar regra uniforme de identificação: cada edição com lista própria de participantes deve possuir identificador próprio.",
+          "Se não houver participantes em ações realizadas no período acumulado, registrar 'Sem base de cálculo', e não 0%."
+        ],
+        limitations: [
+          "O indicador mede a adesão/resposta à avaliação de reação, não o nível de satisfação ou a nota atribuída à ação.",
+          "A comparabilidade depende da manutenção de instrumento, critérios de conclusão e procedimentos de registro consistentes.",
+          "A contagem é de participações (participante-ação), não correspondendo necessariamente ao número de servidores únicos no ano."
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "Avaliação de Impacto (Chefia)",
+        title: "Percentual de participantes com avaliação de impacto realizada pela chefia",
+        typeBadge: "Processo (Procedimento Avaliativo)",
+        typeCategory: "Processo",
+        perspective: "Recursos",
+        thematicAxis: "Desenvolvimento de Pessoas",
+        strategicObjective: "Promover capacitação e qualificação estratégicas continuadas de servidores.",
+        responsibleUnit: "Pró-Reitoria de Desenvolvimento Institucional (Prodi), com apuração pela CSDP/DRGP (Reitoria) e informações das UGPs/unidades responsáveis.",
+        respondent: "Chefia imediata do servidor participante.",
+        dataSource: "PDP vigente, registros de participantes e conclusão das ações, cadastro de chefias e registros do instrumento institucional de avaliação de impacto.",
+        // Resultados históricos 2025 e 2026
+        num2025: 759,
+        den2025: 2101,
+        num2026: 432,
+        den2026: 1879,
+        unitLabelNum: "avaliações pela chefia",
+        unitLabelDen: "registros participante-ação elegíveis",
+        metaContinua: 100,
+        polarity: "Quanto maior, melhor.",
+        periodicity: "Apuração trimestral acumulada e consolidação anual.",
+        formula: "(Número de participantes elegíveis com avaliação de impacto registrada pela chefia ÷ Número total de participantes elegíveis à avaliação de impacto) × 100",
+        numeratorDesc: "Quantidade de registros participante-ação elegíveis com avaliação de impacto concluída e registrada pela chefia até a data de corte.",
+        denominatorDesc: "Quantidade de registros participante-ação cujo prazo institucional para avaliação de impacto já tenha vencido até a data de corte, considerando a data de conclusão da ação e o prazo de espera definido pelo Ifes.",
+        countingCriteria: "A unidade de contagem é o participante-ação: cada servidor participante de uma ação é contado uma única vez para aquela ação. Se o mesmo servidor participar de ações diferentes, haverá um registro para cada relação participante-ação.",
+        purpose: "Mede o percentual de participantes elegíveis à avaliação de impacto para os quais a chefia imediata realizou e registrou a avaliação. Permite acompanhar a abrangência do processo avaliativo e a produção de evidências sobre a aplicação dos conhecimentos e habilidades desenvolvidos no trabalho.",
+        operationalRules: [
+          "Utilizar os registros oficiais da planilha 'Execução PDP – IFES'.",
+          "Incluir no denominador somente os participantes cuja data prevista para avaliação seja igual ou anterior à data de corte.",
+          "Incluir no numerador somente os participantes do denominador para os quais a chefia tenha concluído e registrado a avaliação até a data de corte.",
+          "Participante elegível cuja chefia ainda não avaliou permanece no denominador e não integra o numerador.",
+          "Participantes cujo prazo de avaliação ainda não venceu não integram numerador nem denominador naquela apuração.",
+          "Se não houver participantes elegíveis no período acumulado, registrar 'Sem base de cálculo', e não 0%."
+        ],
+        limitations: [
+          "O indicador mede a cobertura da avaliação de impacto, não o resultado favorável da avaliação nem a efetiva transferência da aprendizagem.",
+          "Para medir impacto percebido, recomenda-se analisar separadamente as respostas da chefia sobre aplicação dos conhecimentos, mudanças no desempenho e condições de aplicação.",
+          "A comparabilidade depende de prazo de avaliação, instrumento, critérios de conclusão e procedimentos de registro uniformes.",
+          "A unidade de contagem é participante-ação; não corresponde necessariamente ao número de servidores únicos."
+        ]
+      }
+    ];
+
+    // Estado atual da aplicação
+    let activeFichaIndex = 0;
+    let lockedCascadeSelection = null; // { type: 'indicator'|'delivery', id: number }
+
+    // Mapa de vínculos entre Entregas (1..6) e Indicadores (1..3)
+    const DELIVERY_LINKS = {
+      1: [1],
+      2: [1, 2, 3],
+      3: [1],
+      4: [1],
+      5: [1, 2],
+      6: [1, 2, 3]
+    };
+
+    // Destaca conexões ao passar o mouse sobre um Indicador
+    function highlightByIndicator(indicatorId, isLockAction = false) {
+      if (lockedCascadeSelection && !isLockAction) return;
+
+      const indicatorCards = document.querySelectorAll('[data-indicator]');
+      const deliveryCards = document.querySelectorAll('[data-links]');
+
+      indicatorCards.forEach((card) => {
+        const id = Number(card.getAttribute('data-indicator'));
+        if (id === indicatorId) {
+          card.classList.add('is-highlighted');
+          card.classList.remove('is-dimmed');
+        } else {
+          card.classList.remove('is-highlighted');
+          card.classList.add('is-dimmed');
+        }
+      });
+
+      deliveryCards.forEach((card) => {
+        const links = card.getAttribute('data-links').split(',').map(Number);
+        if (links.includes(indicatorId)) {
+          card.classList.add('is-highlighted');
+          card.classList.remove('is-dimmed');
+        } else {
+          card.classList.remove('is-highlighted');
+          card.classList.add('is-dimmed');
+        }
+      });
+
+      const statusEl = document.getElementById('cascade-filter-status');
+      if (statusEl) {
+        statusEl.textContent = `Destacando vínculos do Indicador ID ${indicatorId}`;
+      }
+    }
+
+    // Destaca conexões ao passar o mouse sobre uma Entrega
+    function highlightByDelivery(deliveryId, isLockAction = false) {
+      if (lockedCascadeSelection && !isLockAction) return;
+
+      const linkedIndicators = DELIVERY_LINKS[deliveryId] || [];
+      const indicatorCards = document.querySelectorAll('[data-indicator]');
+      const deliveryCards = document.querySelectorAll('[data-links]');
+
+      deliveryCards.forEach((card) => {
+        const id = Number(card.id.replace('diagram-delivery-', ''));
+        if (id === deliveryId) {
+          card.classList.add('is-highlighted');
+          card.classList.remove('is-dimmed');
+        } else {
+          card.classList.remove('is-highlighted');
+          card.classList.add('is-dimmed');
+        }
+      });
+
+      indicatorCards.forEach((card) => {
+        const id = Number(card.getAttribute('data-indicator'));
+        if (linkedIndicators.includes(id)) {
+          card.classList.add('is-highlighted');
+          card.classList.remove('is-dimmed');
+        } else {
+          card.classList.remove('is-highlighted');
+          card.classList.add('is-dimmed');
+        }
+      });
+
+      const statusEl = document.getElementById('cascade-filter-status');
+      if (statusEl) {
+        statusEl.textContent = `Entrega 0${deliveryId} vinculada a: ${linkedIndicators.map(i => 'ID ' + i).join(', ')}`;
+      }
+    }
+
+    // Alterna trava de seleção ao clicar em um Indicador
+    function toggleIndicatorLock(indicatorId) {
+      if (lockedCascadeSelection && lockedCascadeSelection.type === 'indicator' && lockedCascadeSelection.id === indicatorId) {
+        clearCascadeHighlight();
+        return;
+      }
+      lockedCascadeSelection = { type: 'indicator', id: indicatorId };
+      highlightByIndicator(indicatorId, true);
+      document.getElementById('btn-clear-cascade')?.classList.remove('hidden');
+    }
+
+    // Alterna trava de seleção ao clicar em uma Entrega
+    function toggleDeliveryLock(deliveryId) {
+      if (lockedCascadeSelection && lockedCascadeSelection.type === 'delivery' && lockedCascadeSelection.id === deliveryId) {
+        clearCascadeHighlight();
+        return;
+      }
+      lockedCascadeSelection = { type: 'delivery', id: deliveryId };
+      highlightByDelivery(deliveryId, true);
+      document.getElementById('btn-clear-cascade')?.classList.remove('hidden');
+    }
+
+    // Limpa todos os destaques do diagrama
+    function clearCascadeHighlight() {
+      lockedCascadeSelection = null;
+      document.querySelectorAll('.cascade-card').forEach((card) => {
+        card.classList.remove('is-highlighted', 'is-dimmed');
+      });
+      document.getElementById('btn-clear-cascade')?.classList.add('hidden');
+      const statusEl = document.getElementById('cascade-filter-status');
+      if (statusEl) {
+        statusEl.textContent = 'Passe o mouse ou clique em um Indicador ou Entrega para destacar vínculos';
+      }
+    }
+
+    // Formata números no padrão brasileiro (ex: 89,54% e 1.879)
+    function formatPercentBR(value) {
+      return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+    }
+
+    function formatDeltaPP(delta) {
+      const sign = delta > 0 ? '+' : '';
+      return sign + delta.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' p.p.';
+    }
+
+    function formatNumberBR(value) {
+      return Math.round(value).toLocaleString('pt-BR');
+    }
+
+    // Calcula métricas consolidadas de 2025 e 2026 para cada indicador
+    function getAnnualMetrics() {
+      return INDICATORS_DATA.map((item) => {
+        const pct2025 = item.den2025 > 0 ? (item.num2025 / item.den2025) * 100 : 0;
+        const pct2026 = item.den2026 > 0 ? (item.num2026 / item.den2026) * 100 : 0;
+        const deltaPP = pct2026 - pct2025;
+        const gap2026 = Math.max(item.metaContinua - pct2026, 0);
+
+        return {
+          ...item,
+          pct2025,
+          pct2026,
+          deltaPP,
+          bar2025: Math.min(pct2025, 100),
+          bar2026: Math.min(pct2026, 100),
+          gap2026
+        };
+      });
+    }
+
+    // Determina a cor semântica de status com base no percentual atingido
+    function getStatusStyle(pct) {
+      if (pct >= 85) {
+        return {
+          badgeBg: 'bg-emerald-50 text-ifes-primary border-emerald-200',
+          badgeText: 'Próximo da Meta',
+          barColor: 'bg-ifes-medium',
+          textColor: 'text-ifes-primary'
+        };
+      } else if (pct >= 50) {
+        return {
+          badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
+          badgeText: 'Em Evolução',
+          barColor: 'bg-amber-500',
+          textColor: 'text-amber-700'
+        };
+      } else {
+        return {
+          badgeBg: 'bg-amber-50 text-amber-900 border-amber-300',
+          badgeText: 'Atenção Prioritária',
+          barColor: 'bg-amber-600',
+          textColor: 'text-amber-800'
+        };
+      }
+    }
+
+    // Renderiza os 3 Cards de KPI
+    function renderKPICards() {
+      const container = document.getElementById('kpi-cards-grid');
+      const metrics = getAnnualMetrics();
+
+      container.innerHTML = metrics.map((m, idx) => {
+        const status = getStatusStyle(m.pct2026);
+        const typeColor = m.typeCategory === 'Recurso'
+          ? 'bg-emerald-100 text-ifes-dark border-emerald-200'
+          : 'bg-slate-100 text-slate-700 border-slate-200';
+        const deltaBadgeColor = m.deltaPP >= 0
+          ? 'bg-emerald-50 text-ifes-primary border-emerald-200'
+          : 'bg-rose-50 text-rose-700 border-rose-200';
+
+        return `
+          <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between print-shadow-none print-break-inside-avoid">
+            <div class="space-y-4">
+              <!-- Topo do Card: Badges -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border ${typeColor}">
+                  ${m.typeBadge}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${status.badgeBg}">
+                  ${status.badgeText}
+                </span>
+              </div>
+
+              <!-- Título do Indicador -->
+              <h3 class="text-base font-bold text-slate-900 leading-snug min-h-[3rem]">
+                ${m.title}
+              </h3>
+
+              <!-- Valor Principal em Destaque (2026) -->
+              <div class="pt-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div>
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Resultado 2026</span>
+                    <span class="text-3xl sm:text-4xl font-extrabold tracking-tight ${status.textColor}">
+                      ${formatPercentBR(m.pct2026)}
+                    </span>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-xs font-semibold text-slate-500 block">
+                      Meta Contínua: <strong class="text-slate-800">100%</strong>
+                    </span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold border mt-1 ${deltaBadgeColor}">
+                      ${formatDeltaPP(m.deltaPP)} vs. 2025
+                    </span>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+                  2026: <strong>${formatNumberBR(m.num2026)}</strong> de <strong>${formatNumberBR(m.den2026)}</strong> ${m.unitLabelDen}
+                </p>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  2025: <strong>${formatPercentBR(m.pct2025)}</strong> (${formatNumberBR(m.num2025)} / ${formatNumberBR(m.den2025)})
+                </p>
+              </div>
+
+              <!-- Barra de Progresso -->
+              <div class="space-y-1.5 pt-1">
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70" role="progressbar" aria-valuenow="${m.pct2026.toFixed(2)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de ${m.shortTitle}">
+                  <div class="h-full rounded-full progress-bar-fill ${status.barColor}" style="width: ${m.bar2026}%"></div>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Série 2025–2026</span>
+                  <span>Distância para meta (100%): <strong class="text-slate-700">${formatPercentBR(m.gap2026)}</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rodapé do Card: Ação para Ficha Técnica -->
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2 no-print">
+              <span class="text-[11px] text-slate-400">Apuração: Trimestral</span>
+              <button
+                type="button"
+                onclick="openFichaModal(${idx})"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-ifes-primary hover:text-ifes-dark bg-ifes-soft/70 hover:bg-ifes-soft px-3 py-1.5 rounded-lg transition cursor-pointer">
+                <span>Ver Ficha Técnica</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Renderiza o Painel Resumido de Comparação Anual (2025 vs 2026 vs Meta 100%)
+    function renderComparisonChart() {
+      const container = document.getElementById('comparison-chart-container');
+      const metrics = getAnnualMetrics();
+
+      const summaryTableHTML = `
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px] tracking-wider">
+                <th class="py-3 px-4 font-bold">Indicador Estratégico</th>
+                <th class="py-3 px-4 font-bold text-right">2025</th>
+                <th class="py-3 px-4 font-bold text-right">2026</th>
+                <th class="py-3 px-4 font-bold text-right">Variação (2025 → 2026)</th>
+                <th class="py-3 px-4 font-bold text-right">Meta (Todos os anos)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${metrics.map((m) => {
+                const deltaColor = m.deltaPP >= 0 ? 'text-ifes-primary bg-emerald-50 border-emerald-200' : 'text-rose-700 bg-rose-50 border-rose-200';
+                return `
+                  <tr class="hover:bg-slate-50/70 transition">
+                    <td class="py-3 px-4 font-semibold text-slate-800">
+                      <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-ifes-soft text-ifes-primary text-xs font-bold mr-1.5">${m.id}</span>
+                      ${m.title}
+                    </td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                      <span class="font-bold text-slate-700">${formatPercentBR(m.pct2025)}</span>
+                      <span class="block text-[11px] text-slate-500">(${formatNumberBR(m.num2025)} / ${formatNumberBR(m.den2025)})</span>
+                    </td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                      <span class="font-extrabold text-ifes-primary">${formatPercentBR(m.pct2026)}</span>
+                      <span class="block text-[11px] text-slate-500">(${formatNumberBR(m.num2026)} / ${formatNumberBR(m.den2026)})</span>
+                    </td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold border ${deltaColor}">
+                        ${formatDeltaPP(m.deltaPP)}
+                      </span>
+                    </td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap font-bold text-slate-800">
+                      100,00%
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const barsHTML = metrics.map((m) => {
+        const status = getStatusStyle(m.pct2026);
+        const deltaBadge = m.deltaPP >= 0
+          ? 'bg-emerald-50 text-ifes-primary border-emerald-200'
+          : 'bg-rose-50 text-rose-700 border-rose-200';
+
+        return `
+          <div class="bg-slate-50/60 border border-slate-200/80 rounded-xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-ifes-primary text-white text-xs font-bold shrink-0">
+                  ${m.id}
+                </span>
+                <span class="text-sm font-bold text-slate-900">${m.title}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${deltaBadge}">
+                  Variação: ${formatDeltaPP(m.deltaPP)}
+                </span>
+                <span class="text-xs font-bold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
+                  Meta: 100%
+                </span>
+              </div>
+            </div>
+
+            <!-- Barras Agrupadas 2025 vs 2026 -->
+            <div class="space-y-2">
+              <!-- Barra 2025 -->
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-slate-600">2025 • ${formatNumberBR(m.num2025)} / ${formatNumberBR(m.den2025)} (${m.unitLabelDen})</span>
+                  <span class="font-bold text-slate-700">${formatPercentBR(m.pct2025)}</span>
+                </div>
+                <div class="relative w-full h-6 bg-slate-200/70 rounded-lg border border-dashed border-slate-300 overflow-hidden flex items-center">
+                  <div
+                    class="h-full progress-bar-fill bg-slate-500 flex items-center justify-end pr-2.5 text-white text-[11px] font-bold"
+                    style="width: ${Math.max(m.bar2025, 6)}%">
+                    ${m.pct2025 >= 14 ? formatPercentBR(m.pct2025) : ''}
+                  </div>
+                  ${m.pct2025 < 14 ? `<span class="ml-2 text-[11px] font-bold text-slate-700">${formatPercentBR(m.pct2025)}</span>` : ''}
+                  <span class="absolute right-2.5 text-[10px] font-semibold text-slate-500 pointer-events-none">100%</span>
+                </div>
+              </div>
+
+              <!-- Barra 2026 -->
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-slate-700">2026 • ${formatNumberBR(m.num2026)} / ${formatNumberBR(m.den2026)} (${m.unitLabelDen})</span>
+                  <span class="font-extrabold ${status.textColor}">${formatPercentBR(m.pct2026)}</span>
+                </div>
+                <div class="relative w-full h-6 bg-slate-200/70 rounded-lg border border-dashed border-slate-300 overflow-hidden flex items-center">
+                  <div
+                    class="h-full progress-bar-fill ${status.barColor} flex items-center justify-end pr-2.5 text-white text-[11px] font-bold"
+                    style="width: ${Math.max(m.bar2026, 6)}%">
+                    ${m.pct2026 >= 14 ? formatPercentBR(m.pct2026) : ''}
+                  </div>
+                  ${m.pct2026 < 14 ? `<span class="ml-2 text-[11px] font-bold text-slate-700">${formatPercentBR(m.pct2026)}</span>` : ''}
+                  <span class="absolute right-2.5 text-[10px] font-semibold text-slate-500 pointer-events-none">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-600 pt-0.5">
+              <strong class="text-slate-700">Síntese da evolução anual:</strong> ${m.annualContextNote}
+            </p>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = summaryTableHTML + `<div class="space-y-4">${barsHTML}</div>`;
+    }
+
+    // Constrói o HTML estruturado de uma Ficha Técnica Padronizada
+    function buildFichaHTML(item) {
+      const pct2025 = (item.num2025 / item.den2025) * 100;
+      const pct2026 = (item.num2026 / item.den2026) * 100;
+
+      return `
+        <div class="space-y-6">
+          <!-- Cabeçalho Interno da Ficha -->
+          <div class="bg-ifes-tint border border-emerald-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-ifes-medium">
+                ${item.perspective} • Eixo Temático: ${item.thematicAxis}
+              </p>
+              <h4 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">${item.title}</h4>
+            </div>
+            <div class="shrink-0 flex items-center gap-2">
+              <div class="bg-white border border-slate-200 rounded-lg px-3 py-2 text-right">
+                <span class="block text-[10px] text-slate-500">Resultado 2025</span>
+                <span class="text-sm font-bold text-slate-700">${formatPercentBR(pct2025)}</span>
+                <span class="block text-[10px] text-slate-400">(${formatNumberBR(item.num2025)} / ${formatNumberBR(item.den2025)})</span>
+              </div>
+              <div class="bg-white border border-emerald-200 rounded-lg px-3 py-2 text-right">
+                <span class="block text-[10px] text-slate-500">Resultado 2026</span>
+                <span class="text-sm font-extrabold text-ifes-primary">${formatPercentBR(pct2026)}</span>
+                <span class="block text-[10px] text-slate-400">(${formatNumberBR(item.num2026)} / ${formatNumberBR(item.den2026)})</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloco 1: Identificação -->
+          <div class="space-y-2.5">
+            <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">
+              1. Identificação e Responsabilidade
+            </h5>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              <div class="bg-slate-50 rounded-lg p-3 border border-slate-200/70">
+                <span class="block text-xs font-semibold text-slate-500">Objetivo Estratégico</span>
+                <span class="font-medium text-slate-800">${item.strategicObjective}</span>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-3 border border-slate-200/70">
+                <span class="block text-xs font-semibold text-slate-500">Unidade Responsável / Apuração</span>
+                <span class="font-medium text-slate-800">${item.responsibleUnit}</span>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-3 border border-slate-200/70">
+                <span class="block text-xs font-semibold text-slate-500">Público-Alvo / Respondente</span>
+                <span class="font-medium text-slate-800">${item.respondent}</span>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-3 border border-slate-200/70">
+                <span class="block text-xs font-semibold text-slate-500">Tipo e Periodicidade</span>
+                <span class="font-medium text-slate-800">${item.typeBadge} • ${item.periodicity}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloco 2: Descrição e Finalidade -->
+          <div class="space-y-2">
+            <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">
+              2. Descrição e Finalidade
+            </h5>
+            <p class="text-sm text-slate-700 leading-relaxed">${item.purpose}</p>
+          </div>
+
+          <!-- Bloco 3: Método de Cálculo -->
+          <div class="space-y-3">
+            <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">
+              3. Método de Cálculo e Critério de Contagem
+            </h5>
+            <div class="bg-slate-900 text-emerald-300 font-mono text-xs sm:text-sm p-3.5 rounded-xl overflow-x-auto">
+              <strong>Fórmula:</strong> ${item.formula}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              <div class="border border-slate-200 rounded-lg p-3.5">
+                <span class="block text-xs font-bold text-ifes-primary uppercase">Numerador</span>
+                <p class="text-slate-700 mt-1 text-xs sm:text-sm leading-relaxed">${item.numeratorDesc}</p>
+              </div>
+              <div class="border border-slate-200 rounded-lg p-3.5">
+                <span class="block text-xs font-bold text-slate-600 uppercase">Denominador</span>
+                <p class="text-slate-700 mt-1 text-xs sm:text-sm leading-relaxed">${item.denominatorDesc}</p>
+              </div>
+            </div>
+            <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-lg p-3.5 text-xs sm:text-sm text-slate-700">
+              <strong class="text-ifes-dark">Critério de Contagem:</strong> ${item.countingCriteria}
+              <span class="block mt-1"><strong class="text-ifes-dark">Polaridade e Meta Institucional:</strong> ${item.polarity} Meta contínua de <strong>100%</strong> válida para todos os exercícios.</span>
+            </div>
+          </div>
+
+          <!-- Bloco 4: Regras Operacionais e Limitações -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-2">
+              <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">
+                4. Regras Operacionais
+              </h5>
+              <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                ${item.operationalRules.map(rule => `<li>${rule}</li>`).join('')}
+              </ol>
+            </div>
+            <div class="space-y-2">
+              <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">
+                5. Limitações e Observações
+              </h5>
+              <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                ${item.limitations.map(lim => `<li>${lim}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bloco 5: Coleta, Divulgação e Controle do Documento (Seções 4 e 7 da Ficha Padrão) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <div>
+              <span class="block font-bold uppercase tracking-wider text-slate-500">Fonte dos Dados e Divulgação</span>
+              <p class="text-slate-700 mt-1">${item.dataSource} Divulgação trimestral e consolidação anual no Planejamento Institucional / PGD.</p>
+            </div>
+            <div>
+              <span class="block font-bold uppercase tracking-wider text-slate-500">Controle e Validação</span>
+              <p class="text-slate-700 mt-1">Versão 2.0 • Elaborado/Atualizado por CSDP/DRGP — Reitoria do Ifes. Validação conforme a política institucional de governança.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Seleciona a aba da Ficha Técnica na página principal
+    function selectFichaTab(index) {
+      activeFichaIndex = index;
+      const tabs = document.querySelectorAll('.ficha-tab');
+      tabs.forEach((tab, idx) => {
+        const isSelected = idx === index;
+        tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (isSelected) {
+          tab.classList.add('border-ifes-primary', 'bg-white');
+          tab.classList.remove('border-transparent');
+          tab.querySelector('span:first-child').classList.replace('text-slate-500', 'text-ifes-medium');
+          tab.querySelector('span:last-child').classList.replace('text-slate-700', 'text-slate-900');
+        } else {
+          tab.classList.remove('border-ifes-primary', 'bg-white');
+          tab.classList.add('border-transparent');
+          tab.querySelector('span:first-child').classList.replace('text-ifes-medium', 'text-slate-500');
+          tab.querySelector('span:last-child').classList.replace('text-slate-900', 'text-slate-700');
+        }
+      });
+
+      const container = document.getElementById('ficha-content-container');
+      container.innerHTML = buildFichaHTML(INDICATORS_DATA[index]);
+    }
+
+    // Abre o modal da Ficha Técnica correspondente
+    function openFichaModal(index) {
+      const item = INDICATORS_DATA[index];
+      const modal = document.getElementById('ficha-modal');
+      document.getElementById('modal-badge').textContent = `Indicador 0${item.id} • ${item.typeBadge}`;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-body').innerHTML = buildFichaHTML(item);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Fecha o modal
+    function closeFichaModal() {
+      const modal = document.getElementById('ficha-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Fecha modal com a tecla Esc
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeFichaModal();
+      }
+    });
+
+    // Inicialização da página
+    // Números editáveis: aba IndicadoresCSDP da planilha do painel do PGD (colunas indicador, num2025, den2025,
+    // num2026, den2026, atualizado_em), preenchida pela tela #indicadores-csdp do painel. Se a leitura
+    // falhar, ficam os valores gravados acima.
+    const PLANILHA_ID = '1hBkI3wAgTr-WRYs2aavGICHWM_XNdep-u8UvIvpC5fI';
+
+    async function carregarPlanilha() {
+      const url = `https://docs.google.com/spreadsheets/d/${PLANILHA_ID}/gviz/tq?tqx=out:json&headers=1&sheet=IndicadoresCSDP`;
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const t = await r.text();
+      const json = JSON.parse(t.slice(t.indexOf('(') + 1, t.lastIndexOf(')')));
+      if (json.status !== 'ok') throw new Error('planilha: ' + json.status);
+      const cols = json.table.cols.map(c => (c.label || '').trim().toLowerCase());
+      const val = (row, nome) => {
+        const c = row.c && row.c[cols.indexOf(nome)];
+        return c && c.v != null ? c.v : null;
+      };
+      let atualizado = null;
+      for (const row of json.table.rows) {
+        const item = INDICATORS_DATA.find(x => x.id === Number(val(row, 'indicador')));
+        if (!item) continue;
+        for (const k of ['num2025', 'den2025', 'num2026', 'den2026']) {
+          const n = val(row, k);
+          if (typeof n === 'number' && n >= 0) item[k] = n;
+        }
+        atualizado = atualizado || val(row, 'atualizado_em');
+      }
+      return atualizado ? String(atualizado) : null;
+    }
+
+    const sinal = (n) => (n > 0 ? '+' : '') + formatNumberBR(n);
+    function resumoAnual(item) {
+      const f = (n, d) => `${formatNumberBR(n)}/${formatNumberBR(d)}`;
+      const p25 = item.den2025 > 0 ? item.num2025 / item.den2025 * 100 : 0;
+      const p26 = item.den2026 > 0 ? item.num2026 / item.den2026 * 100 : 0;
+      const pp = formatPercentBR(Math.abs(p26 - p25)).replace('%', '') + ' p.p.';
+      if (item.id === 1) {
+        return `Variação absoluta de ${sinal(item.num2026 - item.num2025)} necessidades atendidas em 2026 diante de uma demanda aprovada ${sinal(item.den2026 - item.den2025)} em relação a 2025 (${formatNumberBR(item.den2025)} → ${formatNumberBR(item.den2026)}).`;
+      }
+      const alvo = item.id === 2 ? 'na taxa de resposta dos servidores participantes' : 'na cobertura de avaliações realizadas pelas chefias imediatas';
+      const verbo = p26 >= p25 ? 'Aumento' : (item.id === 2 ? 'Redução' : 'Retração');
+      return `${verbo} de ${pp} ${alvo} entre 2025 (${f(item.num2025, item.den2025)}) e 2026 (${f(item.num2026, item.den2026)}).`;
+    }
+
+    function atualizarTextos(atualizado) {
+      INDICATORS_DATA.forEach(item => {
+        item.annualContextNote = resumoAnual(item);
+        const res = document.querySelector(`[data-res="${item.id}"]`);
+        const frac = document.querySelector(`[data-frac="${item.id}"]`);
+        if (res) res.textContent = formatPercentBR(item.den2026 > 0 ? item.num2026 / item.den2026 * 100 : 0);
+        if (frac) frac.textContent = `[${formatNumberBR(item.num2026)}/${formatNumberBR(item.den2026)}]`;
+      });
+      if (atualizado) document.getElementById('atualizado-em').textContent = atualizado;
+    }
+
+    // Inicialização da página
+    window.addEventListener('DOMContentLoaded', async () => {
+      let atualizado = null;
+      try { atualizado = await carregarPlanilha(); } catch (e) { console.warn('Indicadores CSDP: planilha indisponível, usando os valores gravados.', e); }
+      atualizarTextos(atualizado);
+      renderKPICards();
+      renderComparisonChart();
+      selectFichaTab(0);
+    });
+  </script>
+</body>
+</html>
