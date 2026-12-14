@@ -12,8 +12,15 @@ const f = formularioCsdp(g);
 assert.equal(f.atualizado, 'Dezembro de 2026');
 assert.equal(f.linhas[1].den2025, '2.101');
 assert.deepEqual(validarCsdp(f), []);
-assert.deepEqual(planoCsdp(f)[0].values[1], [972, 2101, 696, 1879]);
-assert.deepEqual(planoCsdp(f)[1], { range: 'IndicadoresCSDP!G2', values: [["'Dezembro de 2026"]] });
+assert.deepEqual(planoCsdp(g, f)[1].values[0], [972, 2101, 696, 1879]);
+assert.deepEqual(planoCsdp(g, f)[3], { range: 'IndicadoresCSDP!G2', values: [["'Dezembro de 2026"]] });
+
+// aba reordenada (3, 1, 2): cada indicador vai para a sua linha
+const g2 = [g[0], g[3], g[1], g[2]];
+const p2 = planoCsdp(g2, f);
+assert.equal(p2[0].range, 'IndicadoresCSDP!C3:F3');
+assert.deepEqual(p2[2].values[0], [759, 2101, 432, 1879]);
+assert.equal(p2[2].range, 'IndicadoresCSDP!C2:F2');
 
 f.linhas[0].num2026 = '600';
 assert.match(validarCsdp(f)[0], /não pode passar/);

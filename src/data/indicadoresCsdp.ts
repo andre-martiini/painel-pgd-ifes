@@ -47,9 +47,12 @@ export function validarCsdp(f: FormCsdp): string[] {
   return erros;
 }
 
-export function planoCsdp(f: FormCsdp): Escrita[] {
-  return [
-    { range: 'IndicadoresCSDP!C2:F4', values: f.linhas.map((l) => CAMPOS.map((c) => inteiro(l[c]) ?? '')) },
-    { range: 'IndicadoresCSDP!G2', values: [[`'${f.atualizado.trim()}`]] },
-  ];
+/** Cada indicador vai para a linha que tem o seu número na coluna A (a ordem da aba não importa). */
+export function planoCsdp(g: Grade, f: FormCsdp): Escrita[] {
+  const linhas = f.linhas.map((l, i) => {
+    const r = g.findIndex((x, k) => k > 0 && cel([x], 0, 0) === String(i + 1));
+    if (r < 0) throw new Error(`A aba IndicadoresCSDP não tem a linha do indicador ${i + 1}. Peça ao André para conferir a aba.`);
+    return { range: `IndicadoresCSDP!C${r + 1}:F${r + 1}`, values: [CAMPOS.map((c) => inteiro(l[c]) ?? '')] };
+  });
+  return [...linhas, { range: 'IndicadoresCSDP!G2', values: [[`'${f.atualizado.trim()}`]] }];
 }

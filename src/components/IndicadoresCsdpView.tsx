@@ -57,7 +57,8 @@ export function IndicadoresCsdpView() {
     setAviso('');
     setOcupado(true);
     try {
-      await gravar(sessao.token, planoCsdp(form));
+      // relê antes de gravar: cada indicador vai para a linha que a aba tem agora
+      await gravar(sessao.token, planoCsdp(await lerCsdp(sessao.token), form));
       setForm(formularioCsdp(await lerCsdp(sessao.token)));
       setAviso('Números publicados. A página de indicadores mostra os novos valores em alguns minutos.');
     } catch (e) {
