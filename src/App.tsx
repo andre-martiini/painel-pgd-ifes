@@ -17,6 +17,8 @@ import { loadPeriods } from './data/planilha';
 const EditorView = lazy(() => import('./components/EditorView').then((m) => ({ default: m.EditorView })));
 // Painel de conclusão da capacitação das chefias (#chefias), também só para a equipe.
 const ChefiasView = lazy(() => import('./components/ChefiasView').then((m) => ({ default: m.ChefiasView })));
+// Atualização dos números da página de indicadores da CSDP (#indicadores-csdp).
+const IndicadoresCsdpView = lazy(() => import('./components/IndicadoresCsdpView').then((m) => ({ default: m.IndicadoresCsdpView })));
 
 const VIEW_TITLES: Record<AppView, string> = {
   overview: 'Visão Geral',
@@ -57,8 +59,10 @@ export default function App() {
 
   const [editar, setEditar] = useState(() => typeof window !== 'undefined' && window.location.hash === '#editar');
   const [chefias, setChefias] = useState(() => typeof window !== 'undefined' && window.location.hash === '#chefias');
+  const [csdp, setCsdp] = useState(() => typeof window !== 'undefined' && window.location.hash === '#indicadores-csdp');
   useEffect(() => {
     const ver = () => {
+      setCsdp(window.location.hash === '#indicadores-csdp');
       setEditar(window.location.hash === '#editar');
       setChefias(window.location.hash === '#chefias');
     };
@@ -89,6 +93,14 @@ export default function App() {
     setFocusedIndicatorId(null);
     setActiveView(view);
   };
+
+  if (csdp) {
+    return (
+      <Suspense fallback={<div className="p-6 text-sm text-slate-500">Carregando…</div>}>
+        <IndicadoresCsdpView />
+      </Suspense>
+    );
+  }
 
   if (chefias) {
     return (

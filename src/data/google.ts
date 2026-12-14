@@ -103,3 +103,8 @@ export async function escolherPlanilha(token: string): Promise<boolean> {
       .setVisible(true);
   });
 }
+
+export async function lerCsdp(token: string): Promise<Grade> {
+  const r = await api(token, '/values/IndicadoresCSDP!A1:G4');
+  return r.values ?? [];
+}
