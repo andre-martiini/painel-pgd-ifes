@@ -100,7 +100,7 @@
                 Qual dúvida ou etapa do Estágio Probatório você precisa resolver agora?
             </h2>
             <p class="text-xs sm:text-sm text-emerald-100 max-w-2xl mx-auto">
-                Digite sua dúvida ou clique no microfone para falar. Você receberá uma <strong>pílula objetiva</strong> com o passo a passo, regras das <strong>Resoluções 399 e 400/2026</strong> e as <strong>telas do SouGov / AvaliaGov EP</strong>.
+                Digite sua dúvida ou clique no microfone para falar. Você receberá uma <strong>pílula objetiva</strong> com o passo a passo, regras das <strong>Resoluções 399 e 400/2026</strong>, <strong>IN 122/2025</strong> e as <strong>telas do SouGov / AvaliaGov EP</strong>.
             </p>
 
             <!-- Barra de Pesquisa + Botão de Voz -->
@@ -167,7 +167,7 @@
     <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-4 border-t border-slate-800">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <div>
-                <strong>SOS Chefia — Estágio Probatório (Ifes)</strong> • Baseado no <em>Manual do Líder AvaliaGov EP (MGI)</em> e Resoluções CONSUP/Ifes nº 399 e 400/2026.
+                <strong>SOS Chefia — Estágio Probatório (Ifes)</strong> • Baseado no <em>Manual do Líder AvaliaGov EP (MGI, Junho/2026)</em>, IN 122/2025, Decreto nº 12.374/2025 e Resoluções CONSUP/Ifes nº 399 e 400/2026.
             </div>
             <a href="https://prodi.ifes.edu.br/component/content/article/2-uncategorised/16790" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">
                 Página Oficial CSDP-REI <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
@@ -177,7 +177,7 @@
 
     <script>
         // =========================================================================
-        // BASE DE CONHECIMENTO COMPLETA: AVALIAGOV EP + RESOLUÇÕES 399 E 400/2026
+        // BASE DE CONHECIMENTO COMPLETA: AVALIAGOV EP + RES. 399/400 + IN 122/2025
         // =========================================================================
         const knowledgePills = [
             {
@@ -185,8 +185,8 @@
                 category: "Visão Geral e Anexo I",
                 icon: "fa-stopwatch",
                 title: "O que você precisa saber em 1 minuto + Infográfico e Anexo I",
-                summary: "Resumo executivo dos marcos (12, 24 e 32 meses), prazo fatal de 30 dias corridos, regra do Anexo I (Docente vs TAE) e contingência via SIPAC.",
-                keywords: ["resumo", "1 minuto", "visao geral", "infografico", "fluxo", "nota zero", "contingencia", "sipac", "sigepe", "quando", "ciclo", "12", "24", "32", "comecar", "anexo i", "anexo 1"],
+                summary: "Resumo executivo dos marcos (12, 24 e 32 meses), prazo fatal de 30 dias corridos, orientações da CSDP sobre o Anexo I e a contingência via SIPAC.",
+                keywords: ["resumo", "1 minuto", "visao geral", "infografico", "fluxo", "nota zero", "contingencia", "sipac", "sigepe", "quando", "ciclo", "12", "24", "32", "comecar", "anexo i", "anexo 1", "in 122", "decreto 12374", "art 19", "orientacao csdp"],
                 similarIds: ["acesso_sougov", "realizar_avaliacao", "prazos_completos"],
                 renderBody: () => `
                     <div class="space-y-5">
@@ -210,13 +210,17 @@
                             </div>
                         </div>
 
-                        <!-- Destaque Obrigatório: Anexo I (Docentes vs TAEs) -->
+                        <!-- Destaque Obrigatório: Anexo I (orientação da CSDP) -->
                         <div class="bg-red-50 border-l-4 border-red-600 rounded-r-xl p-4 text-xs sm:text-sm text-slate-900 space-y-2">
-                            <div class="font-extrabold text-red-800"><i class="fa-solid fa-file-circle-exclamation mr-1"></i> Regra Obrigatória do Anexo I no Ifes (Docentes vs. TAEs):</div>
+                            <div class="font-extrabold text-red-800"><i class="fa-solid fa-file-circle-exclamation mr-1"></i> Anexo I (Docentes vs. TAEs): orientação da CSDP</div>
+                            <p class="text-[11px] text-slate-700">Não consta do texto das Resoluções.</p>
                             <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-                                <li><strong>Docentes (Resolução nº 399/2026):</strong> o <strong>Anexo I precisa ser preenchido em TODAS as avaliações</strong>, uma vez que no SouGov (AvaliaGov EP) <strong>não constam os descritores dos fatores de avaliação docente</strong>.</li>
-                                <li><strong>TAEs (Resolução nº 400/2026):</strong> só é preciso preencher o <strong>Anexo I</strong> se a avaliação <strong>não ocorrer dentro da plataforma AvaliaGov EP</strong> (procedimento de contingência via SIPAC/Sigepe).</li>
+                                <li><strong>Docentes:</strong> o <strong>Anexo I precisa ser preenchido em TODAS as avaliações</strong>. Conforme o <strong>Manual do Líder (MGI)</strong>, para docentes o sistema exibe apenas os fatores, sem os descritores.</li>
+                                <li><strong>TAEs:</strong> só é preciso preencher o <strong>Anexo I</strong> se a avaliação <strong>não ocorrer dentro da plataforma AvaliaGov EP</strong> (procedimento de contingência).</li>
                             </ul>
+                            <p class="text-[11px] text-slate-700 pt-1 border-t border-red-200">
+                                <strong>Fundamento legal da redistribuição docente:</strong> <strong>IN nº 122/2025 (Art. 19, §§ 1º a 3º)</strong> e <strong>Decreto nº 12.374/2025 (Art. 3º, parágrafo único)</strong> — órgãos com fatores/atores adicionais previstos em legislação específica devem regulamentar os fatores, descritores, percentuais e pontuações máximas, redistribuindo a pontuação do Anexo I para totalizar 100 pontos (mínimo de 2 pontos por descritor do Anexo I).
+                            </p>
                         </div>
 
                         <!-- Infográfico do Processo -->
@@ -253,9 +257,10 @@
                             </div>
                         </div>
 
-                        <!-- Regra Institucional Ifes: Contingência SIPAC / Sigepe -->
+                        <!-- Contingência SIPAC / Sigepe -->
                         <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-4 text-xs sm:text-sm text-slate-800">
-                            <div class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-file-signature mr-1"></i> Contingência no Ifes (Impossibilidade de uso do SouGov):</div>
+                            <div class="font-bold text-amber-900 mb-1"><i class="fa-solid fa-file-signature mr-1"></i> Contingência no Ifes (Impossibilidade de uso do SouGov): orientação da CSDP</div>
+                            <p class="text-[11px] mb-1">Não consta do texto das Resoluções: o art. 14 prevê o uso da solução digital.</p>
                             <p>Caso haja impossibilidade técnica ou operacional de realizar a avaliação pelo SouGov, utilizam-se os <strong>Anexos das Resoluções CONSUP/Ifes nº 399/2026 (Docentes) ou nº 400/2026 (TAEs)</strong>, anexam-se os formulários assinados ao processo no <strong>SIPAC</strong> e a unidade de Gestão de Pessoas (CGGP/CGP) lança a nota diretamente no módulo <strong>AvaliaGov EP do Sigepe</strong>.</p>
                         </div>
                     </div>
@@ -457,9 +462,9 @@
                 id: "preparar_atividades",
                 category: "Seção 5.4 • Preparar Avaliação (Passo 1)",
                 icon: "fa-list-check",
-                title: "Especificar Atividades, Atendimento ao Público, PGD e Carga Horária do PDI",
-                summary: "Como preencher atendimento ao público, regime de frequência/PGD, consultar e lançar as horas do PDI (Enap) e concluir a preparação.",
-                keywords: ["atividades", "especificar atividades", "atendimento ao publico", "pgd", "frequencia", "pdi", "horas", "enap", "integra", "280", "271", "140", "concluir preparacao", "docente atividades"],
+                title: "Especificar Atividades, Atendimento ao Público, PGD, PDI e Nota Discente",
+                summary: "Como preencher atendimento ao público, regime/PGD (ocultos automaticamente para docentes), horas do PDI (Enap) e nota discente na preparação.",
+                keywords: ["atividades", "especificar atividades", "atendimento ao publico", "pgd", "frequencia", "pdi", "horas", "enap", "integra", "280", "271", "140", "concluir preparacao", "docente atividades", "discente", "5 pontos"],
                 similarIds: ["preparar_pares", "realizar_avaliacao", "pdi_movimentacao"],
                 renderBody: () => `
                     <div class="space-y-5">
@@ -470,13 +475,18 @@
                                 <p class="text-slate-700">Na tela inicial do AvaliaGov EP, clique em <strong>Especificar atividades</strong> e informe:</p>
                                 <ul class="space-y-2 text-xs text-slate-700">
                                     <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                                        <strong>1. Atendimento ao público (apenas TAEs):</strong> Indique <em>Sim</em> ou <em>Não</em>. (Em igualdade de tempo, vale a situação vigente ao fim do ciclo — Art. 12, § 4º).
+                                        <strong>1. Atendimento ao público (apenas TAEs):</strong> Indique <em>Sim</em> ou <em>Não</em>. (Em igualdade de tempo, vale a situação vigente ao fim do ciclo — Art. 12, § 4º).<br>
+                                        <span class="text-[11px] text-gov-blue font-semibold"><i class="fa-solid fa-eye-slash mr-1"></i>Para Docentes, o sistema oculta este campo automaticamente.</span>
                                     </li>
                                     <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                                        <strong>2. Participação no PGD (apenas TAEs):</strong> Selecione <em>PGD</em> ou <em>Regime de controle de frequência</em>. (Em igualdade de tempo, vale o regime vigente ao fim do ciclo).
+                                        <strong>2. Participação no PGD (apenas TAEs):</strong> Selecione <em>PGD</em> ou <em>Regime de controle de frequência</em>. (Em igualdade de tempo, vale o regime vigente ao fim do ciclo).<br>
+                                        <span class="text-[11px] text-gov-blue font-semibold"><i class="fa-solid fa-eye-slash mr-1"></i>Para Docentes, o sistema oculta este campo automaticamente.</span>
+                                    </li>
+                                    <li class="bg-blue-50 p-2.5 rounded-lg border border-blue-200">
+                                        <strong>3. Avaliação Discente (exclusivo para Docentes — até 5 pontos):</strong> A chefia imediata registra a nota da avaliação pelos discentes (Res. 399/2026, Art. 7º, XIII). Conforme o Manual do Líder (MGI, pág. 21), ela é informada <strong>no momento da preparação da avaliação</strong>.
                                     </li>
                                     <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                                        <strong>3. Carga horária do PDI (Enap):</strong> Solicite ao servidor ou consulte em <a href="https://integra.enap.gov.br/consulta" target="_blank" class="text-gov-blue underline font-semibold">integra.enap.gov.br/consulta</a>.
+                                        <strong>4. Carga horária do PDI (Enap):</strong> Solicite ao servidor ou consulte em <a href="https://integra.enap.gov.br/consulta" target="_blank" class="text-gov-blue underline font-semibold">integra.enap.gov.br/consulta</a>.
                                         <div class="mt-1 text-[11px] text-ifes-green font-semibold">
                                             • Nível Superior: 280h totais (mínimo 140h / 50% no 1º ciclo)<br>
                                             • Nível Intermediário: 271h totais (aprox. 136h / 50% no 1º ciclo)
@@ -527,16 +537,17 @@
                 category: "Seção 6 • Realizar Avaliação (Passo 2)",
                 icon: "fa-clipboard-check",
                 title: "Preencher Notas, Justificativa, Nota Discente e Regra do Anexo I",
-                summary: "Como atribuir notas por descritor, preencher justificativa (30 a 3.000 caracteres), lançar nota discente e obrigatoriedade do Anexo I.",
-                keywords: ["realizar avaliacao", "avaliar", "notas", "descritor", "descritores", "justificativa", "caracteres", "30", "3000", "status", "nao iniciada", "iniciada", "realizada", "discente", "5 pontos", "salvar", "anexo i", "anexo 1", "docente"],
+                summary: "Como atribuir notas por descritor, preencher justificativa (30 a 3.000 caracteres), lançar nota discente e orientação da CSDP sobre o Anexo I.",
+                keywords: ["realizar avaliacao", "avaliar", "notas", "descritor", "descritores", "justificativa", "caracteres", "30", "3000", "status", "nao iniciada", "iniciada", "realizada", "discente", "5 pontos", "salvar", "anexo i", "anexo 1", "docente", "in 122", "orientacao csdp"],
                 similarIds: ["fatores_docente_tae", "reconsideracao", "plano_acao"],
                 renderBody: () => `
                     <div class="space-y-5">
-                        <!-- Alerta Obrigatório: Anexo I -->
+                        <!-- Alerta Obrigatório: Anexo I (orientação da CSDP) -->
                         <div class="bg-red-50 border-2 border-red-300 rounded-xl p-3.5 text-xs text-red-950 space-y-1.5">
-                            <div class="font-extrabold text-red-800"><i class="fa-solid fa-circle-exclamation mr-1"></i> OBRIGATORIEDADE DO ANEXO I (REGRA DO IFES):</div>
-                            <p>• <strong>Para DOCENTES (Res. nº 399/2026):</strong> O <strong>Anexo I deve ser preenchido em TODAS as avaliações</strong>, pois no SouGov (AvaliaGov EP) <strong>não constam os descritores dos fatores de avaliação docente</strong>.</p>
-                            <p>• <strong>Para TAEs (Res. nº 400/2026):</strong> O preenchimento do <strong>Anexo I só é necessário se a avaliação não ocorrer dentro da plataforma AvaliaGov EP</strong>.</p>
+                            <div class="font-extrabold text-red-800"><i class="fa-solid fa-circle-exclamation mr-1"></i> ANEXO I: ORIENTAÇÃO DA CSDP</div>
+                            <p class="text-[11px]">Não consta do texto das Resoluções.</p>
+                            <p>• <strong>Para DOCENTES:</strong> O <strong>Anexo I deve ser preenchido em TODAS as avaliações</strong>, pois conforme o <em>Manual do Líder (MGI)</em>, no SouGov (AvaliaGov EP) aparecem apenas os fatores docentes, <strong>sem os descritores</strong>.</p>
+                            <p>• <strong>Para TAEs:</strong> O preenchimento do <strong>Anexo I só é necessário se a avaliação não ocorrer dentro da plataforma AvaliaGov EP</strong>.</p>
                         </div>
 
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
@@ -545,7 +556,7 @@
                                 <h4 class="font-extrabold text-slate-900 text-base">Como Avaliar Cada Fator e Finalizar</h4>
                                 <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 text-xs">
                                     <li>Na tela inicial, clique no botão <strong>Realizar avaliação</strong>.</li>
-                                    <li><strong>Pontuação:</strong> Máximo de <strong>100 pontos</strong> para TAEs. Para <strong>Docentes</strong>, os fatores somam até <strong>95 pontos</strong> e os até <strong>5 pontos</strong> restantes correspondem à <em>avaliação discente</em> (lançada pela chefia imediata).</li>
+                                    <li><strong>Pontuação:</strong> Máximo de <strong>100 pontos</strong> para TAEs. Para <strong>Docentes</strong>, os fatores somam até <strong>95 pontos</strong> e os até <strong>5 pontos</strong> restantes correspondem à <em>avaliação discente</em> (informada pela chefia imediata <strong>no momento da preparação da avaliação</strong>).</li>
                                     <li>Em cada descritor, abra a lista suspensa <strong>Pontuação</strong> e selecione a nota inteira (não pule nenhum item).</li>
                                     <li><strong>Justificativa Obrigatória:</strong> Ao final de cada fator, redija a fundamentação da nota (entre <strong>30 e 3.000 caracteres</strong>).</li>
                                     <li>Percorra toda a página, confira a <em>Nota Parcial</em> e clique em <strong>Salvar</strong>.</li>
@@ -604,11 +615,11 @@
             },
             {
                 id: "fatores_docente_tae",
-                category: "Resoluções 399 e 400 • Anexo I",
+                category: "Res. 399 e 400 • Anexo I • IN 122/2025",
                 icon: "fa-scale-unbalanced",
                 title: "Fatores e Pontuação por Carreira: Docentes (Res. 399) vs. TAEs (Res. 400)",
-                summary: "Comparativo completo dos fatores, pontuações máximas, fatores da Lei 12.772/2012 e pesos (60/25/15 ou 72,5/27,5).",
-                keywords: ["fatores", "pontuacao", "docente", "tae", "399", "400", "anexo i", "anexo 1", "produtividade", "iniciativa", "responsabilidade", "disciplina", "assiduidade", "didatico", "pedagogico", "12772", "pit", "rit", "discente", "pesos", "formula"],
+                summary: "Comparativo completo dos fatores, pontuações máximas, fatores da Lei 12.772/2012, redistribuição da IN 122/2025 e pesos.",
+                keywords: ["fatores", "pontuacao", "docente", "tae", "399", "400", "anexo i", "anexo 1", "produtividade", "iniciativa", "responsabilidade", "disciplina", "assiduidade", "didatico", "pedagogico", "12772", "pit", "rit", "discente", "pesos", "formula", "in 122"],
                 similarIds: ["realizar_avaliacao", "plano_acao", "competencias_chefia"],
                 renderBody: () => `
                     <div class="space-y-4">
@@ -629,7 +640,7 @@
                                     </tbody>
                                 </table>
                                 <div class="bg-slate-50 p-2.5 text-[11px] text-slate-600 border-t border-slate-200">
-                                    <strong>Quando preencher o Anexo I:</strong> apenas se a avaliação <em>não</em> ocorrer dentro da plataforma AvaliaGov EP.
+                                    <strong>Quando preencher o Anexo I (orientação da CSDP):</strong> apenas se a avaliação <em>não</em> ocorrer dentro da plataforma AvaliaGov EP.
                                 </div>
                             </div>
 
@@ -648,11 +659,11 @@
                                         <tr><td class="px-3 py-1.5 font-semibold">5. Assiduidade (3 descritores x 2)</td><td class="px-3 py-1.5 text-right font-bold">6 pts</td></tr>
                                         <tr><td class="px-3 py-1.5 font-semibold">6. Desempenho Didático-Pedagógico (3+3+2+2)</td><td class="px-3 py-1.5 text-right font-bold">10 pts</td></tr>
                                         <tr><td class="px-3 py-1.5 font-semibold">7. Fatores Lei 12.772/2012 (Adaptação 6, Deveres/Ética 6, PIT/RIT 6, Recepção 5)</td><td class="px-3 py-1.5 text-right font-bold">23 pts</td></tr>
-                                        <tr class="bg-blue-50"><td class="px-3 py-1.5 font-bold text-gov-dark">Avaliação Discente (lançada pela chefia no sistema)</td><td class="px-3 py-1.5 text-right font-extrabold text-gov-blue">até 5 pts</td></tr>
+                                        <tr class="bg-blue-50"><td class="px-3 py-1.5 font-bold text-gov-dark">Avaliação Discente (lançada pela chefia na preparação)</td><td class="px-3 py-1.5 text-right font-extrabold text-gov-blue">até 5 pts</td></tr>
                                     </tbody>
                                 </table>
                                 <div class="bg-red-50 p-2.5 text-[11px] text-red-900 border-t border-red-200">
-                                    <strong>Anexo I obrigatório sempre:</strong> preenchido em todas as avaliações, pois o SouGov não exibe os descritores docentes.
+                                    <strong>Anexo I obrigatório sempre (orientação da CSDP):</strong> preenchido em todas as avaliações, pois o SouGov não exibe os descritores docentes. Pontuação redistribuída conforme <strong>IN 122/2025, Art. 19, §§ 1º–3º</strong>.
                                 </div>
                             </div>
                         </div>
@@ -745,8 +756,8 @@
                 category: "Resoluções 399 e 400 • PDI e Fluxo",
                 icon: "fa-graduation-cap",
                 title: "PDI (Enap), Termo de Compromisso, Remoção, Cessão e Documentos",
-                summary: "Marcos do PDI (50% e 100%), Termo de Compromisso (10 + 90 dias), servidor que mudou de setor ou foi cedido e documentos do processo (Art. 25).",
-                keywords: ["pdi", "termo de compromisso", "90 dias", "10 dias", "homologacao", "remocao", "mudou de setor", "cessao", "requisicao", "realocacao interna", "documentos", "nada consta", "pit", "rit", "aprovacao"],
+                summary: "Marcos do PDI (50% e 100%), Termo de Compromisso (Anexo III), mudança de setor, cessão (Res. 399) e documentos do processo.",
+                keywords: ["pdi", "termo de compromisso", "anexo iii", "90 dias", "10 dias", "homologacao", "remocao", "mudou de setor", "cessao", "requisicao", "realocacao interna", "documentos", "nada consta", "pit", "rit", "aprovacao", "capacitacoes"],
                 similarIds: ["preparar_atividades", "vigencia_suspensao", "prazos_completos"],
                 renderBody: () => `
                     <div class="space-y-4 text-xs">
@@ -755,7 +766,7 @@
                             <ul class="list-disc pl-5 space-y-1 text-slate-700">
                                 <li>Realizado <strong>durante a jornada de trabalho</strong> como ação de desenvolvimento em serviço (mediante pactuação com a chefia).</li>
                                 <li><strong>1º ciclo (12 meses):</strong> concluir no mínimo <strong>50%</strong> da carga horária. Se não concluir, justificar (impacta Responsabilidade e Disciplina).</li>
-                                <li><strong>2º ciclo (24 meses):</strong> concluir <strong>100%</strong>. Se faltar carga horária: firmar <strong>Termo de Compromisso</strong> (Anexo III/IV conforme norma) com anuência da chefia em até <strong>10 dias</strong> para a CAD e concluir em até <strong>90 dias</strong> após reabertura do acesso pela Enap.</li>
+                                <li><strong>2º ciclo (24 meses):</strong> concluir <strong>100%</strong>. Se faltar carga horária: firmar <strong>Termo de Compromisso (Anexo III)</strong> com anuência da chefia em até <strong>10 dias</strong> para a CAD e concluir em até <strong>90 dias</strong> após reabertura do acesso pela Enap.</li>
                                 <li><strong>Condição de homologação:</strong> o estágio probatório só é homologado após conclusão do PDI + média &ge; 80 pontos.</li>
                             </ul>
                         </div>
@@ -766,14 +777,14 @@
                                 <p class="text-slate-700">Será avaliado pelos responsáveis da unidade em que permaneceu <strong>mais tempo</strong> no ciclo. Em caso de empate, avalia a unidade em que estiver no encerramento do ciclo.</p>
                             </div>
                             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
-                                <strong class="text-gov-dark block"><i class="fa-solid fa-building-columns mr-1"></i> Realocação Interna e Cessão (Arts. 28 e 41-42)</strong>
-                                <p class="text-slate-700">Servidor ou chefia pode sugerir <strong>realocação interna</strong> justificada. Em cessão/requisição, a avaliação ocorre no órgão de exercício e a homologação continua no Ifes.</p>
+                                <strong class="text-gov-dark block"><i class="fa-solid fa-building-columns mr-1"></i> Realocação Interna (Art. 28) e Cessão (Res. 399)</strong>
+                                <p class="text-slate-700">Servidor ou chefia pode sugerir <strong>realocação interna</strong> justificada (ambas as resoluções). Para <strong>Docentes (Res. 399/2026)</strong>, em cessão/requisição a avaliação ocorre no órgão de exercício e a homologação continua no Ifes.</p>
                             </div>
                         </div>
 
                         <div class="bg-ifes-light/60 border border-ifes-green/20 rounded-xl p-3.5 space-y-1">
                             <strong class="text-ifes-green block"><i class="fa-solid fa-folder-open mr-1"></i> Documentos do Processo no SIPAC (Art. 25)</strong>
-                            <p class="text-slate-700">Dados funcionais (Siape), relatório de frequência, afastamentos (Sigepe), capacitações e, no caso <strong>TAE</strong>, avaliação em equipe para progressão. No caso <strong>Docente</strong>: relatório de avaliação discente (Gestão Pedagógica), PIT/RIT e <em>nada consta</em> (CGP, Pedagógica, Registro Acadêmico, Biblioteca e Pesquisa/Extensão).</p>
+                            <p class="text-slate-700">Dados funcionais (Siape), relatório de frequência e afastamentos (Sigepe). No caso <strong>TAE (Res. 400/2026)</strong>: <strong>capacitações</strong> e avaliação em equipe para progressão. No caso <strong>Docente (Res. 399/2026)</strong>: relatório de avaliação discente (Gestão Pedagógica), PIT/RIT e <em>nada consta</em> (CGP, Pedagógica, Registro Acadêmico, Biblioteca e Pesquisa/Extensão).</p>
                         </div>
                     </div>
                 `
@@ -846,7 +857,7 @@
                         </div>
 
                         <div class="bg-slate-100 border border-slate-300 rounded-xl p-3 text-xs text-slate-700">
-                            <strong>Recurso (Art. 38):</strong> Em caso de indeferimento, deferimento parcial ou não análise no prazo, abre-se ao servidor o prazo de <strong>30 dias corridos</strong> para recurso à <strong>CAD-EBTT ou CAD-TAE</strong> (que julga em 30 dias em instância única). Na impossibilidade de o par analisar a reconsideração, a chefia imediata realiza a análise (Art. 37, § 2º).
+                            <strong>Recurso (Art. 38):</strong> Em caso de indeferimento ou deferimento parcial, abre-se ao servidor o prazo de <strong>30 dias corridos</strong> para recurso à <strong>CAD-EBTT ou CAD-TAE</strong> (que julga em 30 dias em instância única). Na impossibilidade de o par analisar a reconsideração, a chefia imediata realiza a análise (Art. 37, § 2º).
                         </div>
                     </div>
                 `
@@ -856,8 +867,8 @@
                 category: "Seção 8 • Plano de Ação",
                 icon: "fa-bullseye",
                 title: "Criar e Editar Plano de Ação (Conceito Inadequado ou Insuficiente)",
-                summary: "Tabela de conceitos (0 a 100), quando o Plano de Ação é obrigatório (nota < 80), prazo de 30 dias para criar e como editar.",
-                keywords: ["plano de acao", "inadequado", "insuficiente", "conceito", "excepcional", "alto desempenho", "adequado", "abaixo de 80", "editar plano", "criar plano", "melhoria"],
+                summary: "Tabela de conceitos (0 a 100), quando o Plano de Ação é obrigatório (nota < 80), prazo de 30 dias a partir do resultado (Art. 29) e como editar.",
+                keywords: ["plano de acao", "inadequado", "insuficiente", "conceito", "excepcional", "alto desempenho", "adequado", "abaixo de 80", "editar plano", "criar plano", "melhoria", "art 29"],
                 similarIds: ["realizar_avaliacao", "reconsideracao", "prazos_completos"],
                 renderBody: () => `
                     <div class="space-y-5">
@@ -883,11 +894,11 @@
 
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
                             <div class="space-y-2 text-xs sm:text-sm">
-                                <span class="bg-gov-blue text-white text-[11px] font-bold px-2.5 py-0.5 rounded">Passos 8.2 e 8.3</span>
-                                <h4 class="font-extrabold text-slate-900 text-base">Como Criar (em 30 dias) e Editar o Plano de Ação</h4>
+                                <span class="bg-gov-blue text-white text-[11px] font-bold px-2.5 py-0.5 rounded">Art. 29 • Passos 8.2 e 8.3</span>
+                                <h4 class="font-extrabold text-slate-900 text-base">Como Criar (em 30 dias do resultado) e Editar</h4>
                                 <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 text-xs">
-                                    <li>Quando o novo ciclo avaliativo abrir, ficará disponível por <strong>30 dias corridos</strong> o botão circular <strong>Criar Plano de Ação</strong> no card do servidor.</li>
-                                    <li>Clique nele, registre conjuntamente com o servidor as ações pactuadas de melhoria (Anexo VI no SIPAC, se fora do sistema) e clique em <strong>Salvar</strong>.</li>
+                                    <li>A partir do <strong>resultado da avaliação</strong> (Art. 29 das Res. 399 e 400/2026), há o prazo de <strong>30 dias corridos</strong> para criar o Plano de Ação por meio do botão circular <strong>Criar Plano de Ação</strong> no card do servidor.</li>
+                                    <li>Clique nele, registre conjuntamente com o servidor as ações pactuadas de melhoria (no SIPAC, se fora do sistema, conforme orientação da CSDP) e clique em <strong>Salvar</strong>.</li>
                                     <li>Durante todo o período pré-avaliativo do ciclo seguinte, você poderá atualizar clicando em <strong>Editar Plano de Ação</strong>.</li>
                                 </ol>
                             </div>
@@ -898,7 +909,7 @@
                                     <div class="flex justify-between items-center border-b border-slate-200 pb-2">
                                         <div>
                                             <div class="font-bold text-gov-blue">SERVIDOR AVALIADO</div>
-                                            <div class="text-[10px] text-slate-500">Ciclo 2 • Prazo inclusão: 30 dias corridos</div>
+                                            <div class="text-[10px] text-slate-500">Prazo: 30 dias corridos a partir do resultado (Art. 29)</div>
                                         </div>
                                         <span class="bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded text-[10px]">Conceito Anterior &lt; 80</span>
                                     </div>
@@ -923,8 +934,8 @@
                 category: "Apêndice • Cronograma Legal",
                 icon: "fa-calendar-days",
                 title: "Apêndice — Todos os Prazos Completos do Ciclo Avaliativo",
-                summary: "Tabela consolidada de todas as etapas, atores responsáveis e prazos (dias corridos vs. dias úteis), incluindo homologação.",
-                keywords: ["prazos", "apendice", "calendario", "dias corridos", "dias uteis", "tabela prazos", "quanto tempo", "cronograma", "homologacao", "dou", "20 dias"],
+                summary: "Tabela consolidada de todas as etapas, atores responsáveis e prazos (dias corridos vs. dias úteis), incluindo processamento e homologação.",
+                keywords: ["prazos", "apendice", "calendario", "dias corridos", "dias uteis", "tabela prazos", "quanto tempo", "cronograma", "homologacao", "dou", "20 dias", "processamento"],
                 similarIds: ["resumo_1min", "reconsideracao", "plano_acao"],
                 renderBody: () => `
                     <div class="space-y-4">
@@ -944,10 +955,11 @@
                                     <tr><td class="px-3.5 py-2 font-semibold">Ciência do resultado</td><td class="px-3.5 py-2">Servidor avaliado</td><td class="px-3.5 py-2 font-bold">7 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
                                     <tr class="bg-blue-50/50"><td class="px-3.5 py-2 font-bold">Pedido de reconsideração</td><td class="px-3.5 py-2">Servidor avaliado</td><td class="px-3.5 py-2 font-extrabold text-gov-blue">5 dias</td><td class="px-3.5 py-2 font-bold">Dias úteis</td></tr>
                                     <tr><td class="px-3.5 py-2 font-semibold">Análise de reconsideração</td><td class="px-3.5 py-2">Chefia e pares</td><td class="px-3.5 py-2 font-bold">30 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
-                                    <tr><td class="px-3.5 py-2 font-semibold">Ciência da reconsideração</td><td class="px-3.5 py-2">Servidor avaliado</td><td class="px-3.5 py-2 font-bold">7 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
+                                    <tr><td class="px-3.5 py-2 font-semibold">Processamento da nota após reconsideração</td><td class="px-3.5 py-2">Sistema (AvaliaGov EP)</td><td class="px-3.5 py-2 font-bold text-ifes-green">Imediato</td><td class="px-3.5 py-2">—</td></tr>
                                     <tr><td class="px-3.5 py-2 font-semibold">Pedido de recurso</td><td class="px-3.5 py-2">Servidor avaliado</td><td class="px-3.5 py-2 font-bold">30 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
                                     <tr><td class="px-3.5 py-2 font-semibold">Análise do recurso</td><td class="px-3.5 py-2">CAD-EBTT ou CAD-TAE</td><td class="px-3.5 py-2 font-bold">30 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
-                                    <tr class="bg-red-50/60"><td class="px-3.5 py-2 font-bold">Inclusão do Plano de Ação (se nota &lt; 80)</td><td class="px-3.5 py-2">Chefia imediata</td><td class="px-3.5 py-2 font-extrabold text-red-700">30 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
+                                    <tr><td class="px-3.5 py-2 font-semibold">Processamento da nota após recurso</td><td class="px-3.5 py-2">Sistema (AvaliaGov EP)</td><td class="px-3.5 py-2 font-bold text-ifes-green">Imediato</td><td class="px-3.5 py-2">—</td></tr>
+                                    <tr class="bg-red-50/60"><td class="px-3.5 py-2 font-bold">Inclusão do Plano de Ação (se nota &lt; 80)</td><td class="px-3.5 py-2">Chefia imediata</td><td class="px-3.5 py-2 font-extrabold text-red-700">30 dias</td><td class="px-3.5 py-2">A partir do resultado (Art. 29)</td></tr>
                                     <tr><td class="px-3.5 py-2 font-semibold">Termo de Compromisso PDI (após 2º ciclo)</td><td class="px-3.5 py-2">Servidor &rarr; CAD</td><td class="px-3.5 py-2 font-bold">10 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
                                     <tr><td class="px-3.5 py-2 font-semibold">Manifestação sobre fato novo (4 meses finais)</td><td class="px-3.5 py-2">CAD-EBTT ou CAD-TAE</td><td class="px-3.5 py-2 font-bold">10 dias</td><td class="px-3.5 py-2">Dias corridos</td></tr>
                                     <tr class="bg-emerald-50/60"><td class="px-3.5 py-2 font-bold">Publicação da homologação no DOU</td><td class="px-3.5 py-2">Reitoria</td><td class="px-3.5 py-2 font-bold text-ifes-green">Até 20 dias</td><td class="px-3.5 py-2">Após fim do estágio</td></tr>
@@ -1108,7 +1120,7 @@
                 <div class="space-y-5 animate-fade-up">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
                         <div>
-                            <h3 class="text-base sm:text-lg font-extrabold text-ifes-green">Pílulas do Tutorial da Chefia (Manual AvaliaGov EP + Res. 399 e 400/2026)</h3>
+                            <h3 class="text-base sm:text-lg font-extrabold text-ifes-green">Pílulas do Tutorial da Chefia (Manual AvaliaGov EP + Res. 399 e 400/2026 + IN 122/2025)</h3>
                             <p class="text-xs text-slate-600">Clique em qualquer cartão abaixo ou use a busca por texto/voz acima para abrir as instruções e telas do sistema.</p>
                         </div>
                         <span class="text-xs font-bold bg-ifes-light text-ifes-green px-3 py-1 rounded-full self-start sm:self-auto">
